@@ -154,7 +154,7 @@
       p.setAttributes("preserveDrawingBuffer", true);
       gl = p.drawingContext;
 
-      buildPoints();
+      //buildPoints();
 
       cam = p.createCamera();
       cam.setPosition(0, 0, 3200);
