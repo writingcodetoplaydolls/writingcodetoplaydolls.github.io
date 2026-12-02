@@ -5,6 +5,7 @@
 //   props        the rock (a 90× boulder out in the yard) and Greg on his table, with the spotlight over him
 //   projector    the Cell Division video on the living-room wall, as a screen or as a thrown beam
 //   teleport     click or pinch at a floor to go there (Teleporter.cs), elsewhere to leave a marker
+//   views        the places worth standing, chosen rather than searched for: VIEWS below
 // Positions come from scenes/house-scene.json, produced by tools/unity_scene_to_json.py.
 
 import { Sky } from 'three/addons/objects/Sky.js'
@@ -79,7 +80,22 @@ const MATERIALS = {                                // Unity .mat colours (gamma 
   'Materials/Ceiling.mat': [0.9622642, 0.9622642, 0.9622642],
 }
 
-const params = { view: 'walk', eyeHeight: 1.6, solidWalls: true, volume: 1, time: 0.35, dayLength: 60, paused: false, exposure: 0.45, greg: true, gregSpot: false, rock: true, edges: false }
+// Where a reader is put down. Walking a house you have never been in is a poor
+// way to be shown it, so the places worth standing are chosen here rather than
+// left to be found: the eye's position and what it is looking at, measured in
+// the scene on 2026-11-13. The first is the beginning, and Home still goes
+// there. A view is stood in, not flown to, so each one is at eye height and
+// the walk controls take it from there.
+const VIEWS = [
+  { name: 'at the front door',   position: [-5.00, 1.60, -6.75], target: [-0.08, 1.20, -6.75] },
+  { name: 'inside',              position: [ 4.20, 1.60, -2.20], target: [ 8.60, 1.40,  0.18] },
+  { name: 'the wall screen',     position: [ 2.23, 1.60, -4.60], target: [ 2.23, 1.35, -1.00] },
+  { name: 'the dining room screen', position: [11.90, 1.60, -2.00], target: [ 8.60, 1.35,  0.18] },
+  { name: 'Greg on his table',   position: [ 6.60, 1.60, -5.00], target: [ 5.04, 0.95, -3.30] },
+  { name: 'the rock in the front yard', position: [-24.0, 1.60, -8.90], target: [-43.6, 3.00, -8.90] },
+]
+
+const params = { place: VIEWS[0].name, view: 'walk', eyeHeight: 1.6, solidWalls: true, volume: 1, time: 0.35, dayLength: 60, paused: false, exposure: 0.45, greg: true, gregSpot: false, rock: true, edges: false }
 let T, scene_, renderer_, camera_, controls_, hint_
 let sky, sun, hemi, dayNight, teleport, walk, houseCenter, markers = [], edgeLines = []
 const devices = []                                  // the wall screen and the projectors
@@ -248,23 +264,32 @@ export async function setup(ctx) {
   })
   dayNight.update(0); refreshEnvironment()
 
-  // ---- start outside the front at eye level, looking at the house ------------
-  // The front door: the 1 m doorway in the west wall, under the porch (ray scan 2026-10-08: wall at
-  // x −0.08, door centred at z −6.75; the porch edge is at x −2.5). Start 2.5 m outside the porch,
-  // at eye level, looking through it at the door.
-  const DOOR = new THREE.Vector3(-0.08, 0, -6.75), PORCH_EDGE_X = -2.5
-  const start = { position: new THREE.Vector3(PORCH_EDGE_X - 2.5, params.eyeHeight, DOOR.z), target: new THREE.Vector3(DOOR.x, 1.2, DOOR.z), view: params.view }
-  let viewCtl = null
-  const reset = () => {                                               // the beginning, for anyone who gets lost
-    walk.disable(); camera.position.copy(start.position); controls.target.copy(start.target); camera.lookAt(start.target)
-    params.view = start.view; viewCtl?.updateDisplay(); setView(start.view)
+  // ---- the chosen places ----------------------------------------------------
+  // VIEWS, at the top of this file. The first of them is where a reader begins:
+  // outside the front door — the 1 m doorway in the west wall, under the porch
+  // (ray scan 2026-10-08: wall at x −0.08, door centred at z −6.75; the porch
+  // edge is at x −2.5) — standing 2.5 m out from the porch, looking through it.
+  let viewCtl = null, placeCtl = null
+  const goTo = which => {
+    const v = typeof which === 'number' ? VIEWS[which] : VIEWS.find(x => x.name === which)
+    if (!v) return null
+    walk.disable()
+    camera.position.fromArray(v.position)
+    controls.target.fromArray(v.target)
+    camera.lookAt(controls.target)
+    controls.update?.()
+    params.place = v.name
+    placeCtl?.updateDisplay()
+    params.view = 'walk'; viewCtl?.updateDisplay(); setView('walk')   // stood in, then walked away from
+    return v
   }
+  const reset = () => goTo(0)                                         // the beginning, for anyone who gets lost
   reset()
   window.addEventListener('keydown', e => { if (e.code === 'Home' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) reset() })
-  const goInside = () => teleport.onSelect({ object: floors[0] ?? ground, point: new THREE.Vector3(4.2, 0.03, -2.2) })
 
   // ---- panel ---------------------------------------------------------------
-  gui.add({ reset }, 'reset').name('reset to the start (Home)')
+  placeCtl = gui.add(params, 'place', VIEWS.map(v => v.name)).name('go to').onChange(goTo)
+  gui.add({ reset }, 'reset').name('back to the start (Home)')
   viewCtl = gui.add(params, 'view', ['walk', 'orbit']).name('view').onChange(setView)
   gui.add(params, 'eyeHeight', 1.0, 2.1, 0.01).name('eye height m').onChange(v => { walk.state.eyeHeight = v })
   gui.add(params, 'solidWalls').name('solid walls').onChange(v => { walk.state.solidWalls = v })
@@ -291,10 +316,9 @@ export async function setup(ctx) {
   fProps.add(params, 'rock').name('the rock').onChange(v => { if (rockObj) rockObj.visible = v })
   gui.add(params, 'edges').name('SketchUp edges').onChange(v => edgeLines.forEach(l => { l.visible = v }))
   gui.add(params, 'exposure', 0.2, 1.5, 0.01).onChange(v => { renderer.toneMappingExposure = v })
-  gui.add({ goInside }, 'goInside').name('go inside')
 
   hint(`${dayNight.clock()} · ${Math.round(triangles).toLocaleString()} triangles · drag to look · W A S D or the wheel to walk · click a floor to teleport · Home resets`)
-  window.__protoAssemblage = { walk, teleport, dayNight, devices, params, reset }   // for poking from DevTools
+  window.__protoAssemblage = { walk, teleport, dayNight, devices, params, reset, goTo, views: VIEWS }   // for poking from DevTools
   // Re-bake the sky environment as the sun moves: often enough that each step is invisible,
   // and only while there is daylight to change.
   let envTimer = 0, envDay = dayNight.daylight

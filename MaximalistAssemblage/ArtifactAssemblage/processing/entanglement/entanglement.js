@@ -3,10 +3,20 @@
  *  by Amy Traylor.
  *
  *  Every pixel of a source image becomes a point in a 3D cube (its R,G,B mapped
- *  to x,y,z). A rotating, flickering subset of those points is drawn, while a
- *  "Twin" pair of movers wander between random points, linked by a line; when
- *  they come close they flare red ("entangle"). Nothing clears the frame, so the
- *  whole thing accumulates into smeared trails — orbit with the mouse.
+ *  to x,y,z). grid.png is a normal map, so every pixel is a unit vector and the
+ *  cloud is a hollow shell at radius SIZER, not a filled cube -- measured, all
+ *  720,000 points sit between 497 and 503. The shell is not evenly covered:
+ *  split into eight bands of equal solid angle, the two green poles hold 23%
+ *  each where an even share would be 12.5%, and the equator holds 8%. That is
+ *  the image, not the code.
+ *
+ *  A rotating, flickering subset of those points is drawn, and a set
+ *  of movers travels between them, each holding its target until it arrives.
+ *  Any two that come within LINK start a link, which strengthens while they
+ *  stay near and lets go once they drift past BREAK -- so a line is distance
+ *  and time, not distance alone. Where three links hold at once, the triangle
+ *  between them fills red at low opacity, and because nothing clears the frame
+ *  those faces settle into the trails.
  *
  *  PeasyCam -> orbitControl() + a camera at distance 3200.
  *  p5 INSTANCE MODE.
@@ -17,7 +27,7 @@
 
   const CONTAINER_ID = "entanglement-sketch";
   const IMG_SRC = "assets/grid.png";
-  const SIZER   = 500;      // cube half-extent
+  const SIZER   = 500;      // cube half-extent, and so the shell's radius
   const STEP    = 2500;     // draw every Nth point (as in the original)
 
   const sketch = function (p) {
@@ -26,69 +36,180 @@
     let numPts = 0;
     let rot = 0.1;
     const inc = 0.0001;
-    let twins = [];
+    let sky;
     let gl;
 
     // ---- Mover (Shiffman) ------------------------------------------------
+    // The cloud is a shell: every pixel of grid.png is a unit vector, so all
+    // 720,000 targets sit at radius 500. A target redrawn every frame averaged
+    // to the middle of that shell, which is the origin, so the movers pooled
+    // there -- measured, a median radius of 337. A target held until it is
+    // reached makes the trip out the thing that happens instead.
+    const ARRIVED = 60;       // near enough to call it reached
+    const SLOWING = 200;      // start braking this far out, so it lands
+    const GIVE_UP = 600;      // frames, so a slow mover is not stuck on one point
+
     class Mover {
       constructor(x, y, z) {
         this.location = p.createVector(x, y, z);
         this.velocity = p.createVector(0, 0, 0);
         this.topspeed = p.random(5, 9);
-        this.mag = p.random(0.001, 0.2);
+        this.mag = p.random(0.03, 0.2);   // steering force, capped per mover
+        this.target = p.createVector(x, y, z);
+        this.held = 0;
+        this.retarget();
       }
-      update(x, y, z) {
-        const target = p.createVector(x, y, z);
-        const acc = p5.Vector.sub(target, this.location);
-        acc.setMag(this.mag);
-        this.velocity.add(acc);
+      retarget() {
+        const q = randPt();
+        this.target.set(q.x, q.y, q.z);
+        this.held = 0;
+      }
+      update() {
+        const desired = p5.Vector.sub(this.target, this.location);
+        const away = desired.mag();
+        // Brake inside SLOWING, so the mover lands on the point instead of
+        // sailing past it and orbiting. Steering toward a target at full tilt
+        // and never braking put the median radius at 626 against a shell of
+        // 500, with excursions past 1600.
+        const speed = away < SLOWING ? this.topspeed * (away / SLOWING) : this.topspeed;
+        desired.setMag(speed);
+        const steer = p5.Vector.sub(desired, this.velocity);
+        steer.limit(this.mag);
+        this.velocity.add(steer);
         this.velocity.limit(this.topspeed);
         this.location.add(this.velocity);
+        this.held++;
+        if (away < ARRIVED || this.held > GIVE_UP) this.retarget();
       }
     }
 
-    // ---- Twin ------------------------------------------------------------
-    class Twin {
+    // ---- the set ---------------------------------------------------------
+    // Every pair carries a strength in 0..1. Distance says whether the pair is
+    // holding this frame; time is the climb and the fall, so a pair that
+    // brushes past draws almost nothing and a pair that travels together draws
+    // a full line. LINK and BREAK are apart on purpose: a link that has formed
+    // holds further out than it took to make, so a line does not stutter on and
+    // off while a pair sits at the threshold.
+    const POINTS = 12;        // movers to begin with
+    const MAX_POINTS = 24;    // clicks past this add nothing; the work is n^3
+    // Measured over fifteen seconds of twelve movers, the pairwise distances
+    // ran 319 at the tenth percentile, 514 at the thirty-third, 616 at the
+    // median. LINK sits near the tenth, so at any moment about one pair in ten
+    // holds and the web stays a web instead of a filled sheet. (Before the
+    // movers held their targets they pooled near the origin and the same
+    // percentiles were 226, 361 and 451 -- the thresholds move with the
+    // movers, so re-measure before changing them.)
+    const LINK  = 320;        // come within this and a pair starts to hold
+    const BREAK = 400;        // drift past this and it lets go
+    const GROW = 0.055;       // how fast a held pair climbs to full
+    const FADE = 0.028;       // and how slowly a loosed one falls away
+    const LINE_ALPHA = 50;    // the line, at full strength
+    const FACE_ALPHA = 4;     // the red face, at full strength
+    const DOT = 9;            // a point, so an unjoined one is still there
+    const DOT_ALPHA = 70;
+    const TRIES = 40;         // attempts at a clear spot before taking the best
+
+    class Constellation {
       constructor() {
-        this.m1 = null; this.m2 = null;
-        this.count = 0; this.trigger = false; this.wait = false;
+        this.movers = [];
+        this.strength = [];        // strength[i][j] for i < j
       }
-      initialize() {
-        const a = randPt(), b = randPt();
-        this.m1 = new Mover(a.x, a.y, a.z);
-        this.m2 = new Mover(b.x, b.y, b.z);
+      // A point arrives where nothing can reach it, so the sketch opens with
+      // twelve points and no lines at all, and a point added by a click comes
+      // in unattached too. Best of TRIES, since on a shell of this size the
+      // later points have less room to be clear in.
+      freeSpot() {
+        let best = null, bestGap = -1;
+        for (let t = 0; t < TRIES; t++) {
+          const q = randPt();
+          let gap = Infinity;
+          for (const m of this.movers) {
+            const L = m.location;
+            const d = p.dist(q.x, q.y, q.z, L.x, L.y, L.z);
+            if (d < gap) gap = d;
+          }
+          if (gap > bestGap) { bestGap = gap; best = q; }
+          if (gap > BREAK) break;        // clear of even a held link
+        }
+        return best;
+      }
+      add() {
+        if (this.movers.length >= MAX_POINTS) return;
+        const q = this.freeSpot();
+        this.movers.push(new Mover(q.x, q.y, q.z));
+        const n = this.movers.length;
+        const next = [];
+        for (let i = 0; i < n; i++) {
+          const row = new Float32Array(n);
+          if (this.strength[i]) row.set(this.strength[i]);  // keep what held
+          next.push(row);
+        }
+        this.strength = next;
       }
       draw() {
-        const a = randPt(), b = randPt();
-        this.m1.update(a.x, a.y, a.z);
-        this.m2.update(b.x, b.y, b.z);
+        const ms = this.movers, n = ms.length;
+        for (const m of ms) m.update();
 
-        p.push();
-        p.stroke(255, 50);
-        p.strokeWeight(2);
-        p.line(this.m1.location.x, this.m1.location.y, this.m1.location.z,
-               this.m2.location.x, this.m2.location.y, this.m2.location.z);
-        p.pop();
-
-        const d1 = p.dist(
-          this.m1.location.x, this.m1.location.y, this.m1.location.z,
-          this.m2.location.x, this.m2.location.y, this.m2.location.z);
-        let localD = 0;
-        if (!this.wait && d1 < 150) {
-          this.trigger = true; this.count = 55; localD = d1;
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const a = ms[i].location, b = ms[j].location;
+            const d = p.dist(a.x, a.y, a.z, b.x, b.y, b.z);
+            const holding = this.strength[i][j] > 0 ? d < BREAK : d < LINK;
+            let s = this.strength[i][j] + (holding ? GROW : -FADE);
+            if (s < 0) s = 0; else if (s > 1) s = 1;
+            this.strength[i][j] = s;
+          }
         }
-        if (this.trigger) this.triggerNode(this.m1.location, this.m2.location, localD);
-      }
-      triggerNode(pts1, pts2, d) {
-        if (this.count > 0) { this.count -= 0.00010; this.wait = true; }
-        else { this.trigger = false; this.wait = false; }
-        d -= this.count;
-        const mapD = 255;
+
+        // The faces go down first, so the lines read over them. A triangle is
+        // only as strong as its weakest side, which is what keeps the red from
+        // arriving before all three links are there.
         p.push();
         p.noStroke();
-        p.fill(mapD, 0, 0, this.count);
-        p.push(); p.translate(pts1.x, pts1.y, pts1.z); drawFacingEllipse(d, d); p.pop();
-        p.push(); p.translate(pts2.x, pts2.y, pts2.z); drawFacingEllipse(d, d); p.pop();
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            if (this.strength[i][j] <= 0) continue;
+            for (let k = j + 1; k < n; k++) {
+              const t = Math.min(this.strength[i][j], this.strength[i][k], this.strength[j][k]);
+              if (t <= 0) continue;
+              const a = ms[i].location, b = ms[j].location, c = ms[k].location;
+              p.fill(255, 0, 0, FACE_ALPHA * t);
+              p.beginShape(p.TRIANGLES);
+              p.vertex(a.x, a.y, a.z);
+              p.vertex(b.x, b.y, b.z);
+              p.vertex(c.x, c.y, c.z);
+              p.endShape();
+            }
+          }
+        }
+        p.pop();
+
+        p.push();
+        p.noFill();
+        p.strokeWeight(2);
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const s = this.strength[i][j];
+            if (s <= 0) continue;
+            const a = ms[i].location, b = ms[j].location;
+            p.stroke(255, LINE_ALPHA * s);
+            p.line(a.x, a.y, a.z, b.x, b.y, b.z);
+          }
+        }
+        p.pop();
+
+        // The points last, over everything. Without these a point that is
+        // joined to nothing is not on the screen at all, and the sketch would
+        // open on an empty cloud rather than on twelve separate points.
+        p.push();
+        p.noStroke();
+        p.fill(255, DOT_ALPHA);
+        for (const m of ms) {
+          p.push();
+          p.translate(m.location.x, m.location.y, m.location.z);
+          p.ellipse(0, 0, DOT, DOT);
+          p.pop();
+        }
         p.pop();
       }
     }
@@ -97,9 +218,6 @@
       const i = Math.floor(p.random(numPts));
       return { x: pts[i * 3], y: pts[i * 3 + 1], z: pts[i * 3 + 2] };
     }
-
-    // ellipse in the XY plane (p5 ellipse works in WEBGL)
-    function drawFacingEllipse(w, h) { p.ellipse(0, 0, w, h); }
 
     // ---- point cloud -----------------------------------------------------
     function buildPoints() {
@@ -160,9 +278,8 @@
       cam.setPosition(0, 0, 3200);
       cam.lookAt(0, 0, 0);
 
-      const t = new Twin();
-      t.initialize();
-      twins.push(t);
+      sky = new Constellation();
+      for (let i = 0; i < POINTS; i++) sky.add();
 
       p.background(0);
     };
@@ -173,15 +290,13 @@
       p.orbitControl();
 
       drawSphere();
-      for (const t of twins) t.draw();
+      sky.draw();
     };
 
     p.mousePressed = function () {
-      // only add a twin on a plain click inside the canvas (ignore orbit drags elsewhere)
+      // only add a point on a plain click inside the canvas (ignore orbit drags elsewhere)
       if (p.mouseX >= 0 && p.mouseX <= p.width && p.mouseY >= 0 && p.mouseY <= p.height) {
-        const t = new Twin();
-        t.initialize();
-        twins.push(t);
+        sky.add();
       }
     };
 

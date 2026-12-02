@@ -64,6 +64,7 @@ function register(el) {
     src: el.dataset.src || '',
     title: el.dataset.title || 'Figure',
     weight: el.dataset.weight || '',
+    does: asList(el.dataset.does),
     fullpage: el.dataset.fullpage || '',
     params: el.dataset.params ? safeJson(el.dataset.params) : {},
     // autoplay=always starts the figure whatever the reader's machine asks
@@ -75,7 +76,7 @@ function register(el) {
     autoplay: el.dataset.autoplay === 'always'
       || (el.dataset.autoplay !== 'false' && !reducedMotion && !saveData),
     poster: stage.querySelector('.fig-poster'),
-    hintEl: null, embed: null, iframe: null,
+    hintEl: null, doesPanel: null, embed: null, iframe: null,
     seenAt: 0, booted: false,
   }
   registry.push(fig)
@@ -91,6 +92,11 @@ function safeJson(s) {
   try { return JSON.parse(s) } catch { return {} }
 }
 
+function asList(s) {
+  const v = safeJson(s || '[]')
+  return Array.isArray(v) ? v.filter(x => typeof x === 'string' && x.trim()) : []
+}
+
 /* ---- the bar across the top of a figure, and the start plate ------------- */
 function chrome(fig) {
   const bar = document.createElement('div')
@@ -98,22 +104,30 @@ function chrome(fig) {
   bar.innerHTML = `<span class="fig-title"></span><span class="fig-hint"></span><span class="spacer"></span>`
   bar.querySelector('.fig-title').textContent = fig.title
   fig.hintEl = bar.querySelector('.fig-hint')
+  if (fig.does.length) bar.insertBefore(doesRow(fig.does), fig.hintEl)
+  fig.doesPanel = fig.does.length ? doesPanel(fig.does) : null
 
   if (fig.kind === 'sketch') {
     createXRButton(() => fig.embed?.renderer).then(btn => btn && bar.appendChild(btn))
-    if (isDev()) bar.appendChild(button('poster', () => savePoster(fig), 'save a still for print and for the fallback'))
+    if (isDev()) bar.appendChild(button('poster', () => savePoster(fig), 'save a still for print and for the fallback', 'camera'))
   }
-  if (document.fullscreenEnabled) bar.appendChild(button('expand', () => toggleFullscreen(fig.stage), 'fill the window'))
+  if (document.fullscreenEnabled) bar.appendChild(button('expand', () => toggleFullscreen(fig.stage), 'fill the window', 'expand'))
   if (fig.fullpage) {
     const a = document.createElement('a')
     a.href = fig.fullpage
     a.target = '_blank'
     a.rel = 'noopener'
-    a.textContent = 'own page'
+    a.className = 'fig-btn'
+    a.innerHTML = icon('page')
+    const name = document.createElement('span')
+    name.className = 'fig-btn-label'
+    name.textContent = 'own page'
+    a.appendChild(name)
     a.title = 'open this figure on its own page'
     bar.appendChild(a)
   }
   fig.stage.appendChild(bar)
+  if (fig.doesPanel) fig.stage.appendChild(fig.doesPanel)
 
   if (!fig.autoplay) {
     const plate = document.createElement('button')
@@ -130,13 +144,148 @@ function chrome(fig) {
   }
 }
 
-function button(label, onClick, title = '') {
+/* ---- the icons in the figure bar -----------------------------------------
+ * One box, one weight, one colour: currentColor, so the button's own state
+ * carries them. The bar sits on top of the figure, where a word is a word
+ * printed over the work, and it is repeated on every figure in the document.
+ *
+ * The label is not removed, only held back: it is a real <span> that is in
+ * the accessibility tree at all times, so a screen reader names the button
+ * whether or not anything is hovering, and the sighted reader gets the word
+ * out on hover and on focus. An aria-label would have named the button and
+ * left a mouse with nothing but a guess. */
+const MOUSE = '<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">'
+  + '<rect x="7.4" y="3.4" width="9.2" height="17.2" rx="4.6"/>'
+  + '<path d="M7.4 9.4h9.2"/></g>'
+const BUTTON = '<path d="M12 3.4A4.6 4.6 0 007.4 8v1.4H12z" fill="currentColor"/>'
+const WHEEL = '<rect x="11" y="4.9" width="2" height="3.6" rx="1" fill="currentColor"/>'
+
+const ICON = {
+  expand: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M15 20h5v-5"/><path d="M9 20H4v-5"/></g>',
+  camera: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">'
+    + '<path d="M3 8.5h3.5L8 6h8l1.5 2.5H21v11H3z"/><circle cx="12" cy="13.5" r="3.4"/></g>',
+  page: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M13 4h7v7"/><path d="M20 4l-9 9"/><path d="M18 14.5V20H4V6h5.5"/></g>',
+
+  /* ---- the four mouse gestures -------------------------------------------
+   * One mouse, drawn the same way every time, so the family reads as one
+   * thing and only the mark changes. The body is 9 wide and 17 tall in the
+   * middle; what tells them apart sits in the gutters either side of it, or
+   * is a part of the mouse itself filled in.
+   *
+   * A filled left button is the whole of the click icon. It is the mark
+   * everyone already knows, and anything added to it is noise. */
+  click: MOUSE + BUTTON,
+  drag: MOUSE + BUTTON
+    + '<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M5.8 12H1.8"/><path d="M3.5 10.2 1.7 12l1.8 1.8"/>'
+    + '<path d="M18.2 12h4"/><path d="M20.5 10.2 22.3 12l-1.8 1.8"/></g>',
+  zoom: MOUSE + WHEEL
+    + '<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+    + '<path d="M20.8 7.4v9.2"/><path d="M19.2 9 20.8 7.4 22.4 9"/>'
+    + '<path d="M19.2 15 20.8 16.6 22.4 15"/></g>',
+  move: MOUSE
+    + '<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">'
+    + '<path d="M2.6 8.2h3"/><path d="M1.2 12.4h4.4"/><path d="M2.6 16.6h3"/></g>',
+
+  /* a blank key cap, for a sketch whose keys are too many to print */
+  keys: '<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">'
+    + '<rect x="3.2" y="5.6" width="17.6" height="12.8" rx="3"/>'
+    + '<path d="M7.4 14.6h9.2" stroke-linecap="round"/></g>',
+}
+
+function icon(name) {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`
+}
+
+/** A button in the figure bar: an icon, and a name that comes out on hover. */
+function button(label, onClick, title = '', glyph = '') {
   const b = document.createElement('button')
   b.type = 'button'
-  b.textContent = label
+  b.className = 'fig-btn'
+  if (glyph) b.innerHTML = icon(glyph)
+  const name = document.createElement('span')
+  name.className = 'fig-btn-label'
+  name.textContent = label
+  b.appendChild(name)
   if (title) b.title = title
   b.addEventListener('click', onClick)
   return b
+}
+
+/* ---- what you can do to this figure --------------------------------------
+ * Not controls. These press nothing: they say what the sketch answers to, so
+ * the figure does not need a sentence of instructions printed across it.
+ *
+ * Each line out of sketches.json is  <gesture>: <what it does>.  A mouse
+ * gesture becomes an icon, because there is no word for it that is shorter
+ * than the drawing. A key becomes a <kbd> with the key printed in it,
+ * because there is one: the key is a single character, and a drawing of a
+ * key cap with nothing in it tells you less than the letter does.
+ *
+ * It is in two pieces. The icons sit in the bar and are hidden from a screen
+ * reader, because an icon is a picture of a word. The words themselves are a
+ * list under the bar that is in the document at all times -- a screen reader
+ * is given every line -- and is only invisible, by opacity, until a pointer
+ * is over the bar or something in the bar takes focus. opacity and not
+ * display, so that it is never out of the accessibility tree.
+ *
+ * It opens on the bar rather than on the figure, because a pointer crosses a
+ * figure on its way elsewhere all day and a panel that opened each time
+ * would be a panel printed over the work. The bar is a thin strip you have
+ * to go to. Focus anywhere in it opens the panel too, so a reader tabbing
+ * through finds out which keys do what -- the reader who most needs it. */
+const ARROWS = ['↑', '↓', '←', '→']
+
+/** The icons, in the bar. A picture of each line, and nothing a reader is
+ *  read: the words are the panel's job. */
+function doesRow(lines) {
+  const row = document.createElement('div')
+  row.className = 'fig-does'
+  row.setAttribute('aria-hidden', 'true')
+  for (const line of lines) {
+    const at = line.indexOf(':')
+    const raw = (at < 0 ? line : line.slice(0, at)).trim()
+    const gesture = raw.toLowerCase()
+    const item = document.createElement('span')
+    item.className = 'does-item'
+    // read off the raw gesture, so the cap carries the key as written: B, not b
+    const keys = /^keys?\b\s*(.*)$/i.exec(raw)
+    if (keys) {
+      const which = keys[1].trim()
+      const caps = which.toLowerCase() === 'arrows' ? ARROWS : which ? [which] : []
+      if (caps.length) {
+        for (const c of caps) {
+          const cap = document.createElement('kbd')
+          cap.textContent = c
+          item.appendChild(cap)
+        }
+      } else {
+        item.insertAdjacentHTML('beforeend', icon('keys'))
+      }
+    } else if (ICON[gesture]) {
+      item.insertAdjacentHTML('beforeend', icon(gesture))
+    } else {
+      item.textContent = gesture          // a gesture with no icon: say it
+    }
+    row.appendChild(item)
+  }
+  return row
+}
+
+/** The words, under the bar: the whole of every line, always in the document
+ *  and only sometimes in sight. */
+function doesPanel(lines) {
+  const panel = document.createElement('ul')
+  panel.className = 'fig-does-panel'
+  panel.setAttribute('aria-label', 'what you can do here')
+  for (const line of lines) {
+    const li = document.createElement('li')
+    li.textContent = line
+    panel.appendChild(li)
+  }
+  return panel
 }
 
 function toggleFullscreen(stage) {
