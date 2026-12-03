@@ -800,7 +800,11 @@ const STANDING = doc.world?.standing !== false
  * first wastes most of its area on the second. So the opening alternates with
  * the chapters -- one shape to a page, never two windows on a page, because
  * she holds one window and the other would stand empty for as long as the page
- * was open. The payload goes through the world block into the body module. */
+ * was open. The payload goes through the world block into the body module.
+ *
+ * It is emitted inside .page, not beside it, so that the page's grid can place
+ * it: fixed in the gutter while there is a gutter, and a block in the measure
+ * once there is not. See figure.window.her in lib/thesis.css. */
 const HER_SHAPES = [
   { name: 'seated',   aspect: '1 / 1', payload: null },
   { name: 'standing', aspect: '2 / 3', payload: 'skin-data-standing.bin' },
@@ -914,13 +918,13 @@ ${topbar(chapter.title)}
 ${railHtml(chapters, chapter.slug)}
 <main class="sheetbox">
   <div class="sheet"></div>
-${standingWindow(her)}
   <div class="page">
   <div class="chapter-head">
     ${chapter.number ? `<div class="kicker">Chapter ${esc(chapter.number)}</div>` : chapter.kicker ? `<div class="kicker">${esc(chapter.kicker)}</div>` : ''}
     <h1>${esc(chapter.title)}</h1>
     ${chapter.abstract ? `<p class="abstract">${inline(chapter.abstract, null)}</p>` : ''}
   </div>
+${standingWindow(her)}
 ${chapter.html}
 ${nav}
   </div>
@@ -942,7 +946,6 @@ ${topbar(doc.shortTitle || doc.title)}
 ${railHtml(chapters, 'index')}
 <main class="sheetbox">
   <div class="sheet"></div>
-${standingWindow()}
   <div class="page">
   <div class="titlepage">
     <div class="kicker">${esc(doc.kicker || '')}</div>
@@ -950,6 +953,7 @@ ${standingWindow()}
     ${doc.subtitle ? `<p class="subtitle">${esc(doc.subtitle)}</p>` : ''}
     <p class="byline">${esc(doc.author)}${doc.affiliation ? `<br>${esc(doc.affiliation)}` : ''}${doc.date ? `<br>${esc(doc.date)}` : ''}</p>
   </div>
+${standingWindow()}
   ${doc.abstract ? `<p class="lead">${inline(doc.abstract, null)}</p>` : ''}
   ${doc.howToRead ? `<div class="aside"><span class="aside-title">How to read this</span>${render(doc.howToRead, { slug: 'index', sections: [], figures: 0, ids: new Set() })}</div>` : ''}
   <h2 id="contents">Contents</h2>
