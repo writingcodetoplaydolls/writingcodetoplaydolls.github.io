@@ -58,20 +58,30 @@ import * as THREE from 'three'
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
-const FILL = 0.74          // how much of a window's height she is asked to fill
+// How much of a window's height she is asked to fill. A head filling three
+// quarters of the frame is a portrait; a whole figure filling three quarters
+// is crowded against the edges, and the asana wants the room around it, so
+// she is asked for less and stands further back for it. The panel's `fills`
+// slider is this number, 0.3 to 1, and `"fill"` in the world block is where
+// it is written down.
+const FILL = 0.55
 
 // How much of her a window shows. The aperture is 60 mm square -- a twin-lens
-// frame -- and a whole standing figure in one is a small figure a long way off
-// with nothing of her face in it, so the crop is a portrait by default. Both
-// numbers are fractions of her height, so they hold for any body however tall:
-// `span` is how much of her the window frames, `centre` is where the middle of
-// that frame sits above her feet.
+// frame. The crop was a head shot while she was a standing capoeirista: a
+// whole standing figure in a square that size is a small figure a long way
+// off with nothing of her face in it. She holds seated asanas now, and the
+// hold is the thing being shown -- cropped to the head there is no pose in
+// the window at all -- so the whole figure is the default, and a seated body
+// is roughly as wide as it is tall, which is the shape of the opening. Both
+// numbers are fractions of her height, so they hold for any body however
+// tall: `span` is how much of her the window frames, `centre` is where the
+// middle of that frame sits above her feet.
 const CROPS = {
   head:   { span: 0.26, centre: 0.90 },   // crown to upper chest: the head shot
   bust:   { span: 0.45, centre: 0.78 },   // waist up
-  figure: { span: 1,    centre: 0.5 },    // all of her, as it was
+  figure: { span: 1,    centre: 0.5 },    // all of her
 }
-const CROP = 'head'
+const CROP = 'figure'
 
 // The two rooms. Dark is the document's own and takes its colour from
 // thesis.json. Light is the one the floating-skin viewers use -- the same
@@ -104,6 +114,12 @@ const MAX_FPS = 30         // the pages are the thing being read; she gets half 
 const WATCH = [14, 26]     // seconds she stays at a window
 const AWAY = [10, 20]      // seconds she stays away
 const TRAVEL = 2.8         // seconds to cross between the two
+// Where she stands when no window is offered her: across the screen, up it,
+// and metres back -- the first two from -1 to 1 as the corners of the frame.
+// The bottom right corner, where the standing window is, so that losing the
+// window moves her back rather than across. Eight metres off, which is just
+// in front of the mist. See stand().
+const PLACE = [0.55, -0.55, 8]
 const DEG = Math.PI / 180
 
 const rand = (a, b) => a + Math.random() * (b - a)
@@ -122,8 +138,10 @@ export function createWorld(config = {}) {
     offset = null,                 // [x, y, z] metres, if its feet are not at its origin
     scale = 0,                     // 0 measures and decides between metres and centimetres
     quiet = false,                 // reduced motion: she stays put
+    payload = null,                // which of the body module's payloads to load, if it has more than one
     room: roomIn = ROOM,           // 0..4, dark to light: which room, see ROOMS
     stay = true,                   // hold a window rather than coming and going
+    place = PLACE,                 // [x, y, metres back] she stands here when no window is open to her
     onBody = null,                 // called once she is in the room: the panel waits on this
     // What the panel finds, once it is written down in thesis.json. `body` is
     // whatever the body module itself calls its tuning: this file passes the
@@ -149,6 +167,9 @@ export function createWorld(config = {}) {
   let room = roomAt(roomIn)
   let floor = null, shade = null
   let held = stay ? 'watch' : null // 'watch' | 'away' | null: held at a window, left to the room, or her own mind
+  // `place: null` gives back the wandering, for a reader who wants the room
+  // to have someone moving about in it rather than someone standing in it.
+  const pinned = Array.isArray(place) && place.length === 3 ? place : null
   const tmp = new THREE.Vector3()
   const toHer = new THREE.Vector3()
   const forward = new THREE.Vector3()
@@ -302,7 +323,10 @@ export function createWorld(config = {}) {
       }
     }
 
-    goAway(true)
+    // She begins where she stands rather than part-way through a drift: the
+    // first frame is the one the reader sees while the page is still settling.
+    if (pinned && held === 'watch') stand()
+    else goAway(true)
     try { onBody?.(body) } catch (err) { console.warn('[world] onBody:', err.message) }
   }
 
@@ -319,7 +343,14 @@ export function createWorld(config = {}) {
     if (typeof make !== 'function') throw new Error(`${bodyModule} exports no createBody`)
     const here = new URL('.', new URL(bodyModule, location.href)).href
     const models = new URL(assets, location.href).href
-    return await make({ THREE, assets: here, models, here, quiet })
+    // `payload` is passed straight through, unread: a body with one payload
+    // ignores it, and a body with several -- the floating skin has a seated
+    // cycle and a standing one -- picks by it. The page says which, because
+    // the window on that page is cut for one of them.
+    // `payload || undefined`, not `payload`: a default parameter in the module
+    // is only taken for undefined, so passing null for "the usual one" would
+    // have it try to load null and the figure would never arrive.
+    return await make({ THREE, assets: here, models, here, quiet, payload: payload || undefined })
   }
 
   /** A body from a rigged model file and its clips: the stand-in that is in
@@ -472,6 +503,13 @@ export function createWorld(config = {}) {
     return placeAt(rand(-0.78, 0.78), rand(-room, room) * 0.55, depth, her / 2, out)
   }
 
+  /** The one place she stands when nothing is open to her, back-projected
+   *  from PLACE the way a window's anchor is -- so it holds wherever the
+   *  frame is, and re-anchors when the window is resized. */
+  function placePoint(out = new THREE.Vector3()) {
+    return placeAt(pinned[0], pinned[1], pinned[2], crop().centre, out)
+  }
+
   const face = at => rig.lookAt(at.x, rig.position.y + (body?.height ?? 1.7) * 0.5, at.z)
 
   /* ---- the two things she does -------------------------------------------- */
@@ -495,6 +533,27 @@ export function createWorld(config = {}) {
     }
   }
 
+  /** Nowhere to stand: the one place, and still.
+   *
+   *  A spread with no window cut on it used to leave her wandering the room
+   *  for good -- a new point every ten to twenty seconds, crossed over three,
+   *  which reads as drifting rather than as someone being there. Held at a
+   *  place she stays in it and faces the reader, a faint shape through the
+   *  writing, until a window does open. `place: null` gives the wandering
+   *  back; `stay: false` is the old coming and going, which this leaves be.
+   *
+   *  The point is recomputed every frame and the rest of it only on the way
+   *  in: rest() on a clip-driven body starts a crossfade, and starting one
+   *  every frame is a body that never gets anywhere. */
+  function stand() {
+    if (!target?.still) {
+      target = { point: new THREE.Vector3(), still: true }
+      body?.rest?.()
+    }
+    placePoint(target.point)
+    rig.position.copy(target.point)
+  }
+
   /** Pick a window she is not already at. Prefers one with nothing in it. */
   function chooseWindow() {
     const clear = windows.filter(w => w.clear !== false)      // not under the panel
@@ -509,6 +568,7 @@ export function createWorld(config = {}) {
     if (quiet) {                                   // reduced motion: she holds one window, barely moving
       const w = windows.find(x => x.open) ?? windows[0]
       if (w) rig.position.copy(anchorFor(w.rect, tmp))
+      else if (pinned) rig.position.copy(placePoint(tmp))
       face(camera.position)
       return
     }
@@ -533,12 +593,14 @@ export function createWorld(config = {}) {
         // waiting out a timer she was never going to finish
         const w = chooseWindow()
         if (w) goWatch(w.rect)
+        else if (pinned && held === 'watch') stand()
         else if (now > until) { target = { point: wanderPoint() }; from = rig.position.clone(); progress = 0; state = 'going' }
       }
     }
 
-    // At or heading to a window she faces the reader; otherwise the way she is going.
-    if (state === 'watching' || state === 'coming') face(camera.position)
+    // At or heading to a window she faces the reader, and standing in her
+    // place she is being looked at too; otherwise the way she is going.
+    if (state === 'watching' || state === 'coming' || target?.still) face(camera.position)
     else if (target?.point) face(target.point)
   }
 

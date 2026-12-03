@@ -35,7 +35,44 @@
   <button onclick="window.print()" title="print, or save as PDF: every figure prints as its still with its address">print</button>
   <div class="progress"></div>
 </header>
-
+<details class="panel" data-panel>
+  <summary title="the room behind the page, and her">
+    <span class="panel-dot" data-her-dot aria-hidden="true"></span>
+    <span class="panel-name">her</span>
+    <span class="panel-read" data-her-read></span>
+  </summary>
+  <div class="panel-body">
+    <div class="panel-her">
+      <h3>where she is</h3>
+      <div class="panel-row" role="group" aria-label="where she is">
+        <button data-her="watch" title="keep her at a window, watching you read">at a window</button>
+        <button data-her="auto" title="let her come and go as she does">let her be</button>
+        <button data-her="away" title="leave her to the room">away</button>
+      </div>
+      <div class="panel-row" role="group" aria-label="how much of her a window frames">
+        <button data-crop="head" title="her head in the window: the portrait the frame is for">head</button>
+        <button data-crop="bust" title="waist up">bust</button>
+        <button data-crop="figure" title="all of her, which puts her a long way off">whole</button>
+      </div>
+      <label title="how much of the window she fills">fills<input type="range" min="0.3" max="1" step="0.01" data-her-fill aria-label="how much of the window she fills"><output data-out="fill"></output></label>
+      <label title="where the mist begins: low and she is a rumour behind the page">presence<input type="range" min="0" max="1" step="0.02" data-her-presence aria-label="how far back the mist begins"><output data-out="presence"></output></label>
+      <div class="panel-row">
+        <button data-her="next" title="move her to the next window on this page">next window</button>
+        <button data-her="play" title="stop the room moving">pause</button>
+      </div>
+      <details class="panel-sub" data-skin hidden>
+        <summary>her surface</summary>
+        <p class="panel-note" data-skin-note hidden>Nowhere here to see her: scroll to a window this panel is not covering.</p>
+        <div data-skin-controls></div>
+      </details>
+    </div>
+    <h3>the page over her</h3>
+    <label title="how solid the page is over the room behind it">page<input type="range" min="0.25" max="1" step="0.01" data-page-alpha aria-label="page opacity"><output data-out="alpha"></output></label>
+    <div class="panel-row panel-keep">
+      <button data-her="copy" title="the world block for thesis.json, with everything you have changed">copy settings</button>
+    </div>
+  </div>
+</details>
 <nav class="rail" aria-label="Contents">
   <button class="rail-close" aria-label="close contents">&times;</button>
   <h2>Maximalist Assemblage</h2>
@@ -58,6 +95,10 @@
 </nav>
 <main class="sheetbox">
   <div class="sheet"></div>
+  <figure class="window her her--seated" data-fig="window" data-title="the room" aria-hidden="true">
+    <div class="fig-stage" style="--fig-aspect:1 / 1"></div>
+  </figure>
+
   <div class="page">
   <div class="chapter-head">
     <div class="kicker">Chapter 7</div>

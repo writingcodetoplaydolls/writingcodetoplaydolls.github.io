@@ -505,6 +505,68 @@ figure.fig--full .fig-stage { border-radius: 0; border-left: 0; border-right: 0;
 }
 .fig-bar button:hover, .fig-bar a:hover { background: rgba(16, 16, 12, .85); border-color: #f2f0ea; }
 
+/* An icon button in the figure bar. The bar sits on the figure, so a word
+   there is a word printed over the work, and the bar repeats on every figure
+   in the document. The name is held back rather than removed: it stays a real
+   <span> in the accessibility tree, and comes out on hover and on focus.
+   32 square at rest — WCAG 2.5.8 asks for 24, and the old text buttons were
+   19 high, which was under it. */
+.fig-btn {
+  display: inline-flex; align-items: center;
+  min-width: 32px; min-height: 32px; padding: .35rem; box-sizing: border-box;
+  border-radius: 5px;
+}
+.fig-btn svg { width: 17px; height: 17px; display: block; flex: 0 0 auto; }
+.fig-btn-label {
+  max-width: 0; overflow: hidden; opacity: 0;
+  transition: max-width .18s ease, opacity .18s ease, margin-left .18s ease;
+}
+.fig-btn:hover .fig-btn-label,
+.fig-btn:focus-visible .fig-btn-label { max-width: 11ch; opacity: 1; margin-left: .35rem; }
+/* no icon to stand in for it: the word is the button */
+.fig-btn:not(:has(svg)) .fig-btn-label { max-width: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fig-btn-label { transition: none; } }
+
+/* What the figure answers to: a click, a drag, a key. Icons in the bar, and
+   the words in a list under it that opens when the bar is hovered or holds
+   focus. The chips carry their own ground, dark and nearly opaque, because
+   what is behind them is a sketch and could be any colour at all. Measured
+   over white, the worst case: 12.48:1 for the icons, where 1.4.11 asks 3:1,
+   and 8.17:1 for the letter on a key cap, where 1.4.3 asks 4.5:1. Over black
+   they are 17.16:1 and 12.12:1. */
+.fig-does { display: inline-flex; align-items: center; gap: .25rem; pointer-events: auto; }
+.does-item {
+  display: inline-flex; align-items: center; gap: .2rem;
+  min-height: 28px; padding: .2rem .3rem; box-sizing: border-box;
+  color: #f2f0ea; background: rgba(14, 14, 10, .88);
+  border: 1px solid rgba(242, 240, 234, .32); border-radius: 5px;
+}
+.does-item svg { width: 20px; height: 20px; display: block; flex: 0 0 auto; }
+/* a key is one character wide, so the cap can hold the key itself */
+.does-item kbd {
+  font: 600 .66rem/1 var(--sans); min-width: 1.1em; padding: .2rem .25rem;
+  text-align: center; color: #f8f6f0;
+  background: rgba(242, 240, 234, .16);
+  border: 1px solid rgba(242, 240, 234, .55); border-bottom-width: 2px;
+  border-radius: 3px;
+}
+.fig-does-panel {
+  position: absolute; z-index: 4; left: .55rem; top: 2.3rem; margin: 0;
+  max-width: min(32ch, calc(100% - 1.1rem));
+  list-style: none; padding: .45rem .6rem;
+  font: .76rem/1.45 var(--sans); color: #f8f6f0;
+  background: rgba(14, 14, 10, .92);
+  border: 1px solid rgba(242, 240, 234, .3); border-radius: 6px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .18s ease;
+}
+.fig-does-panel li + li { margin-top: .2rem; }
+.fig-bar:hover + .fig-does-panel,
+.fig-bar:focus-within + .fig-does-panel { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fig-does-panel { transition: none; } }
+/* On paper the bar is gone, so the list has nothing to hang under. */
+@media print { .fig-does-panel { display: none; } }
+
 /* the start plate for a figure that does not boot by itself */
 .fig-start {
   position: absolute; inset: 0; z-index: 2;
@@ -575,6 +637,52 @@ figure.window .fig-stage::after {
   opacity: .7;
 }
 figure.window figcaption { color: var(--ink-faint); font-style: italic; }
+
+/* ---- the standing window ------------------------------------------------
+ * The opening every page has, whether or not the writing asked for one, so
+ * there is always somewhere she can be seen rather than only guessed at.
+ *
+ * It is fixed in the margin rather than set in the grid, and the two things it
+ * is not are the reasons. A window in the flow scrolls away after a screenful.
+ * A window given rows of the grid takes them from the sidenotes, which are in
+ * that column too. The margin beside the measure is empty, so nothing has to
+ * move to make room for her, and she does not leave.
+ *
+ * The grid is  1fr | measure | gap | gutter | 1fr , centred, so the gutter
+ * begins measure + gap past the left edge of the content; above 78rem the
+ * contents rail pushes that content right by half the rail's width. */
+figure.window.her {
+  --her-block: calc(var(--measure) + var(--gap) + var(--gutter));
+  position: fixed; z-index: 1; float: none;
+  bottom: 2.5rem;                    /* down in the corner, out from under the running head */
+  left: calc(50% - var(--her-block) / 2 + var(--measure) + var(--gap));
+  width: var(--win-size); margin: 0;
+}
+@media (min-width: 78rem) {
+  body.has-rail figure.window.her {
+    left: calc(50% + var(--rail) / 2 - var(--her-block) / 2 + var(--measure) + var(--gap));
+  }
+}
+/* No gutter to stand in, no standing window: this is the width at which the
+   grid already brings an authored window into the measure, and a fixed opening
+   over a column this narrow would be over the writing. She is behind the page
+   here, and world.js holds her at her place. */
+@media (max-width: 62rem) { figure.window.her { display: none; } }
+/* Nothing behind it is worse than no frame at all, and the book is its own
+   layout with its own openings. */
+body.no-world figure.window.her, body.book figure.window.her { display: none; }
+/* The opening is the shape of the cycle the page is showing: a square for the
+   seated asanas, which are as wide as they are tall, and a portrait for the
+   standing ones, which are twice as tall as they are wide. The build sets
+   --fig-aspect per page. The cap keeps a tall one clear of the running head on
+   a short window; she is framed from the opening's real rectangle, so a window
+   the cap has shortened simply frames less of the room. */
+figure.window.her .fig-stage { max-height: calc(100vh - 9rem); }
+
+/* Something in the margin has reached it: lib/windows.js says so, and the
+   writing has the place. Hidden and not removed, so it knows where to come
+   back to -- see the note there. */
+figure.window.her--busy { visibility: hidden; }
 
 figcaption {
   font: .85rem/1.55 var(--sans); color: var(--ink-soft);
