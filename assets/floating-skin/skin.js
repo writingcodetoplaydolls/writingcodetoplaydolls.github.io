@@ -251,7 +251,7 @@ export async function createBody({ THREE, assets, quiet = false, payload = 'skin
     const sc = ci, sf = poseFrame; ci = k; poseFrame = 0; figYaw[k] = 0;
     buildPose(); computeM(Rof);
     const rx = G[17*16+3] - G[16*16+3], rz = G[17*16+11] - G[16*16+11];  // right-shoulder vector
-    figYaw[k] = -Math.atan2(-rz, rx);                                    // turn forward toward +Z
+    figYaw[k] = -Math.atan2(-rz, rx) + Math.PI;                          // face +Z (her front, not her back) toward the reader
     ci = sc; poseFrame = sf;
   }
   for (let k = 0; k < clips.length; k++) aimClip(k);
