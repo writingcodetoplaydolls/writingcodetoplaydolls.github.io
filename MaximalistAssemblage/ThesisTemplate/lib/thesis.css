@@ -171,13 +171,6 @@ canvas.world {
 @media (max-width: 40rem) {
   body { font-size: 1.05rem; line-height: 1.65; }
 }
-/* with no gutter to put her in she comes back into the measure, as a block:
-   a float in a column this narrow would leave four words to the line */
-@media (max-width: 62rem) {
-  .page > figure.window { grid-column: main-start / main-end; width: auto; }
-  .page > figure.window .fig-stage { margin-inline: auto; }
-}
-
 .page > * { grid-column: main-start / main-end; position: relative; z-index: 1; }
 .page > .wide { grid-column: main-start / side-end; }
 .page > .full { grid-column: full-start / full-end; }
@@ -199,6 +192,24 @@ canvas.world {
 .page > figure.window.wide, .page > figure.window.full { width: auto; }
 .page > figure.window.wide { grid-column: main-start / side-end; }
 .page > figure.window.full { grid-column: full-start / full-end; }
+
+/* With no gutter to put a window in, it comes back into the measure as a
+   block: a float in a column this narrow would leave four words to the line.
+   `grid-row: auto` with it, or it keeps the three rows it spans in the margin
+   and leaves two empty ones under itself in a single-column grid.
+
+   After the rules above and not before them. Both are one class and one
+   element against a child of .page, so of two equal claims the one written
+   later wins -- and written before them this said nothing at all: an authored
+   window went on taking side-start / side-end, which below this width is the
+   16 px margin track they both collapse onto. */
+@media (max-width: 62rem) {
+  .page > figure.window {
+    grid-column: main-start / main-end; grid-row: auto;
+    width: auto; margin: 2.5rem 0;
+  }
+  .page > figure.window .fig-stage { margin-inline: auto; }
+}
 
 /* ---- running head -------------------------------------------------------- */
 .topbar {
@@ -663,11 +674,26 @@ figure.window.her {
     left: calc(50% + var(--rail) / 2 - var(--her-block) / 2 + var(--measure) + var(--gap));
   }
 }
-/* No gutter to stand in, no standing window: this is the width at which the
-   grid already brings an authored window into the measure, and a fixed opening
-   over a column this narrow would be over the writing. She is behind the page
-   here, and world.js holds her at her place. */
-@media (max-width: 62rem) { figure.window.her { display: none; } }
+/* No gutter to stand in, so she comes into the measure, as an authored window
+   already does at this width. She is a block in the column now and not a
+   corner of the frame: scrolled past once a chapter rather than held in a
+   place the writing would have to run under. On a column this narrow a fixed
+   opening has the text scrolling behind it, and there is no padding that keeps
+   the writing clear of something that does not move -- so everpresent and
+   never over the writing cannot both hold here, and the writing wins.
+
+   It is in the page's grid for this: the window is emitted inside .page, so
+   `.page > *` gives it the measure and these four lines only have to undo the
+   fixed placement. */
+@media (max-width: 62rem) {
+  figure.window.her {
+    position: static;
+    left: auto; bottom: auto;
+    width: auto;
+    margin: 2.5rem 0;
+  }
+  figure.window.her .fig-stage { margin-inline: auto; }
+}
 /* Nothing behind it is worse than no frame at all, and the book is its own
    layout with its own openings. */
 body.no-world figure.window.her, body.book figure.window.her { display: none; }

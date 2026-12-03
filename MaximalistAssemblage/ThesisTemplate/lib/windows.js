@@ -45,11 +45,18 @@ export function createWindows({ world = null } = {}) {
     // so the next refresh would find nothing in its way and bring it straight
     // back, on and off for as long as the reader held still. Hidden, its place
     // is still known, and no hole is cut for it.
+    //
+    // Only while it is fixed. Below the gutter breakpoint it is a block in the
+    // measure, where it is in the flow with everything else and nothing can be
+    // over it. It is also a `.page > figure.window` itself there -- so without
+    // skipping its own stage it would find its own opening in its way and give
+    // way to itself, for as long as the page stayed open.
     const standing = document.querySelector('figure.window.her')
     if (standing) {
+      const fixed = getComputedStyle(standing).position === 'fixed'
       const sr = standing.getBoundingClientRect()
-      const inTheWay = [...document.querySelectorAll('.page > .sidenote, .page > figure.window .fig-stage')]
-        .some(el => overlaps(el.getBoundingClientRect(), sr))
+      const inTheWay = fixed && [...document.querySelectorAll('.page > .sidenote, .page > figure.window .fig-stage')]
+        .some(el => !standing.contains(el) && overlaps(el.getBoundingClientRect(), sr))
       standing.classList.toggle('her--busy', inTheWay)
     }
 
