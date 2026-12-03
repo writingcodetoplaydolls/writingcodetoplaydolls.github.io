@@ -84,20 +84,8 @@ muted to autoplay; click resumes it if a browser blocks it.
 trails. The SVG paths are inlined (no file needed). **space** pause, **b** clear.
 
 **entanglement** — every pixel of `assets/grid.png` becomes a 3-D point; a
-rotating subset flickers while a set of movers wanders among them. It opens
-on twelve points with nothing joining them; two that come near link by a
-line that strengthens the longer they stay near and lets go when they part,
-and where three links hold the triangle between them fills red at low
-opacity.
-**Drag** to orbit, **click** to add a point, **b** to clear trails.
-
-**entanglementattractors** -- the same, with the points pulling on each
-other: each is drawn toward the middle of whatever is within PULL and shoved
-out of whatever is within KEEP, which sits just under LINK, so joining and
-parting are one movement. Sixteen points to entanglement's twelve, and it
-runs slower -- measured, mean speed 1.27 against 1.68, with 3.3 partings a
-second against 2.5 at twelve. A face waits until all three of its sides are
-strong, which entanglement does not ask for. Same gestures.
+rotating subset flickers while "twin" movers wander and flare red when they meet.
+**Drag** to orbit, **click** to add a twin pair, **b** to clear trails.
 
 **switchscenes** — an "art-making machine": a shape travels and wraps, leaving
 long trails. Keys: **space** randomize everything · **0–3** shape (rect/ellipse/

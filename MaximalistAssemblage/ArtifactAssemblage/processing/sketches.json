@@ -10,132 +10,26 @@
     "the frame. aspect is the shape it was drawn in. ready false means it does",
     "not run yet, and the build says so rather than publishing a blank frame.",
     "",
-    "does is what the sketch answers to, taken from its own code and not from a",
-    "guess. Each line is  <gesture>: <what it does>.  The gesture draws itself as",
-    "an icon in the figure's bar; the words after the colon are there too, held",
-    "back until a pointer is over the figure or something in its bar has focus.",
-    "A screen reader is given the whole line, always.",
-    "",
-    "    click   drag   zoom   move      a mouse icon, one of four",
-    "    key X                           a key cap with X printed in it",
-    "    keys arrows | keys              a cap, or a row of them",
-    "",
-    "Nothing is listed that the code does not answer to. blackholestars sets a",
-    "mouse uniform its shader never declares, so the pointer is not in its list.",
-    "",
-    "Adding a sketch: put its folder here and add a line. Nothing else knows",
-    "the list. The sketch's own page reads this file for its does, so the list",
-    "is written once and only here."
+    "Adding a sketch: put its folder here and add a line. Nothing else knows the",
+    "list."
   ],
   "sketches": {
-    "aidanchevron": {
-      "title": "Chevron Donuts", "aspect": "1 / 1", "ready": true,
-      "does": []
-    },
-    "blackholeshader14": {
-      "title": "Black Hole Shader (July 14)", "aspect": "1 / 1", "ready": true,
-      "does": [
-        "move: the hole follows the pointer",
-        "keys arrows: up and down the radius, left and right the speed",
-        "key 0: back to how it started"
-      ]
-    },
-    "blackholeshader16": {
-      "title": "Black Hole Shader", "aspect": "1 / 1", "ready": true,
-      "does": [
-        "move: the hole follows the pointer",
-        "keys arrows: up and down the radius, left and right the speed",
-        "keys: W and S the bumpiness, A and D the spacing of the rings",
-        "key 0: back to how it started"
-      ]
-    },
-    "blackholestars": {
-      "title": "Black Hole Stars", "aspect": "16 / 9", "ready": true,
-      "does": [
-        "click: collapses the field",
-        "key space: collapses the field",
-        "key R: starts it over"
-      ]
-    },
-    "embryos": {
-      "title": "Embryo Cell Division", "aspect": "1 / 1", "ready": true,
-      "does": [
-        "click: starts the video (a tap does too)",
-        "key R: divides again from one cell"
-      ]
-    },
-    "entanglement": {
-      "title": "Entanglement", "aspect": "1 / 1", "ready": true,
-      "does": [
-        "click: another point",
-        "drag: turns the view",
-        "zoom: in and out",
-        "key B: clears the trails"
-      ]
-    },
-    "entanglementattractors": {
-      "title": "Entanglement Attractors", "aspect": "1 / 1", "ready": true,
-      "does": [
-        "click: another point",
-        "drag: turns the view",
-        "zoom: in and out",
-        "key B: clears the trails"
-      ]
-    },
-    "lsystems1": {
-      "title": "L-System 1", "aspect": "1 / 1", "ready": true,
-      "does": ["click: a new angle, drawn again"]
-    },
-    "lsystems2a": {
-      "title": "L-System 2a", "aspect": "1 / 1", "ready": true,
-      "does": ["click: draws it again"]
-    },
-    "lsystems3": {
-      "title": "L-System 3", "aspect": "1 / 1", "ready": true,
-      "does": ["click: draws it again"]
-    },
-    "lsystems3a": {
-      "title": "L-System 3a", "aspect": "1 / 1", "ready": true,
-      "does": ["click: draws it again"]
-    },
-    "molnarshouse": {
-      "title": "Molnar's House", "aspect": "1 / 1", "ready": true,
-      "does": []
-    },
-    "playhouse": {
-      "title": "Play House", "aspect": "16 / 9", "ready": true,
-      "does": [
-        "click: the next house (a tap starts the sound)",
-        "key B: clears to white"
-      ]
-    },
-    "sphereharmonics": {
-      "title": "Sphere Harmonics", "aspect": "1 / 1", "ready": true,
-      "does": [
-        "move: turns the shape",
-        "key R: a new shape"
-      ]
-    },
-    "switchscenes": {
-      "title": "Switch Scenes", "aspect": "1 / 1", "ready": true,
-      "does": [
-        "click: clears to black",
-        "key space: a new scene, every number of it at once",
-        "keys arrows: up and down the step, left and right the drift",
-        "keys: 0 to 3 pick a scene. D the direction, R the rotation, C the colours, B clears. L and K the light, W and Q the stroke, A and F the alpha"
-      ]
-    },
-    "tiltawhirl": {
-      "title": "Tilt-A-Whirl", "aspect": "1 / 1", "ready": true,
-      "does": [
-        "key space: holds it still",
-        "key B: clears the ground"
-      ]
-    },
-    "traylorcinema": {
-      "title": "Traylor Cinema", "aspect": "16 / 9", "ready": false,
-      "why": "needs 465 frames in assets/images/ that are not here yet",
-      "does": ["click: starts the sound (a tap does too)"]
-    }
+    "aidanchevron":      { "title": "Chevron Donuts",              "aspect": "1 / 1",  "ready": true },
+    "blackholeshader14": { "title": "Black Hole Shader (July 14)", "aspect": "1 / 1",  "ready": true },
+    "blackholeshader16": { "title": "Black Hole Shader",           "aspect": "1 / 1",  "ready": true },
+    "blackholestars":    { "title": "Black Hole Stars",            "aspect": "16 / 9", "ready": true },
+    "embryos":           { "title": "Embryo Cell Division",        "aspect": "1 / 1",  "ready": true },
+    "entanglement":      { "title": "Entanglement",                "aspect": "1 / 1",  "ready": true },
+    "lsystems1":         { "title": "L-System 1",                  "aspect": "1 / 1",  "ready": true },
+    "lsystems2a":        { "title": "L-System 2a",                 "aspect": "1 / 1",  "ready": true },
+    "lsystems3":         { "title": "L-System 3",                  "aspect": "1 / 1",  "ready": true },
+    "lsystems3a":        { "title": "L-System 3a",                 "aspect": "1 / 1",  "ready": true },
+    "molnarshouse":      { "title": "Molnar's House",              "aspect": "1 / 1",  "ready": true },
+    "playhouse":         { "title": "Play House",                  "aspect": "16 / 9", "ready": true },
+    "sphereharmonics":   { "title": "Sphere Harmonics",            "aspect": "1 / 1",  "ready": true },
+    "switchscenes":      { "title": "Switch Scenes",               "aspect": "1 / 1",  "ready": true },
+    "tiltawhirl":        { "title": "Tilt-A-Whirl",                "aspect": "1 / 1",  "ready": true },
+    "traylorcinema":     { "title": "Traylor Cinema",              "aspect": "16 / 9", "ready": false,
+                           "why": "needs 465 frames in assets/images/ that are not here yet" }
   }
 }
