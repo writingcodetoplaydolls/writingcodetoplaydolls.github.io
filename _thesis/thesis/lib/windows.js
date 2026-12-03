@@ -87,6 +87,11 @@ export function createWindows({ world = null } = {}) {
       boxes
         .filter(b => onScreen(b.rect) && b.el.closest('figure.window'))
         .map(b => ({
+          // The opening itself, not where it was. A window in the margin never
+          // moves and could be known by its rectangle; one in the measure moves
+          // with every scroll, and by the time the world compared rectangles it
+          // had decided the window was gone and sent her off across the room.
+          el: b.el.closest('figure.window'),
           rect: b.rect,
           open: !b.el.querySelector('canvas, iframe'),
           clear: !(pr && overlaps(b.rect, pr)),

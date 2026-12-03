@@ -812,8 +812,8 @@ const HER_SHAPES = [
 const herShape = i => HER_SHAPES[((i % HER_SHAPES.length) + HER_SHAPES.length) % HER_SHAPES.length]
 
 const standingWindow = (shape = HER_SHAPES[0]) => STANDING
-  ? `  <figure class="window her her--${shape.name}" data-fig="window" data-title="the room" aria-hidden="true">
-    <div class="fig-stage" style="--fig-aspect:${shape.aspect}"></div>
+  ? `  <figure class="window her her--${shape.name}" data-fig="window" data-title="the room">
+    <div class="fig-stage" style="--fig-aspect:${shape.aspect}" aria-hidden="true"></div>
   </figure>
 `
   : ''
