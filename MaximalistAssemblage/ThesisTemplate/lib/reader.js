@@ -680,9 +680,55 @@ function mountChapter() {
   modeLabel()
 
   mountFigures(document, { onChange: () => windows?.schedule() })
+  wireHerSave()
   wireSidenotes()
   position()
   windows?.schedule()
+}
+
+/* ---- a still of her window ------------------------------------------------
+ * The sketches have had "save frame" all along and her window had nothing: she
+ * is drawn into the one canvas behind every page, so there is no canvas of her
+ * own to read. world.snapshot() renders a frame to order and cuts her window's
+ * rectangle out of it, which is the same picture the reader is looking at.
+ *
+ * Under the opening and not across it. A window is an opening and nothing
+ * else -- a bar over it would be furniture standing in the room -- and the
+ * stage stays aria-hidden, decorative, with the one control outside it where a
+ * screen reader can reach it. */
+function wireHerSave() {
+  const fig = document.querySelector('figure.window.her')
+  const stage = fig?.querySelector('.fig-stage')
+  if (!fig || !stage || fig.querySelector('.win-save')) return
+  const btn = document.createElement('button')
+  btn.type = 'button'
+  btn.className = 'win-save'
+  btn.textContent = 'save frame'
+  btn.title = 'save what is in this window as a PNG'
+  btn.addEventListener('click', () => {
+    const say = word => {
+      const was = btn.textContent
+      btn.textContent = word
+      setTimeout(() => { btn.textContent = was }, 1400)
+    }
+    const url = world?.snapshot?.(stage.getBoundingClientRect())
+    if (!url) return say('nothing to save')
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${(document.title.split('—')[0] || 'the-room').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${stampNow()}.png`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    say('saved')
+  })
+  fig.appendChild(btn)
+}
+
+/** yyyymmdd-hhmmss, so one save does not overwrite the last. */
+function stampNow() {
+  const d = new Date()
+  const two = n => String(n).padStart(2, '0')
+  return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`
 }
 
 function unmountChapter() {

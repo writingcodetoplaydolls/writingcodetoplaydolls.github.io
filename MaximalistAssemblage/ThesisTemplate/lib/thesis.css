@@ -236,6 +236,21 @@ canvas.world {
   width: 6rem; height: 1rem; accent-color: var(--mark); background: none; cursor: pointer;
 }
 .progress { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--mark); width: 0; }
+/* A phone cannot hold the whole row, and a flex row that cannot hold its
+   children does not clip them: it makes the document as wide as they are. The
+   page is only as wide as the viewport, so the sheet was too -- and the strip
+   past its right edge had no sheet over it and showed the lit room straight
+   through, which is the grey band down the side of a narrow screen. It also
+   carried "stop the room" off the edge, and that is the control WCAG 2.2.2
+   asks for. So it wraps, and everything stays reachable.
+
+   The book toggle goes: createBook wants 64rem and 30rem to enter, so below
+   that the button is a switch with nothing on the other end. */
+@media (max-width: 62rem) {
+  .topbar { flex-wrap: wrap; row-gap: .4rem; }
+  .topbar [data-mode-toggle] { display: none; }
+  .topbar .where { flex: 1 1 100%; order: -1; }
+}
 
 /* ---- her panel -----------------------------------------------------------
    The controls for the room behind the page. Collapsed it is a pill in the
@@ -709,6 +724,18 @@ figure.window.her .fig-stage { max-height: calc(100vh - 9rem); }
    writing has the place. Hidden and not removed, so it knows where to come
    back to -- see the note there. */
 figure.window.her--busy { visibility: hidden; }
+
+/* Under the opening, not across it: the window stays a window. Quiet until it
+   is wanted -- it is the only furniture on the page that is not the writing. */
+.win-save {
+  display: block; margin: .4rem 0 0 auto;
+  font: .72rem/1.4 var(--sans); color: var(--ink-faint);
+  background: none; border: 1px solid var(--rule); border-radius: 999px;
+  padding: .12rem .6rem; cursor: pointer; white-space: nowrap;
+}
+.win-save:hover, .win-save:focus-visible { color: var(--ink); border-color: var(--ink-faint); background: var(--bg-raised); }
+figure.window.her--busy .win-save { display: none; }
+@media print { .win-save { display: none; } }
 
 figcaption {
   font: .85rem/1.55 var(--sans); color: var(--ink-soft);

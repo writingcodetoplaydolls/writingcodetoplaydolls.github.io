@@ -513,12 +513,21 @@ export function createWorld(config = {}) {
   const face = at => rig.lookAt(at.x, rig.position.y + (body?.height ?? 1.7) * 0.5, at.z)
 
   /* ---- the two things she does -------------------------------------------- */
-  function goWatch(rect) {
-    state = 'coming'
-    target = { rect }
+  /** Take a window. Held at one she is simply in it: the reader asked for her
+   *  to stay, and crossing the room to get there is the moving about they
+   *  asked to be rid of. Left to her own mind she walks to it as before. */
+  function goWatch(w) {
+    target = { rect: w.rect, el: w.el ?? null }
     from = rig.position.clone()
     progress = 0
     body.rest?.()
+    if (held === 'watch') {
+      state = 'watching'
+      rig.position.copy(anchorFor(target.rect, tmp))
+      until = performance.now() / 1000 + rand(...WATCH)
+    } else {
+      state = 'coming'
+    }
   }
 
   function goAway(immediate = false) {
@@ -592,7 +601,7 @@ export function createWorld(config = {}) {
         // held at a window, she takes the first one to appear rather than
         // waiting out a timer she was never going to finish
         const w = chooseWindow()
-        if (w) goWatch(w.rect)
+        if (w) goWatch(w)
         else if (pinned && held === 'watch') stand()
         else if (now > until) { target = { point: wanderPoint() }; from = rig.position.clone(); progress = 0; state = 'going' }
       }
@@ -652,6 +661,35 @@ export function createWorld(config = {}) {
     renderer.render(scene, camera)
   }
 
+  /** A still of the room, cropped to a rectangle on the page -- what is in a
+   *  window, at the size it is drawn.
+   *
+   *  Rendered to order, here, and read in the same turn. The drawing buffer is
+   *  not preserved: anything read back a tick later is a blank image, which is
+   *  the usual way this is got wrong. The crop is in device pixels, because
+   *  that is what the canvas holds, and it is clamped to the canvas so a window
+   *  half off the screen gives the half that was drawn rather than nothing.
+   *
+   *  Gives back a data URL, or null if there is nothing to take a picture of.
+   *  @param {{left:number,top:number,width:number,height:number}|null} rect
+   */
+  function snapshot(rect = null) {
+    if (!renderer || !canvas) return null
+    renderer.render(scene, camera)
+    if (!rect) return canvas.toDataURL('image/png')
+    const r = renderer.getPixelRatio()
+    const x = Math.max(0, Math.round(rect.left * r))
+    const y = Math.max(0, Math.round(rect.top * r))
+    const w = Math.min(canvas.width - x, Math.round(rect.width * r))
+    const h = Math.min(canvas.height - y, Math.round(rect.height * r))
+    if (w < 1 || h < 1) return null
+    const out = document.createElement('canvas')
+    out.width = w
+    out.height = h
+    out.getContext('2d').drawImage(canvas, x, y, w, h, 0, 0, w, h)
+    return out.toDataURL('image/png')
+  }
+
   /** Stop the room, or start it again. This is the reader's own switch, so it
    *  outranks play(): coming back to the tab does not undo it. */
   function setPaused(v) {
@@ -671,21 +709,31 @@ export function createWorld(config = {}) {
     // unless the reader is holding her at a window, in which case she moves to
     // whatever window this page has instead of leaving
     if (state === 'watching' || state === 'coming') {
-      const still = windows.find(w => near(w.rect, target?.rect))
+      const still = windows.find(w => same(w, target))
+      if (still) target.rect = still.rect      // it moved with the page; she moves with it
       if (!still) {
         const w = held === 'watch' ? chooseWindow() : null
-        if (w) goWatch(w.rect)
-        else goAway()
+        if (w) goWatch(w)
+        // Held at a window with no other to take, she stays exactly where she
+        // is. The window has not been taken away, only scrolled off, and it
+        // comes back when the reader scrolls back. Sending her off here was
+        // what crossed the screen on a narrow page: an opening in the measure
+        // leaves the list on every scroll.
+        else if (held !== 'watch') goAway()
       } else if (still.clear === false) {
         // the panel has opened over the window she is in: step aside to a
         // clear one if the page has one, and stay put if it has not
         const w = windows.find(x => x.clear !== false && x.open) ?? windows.find(x => x.clear !== false)
-        if (w) goWatch(w.rect)
+        if (w) goWatch(w)
       }
     }
     if (paused) renderOnce()        // the page moved; she should be where its windows are
   }
 
+  /** The same opening as the one she has. By element where there is one, so a
+   *  window that scrolls is still itself; by rectangle for anything that
+   *  reaches setWindows without one. */
+  const same = (w, t) => !!w && !!t && (w.el && t.el ? w.el === t.el : near(w.rect, t.rect))
   const near = (a, b) => !!a && !!b && Math.abs(a.left - b.left) < 2 && Math.abs(a.top - b.top) < 2
 
   /** Send her to a window now, rather than waiting for her to choose one.
@@ -694,7 +742,7 @@ export function createWorld(config = {}) {
   function visit(i = 0) {
     const open = windows.filter(w => w.open)
     const w = (open.length ? open : windows)[i]
-    if (w && rig) goWatch(w.rect)
+    if (w && rig) goWatch(w)
     return !!w
   }
 
@@ -772,7 +820,7 @@ export function createWorld(config = {}) {
 
   return {
     start, stop, play, setWindows, visit,
-    setFill, setPresence, setFraming, setRoom, setPaused, hold, nextWindow,
+    setFill, setPresence, setFraming, setRoom, setPaused, hold, nextWindow, snapshot,
     away: () => goAway(),
     // What she is made of is hers to describe: a body that advertises `params`
     // and `set` gets controls in the panel, and this file never learns what any
