@@ -702,12 +702,18 @@ figure.window.her {
    fixed placement. */
 @media (max-width: 62rem) {
   figure.window.her {
-    position: static;
+    /* relative, not static: the controls are placed against the opening. And
+       the figure is given the opening's own width rather than the measure's,
+       so that it IS the opening -- a figure as wide as the column would answer
+       a hover a hand's breadth away from the window, and the controls would
+       sit under empty page. Not fit-content: the stage inside is width:100%,
+       which against a shrink-to-fit parent resolves to nothing and collapses
+       the pair to 2px. */
+    position: relative;
     left: auto; bottom: auto;
-    width: auto;
-    margin: 2.5rem 0;
+    width: min(var(--win-size), 100%);
+    margin: 2.5rem auto;
   }
-  figure.window.her .fig-stage { margin-inline: auto; }
 }
 /* Nothing behind it is worse than no frame at all, and the book is its own
    layout with its own openings. */
@@ -725,17 +731,46 @@ figure.window.her .fig-stage { max-height: calc(100vh - 9rem); }
    back to -- see the note there. */
 figure.window.her--busy { visibility: hidden; }
 
-/* Under the opening, not across it: the window stays a window. Quiet until it
-   is wanted -- it is the only furniture on the page that is not the writing. */
-.win-save {
-  display: block; margin: .4rem 0 0 auto;
-  font: .72rem/1.4 var(--sans); color: var(--ink-faint);
-  background: none; border: 1px solid var(--rule); border-radius: 999px;
-  padding: .12rem .6rem; cursor: pointer; white-space: nowrap;
+/* The controls on her window: three icons along the foot of the opening, out
+   of sight until the pointer is over it. No words -- the title says what each
+   one is for a mouse, and each keeps its own held-back <span> for everything
+   else. They are over the stage and not in it, because the stage is
+   aria-hidden and a focusable control inside a hidden subtree is reachable by
+   keyboard and nameless to a screen reader.
+
+   The chip is the page's own chrome colour and the icon the page's own ink, so
+   the pair turns over with the room: the document goes light at the two
+   lightest rooms, which is exactly when a dark icon is the readable one. A
+   fixed colour would have failed at one end or the other. */
+.win-tools {
+  position: absolute; left: 0; right: 0; bottom: .4rem;
+  display: flex; justify-content: center; gap: .25rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s ease;
 }
-.win-save:hover, .win-save:focus-visible { color: var(--ink); border-color: var(--ink-faint); background: var(--bg-raised); }
-figure.window.her--busy .win-save { display: none; }
-@media print { .win-save { display: none; } }
+figure.window.her:hover .win-tools,
+figure.window.her:focus-within .win-tools { opacity: 1; pointer-events: auto; }
+/* No pointer to hover with: they stay out. One of them is the room's pause,
+   and a control a touch screen cannot reach is not a control. */
+@media (hover: none) {
+  .win-tools { opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .win-tools { transition: none; } }
+.win-btn {
+  min-width: 22px; min-height: 22px; padding: .18rem; border-radius: 5px;
+  color: var(--ink-soft); background: var(--chrome-firm);
+  border: 1px solid var(--rule-soft); cursor: pointer;
+}
+.win-btn svg { width: 13px; height: 13px; }
+.win-btn:hover, .win-btn:focus-visible { color: var(--ink); border-color: var(--ink-faint); }
+/* just the icon: the word stays in the accessibility tree and out of sight */
+.win-btn .fig-btn-label {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  max-width: none; opacity: 1;
+}
+figure.window.her--busy .win-tools { display: none; }
+@media print { .win-tools { display: none; } }
 
 figcaption {
   font: .85rem/1.55 var(--sans); color: var(--ink-soft);
