@@ -17,7 +17,7 @@ import { createBook } from './book.js'
 import { createWorld } from './world.js'
 import { createWindows } from './windows.js'
 import { createNavigator } from './navigator.js'
-import { mountFigures, resetFigures, setScrollRoot } from './figures.js'
+import { mountFigures, resetFigures, setScrollRoot, icon, button } from './figures.js'
 
 /* ---- what is remembered about a reader ----------------------------------
  * localStorage can throw and can come back empty, so every touch is wrapped
@@ -47,10 +47,32 @@ const stillKept = () => read(STILL)
 const still = () => (stillKept() === null ? quiet : stillKept() === '1')
 const paintStill = on => {
   const b = document.querySelector('[data-still]')
-  if (!b) return
-  b.textContent = on ? 'start the room' : 'stop the room'
-  b.setAttribute('aria-pressed', String(on))
-  b.title = on ? 'let the room behind the page move again' : 'hold the room behind the page still'
+  if (b) {
+    b.textContent = on ? 'start the room' : 'stop the room'
+    b.setAttribute('aria-pressed', String(on))
+    b.title = on ? 'let the room behind the page move again' : 'hold the room behind the page still'
+  }
+  // the same switch, in the corner of her window
+  const w = document.querySelector('[data-win-still]')
+  if (w) {
+    const says = on ? 'let the room move again' : 'hold the room still'
+    w.innerHTML = icon(on ? 'play' : 'pause')
+    const name = document.createElement('span')
+    name.className = 'fig-btn-label'
+    name.textContent = says
+    w.appendChild(name)
+    w.setAttribute('aria-pressed', String(on))
+    w.title = says
+  }
+}
+
+/** Hold the room still, or let it move. One switch however it is reached: the
+ *  reader's own decision, so '0' is written as firmly as '1' and a machine
+ *  asking for reduced motion does not quietly take it back. */
+function setStill(on) {
+  write(STILL, on ? '1' : '0')
+  paintStill(on)
+  world?.setPaused(on)
 }
 
 /* ---- which room ----------------------------------------------------------
@@ -680,49 +702,84 @@ function mountChapter() {
   modeLabel()
 
   mountFigures(document, { onChange: () => windows?.schedule() })
-  wireHerSave()
+  wireHerTools()
   wireSidenotes()
   position()
   windows?.schedule()
 }
 
-/* ---- a still of her window ------------------------------------------------
- * The sketches have had "save frame" all along and her window had nothing: she
- * is drawn into the one canvas behind every page, so there is no canvas of her
- * own to read. world.snapshot() renders a frame to order and cuts her window's
- * rectangle out of it, which is the same picture the reader is looking at.
+/* ---- the controls on her window -------------------------------------------
+ * Three icons along the foot of the opening: hold the room still, fill the
+ * screen with it, save what is in it. Nothing but the icons, and out of sight
+ * until the pointer is over the window -- it is a window, not an instrument,
+ * and these are the only furniture on a page that is otherwise the writing.
  *
- * Under the opening and not across it. A window is an opening and nothing
- * else -- a bar over it would be furniture standing in the room -- and the
- * stage stays aria-hidden, decorative, with the one control outside it where a
- * screen reader can reach it. */
-function wireHerSave() {
+ * Over the opening rather than inside it. The stage is aria-hidden, being
+ * decorative, and a focusable control inside a hidden subtree is a thing a
+ * keyboard can reach and a screen reader cannot name. They sit in the figure,
+ * placed over the foot of the stage. Each keeps the real <span> label the
+ * figure bar uses, held back from sight but never out of the accessibility
+ * tree, so the button has a name whether or not anything is hovering.
+ *
+ * Where there is no pointer -- a phone -- they stay out. A control that only
+ * answers a mouse is no control at all on a touch screen, and one of these is
+ * the room's pause. See .win-tools in lib/thesis.css.
+ */
+function wireHerTools() {
   const fig = document.querySelector('figure.window.her')
   const stage = fig?.querySelector('.fig-stage')
-  if (!fig || !stage || fig.querySelector('.win-save')) return
-  const btn = document.createElement('button')
-  btn.type = 'button'
-  btn.className = 'win-save'
-  btn.textContent = 'save frame'
-  btn.title = 'save what is in this window as a PNG'
-  btn.addEventListener('click', () => {
-    const say = word => {
-      const was = btn.textContent
-      btn.textContent = word
-      setTimeout(() => { btn.textContent = was }, 1400)
-    }
-    const url = world?.snapshot?.(stage.getBoundingClientRect())
-    if (!url) return say('nothing to save')
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${(document.title.split('—')[0] || 'the-room').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${stampNow()}.png`
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    say('saved')
-  })
-  fig.appendChild(btn)
+  if (!fig || !stage || fig.querySelector('.win-tools')) return
+  const tools = document.createElement('div')
+  tools.className = 'win-tools'
+
+  const pause = button('hold the room still', () => setStill(!still()), '', 'pause')
+  pause.setAttribute('data-win-still', '')
+  tools.appendChild(pause)
+
+  /* The room is one canvas under the whole document, not a canvas in this
+   * opening: fullscreening the opening would give a bordered black box with
+   * the room still behind the page it was cut from. So the canvas goes
+   * fullscreen, and the room fills the screen with her where the window had
+   * her. */
+  if (document.fullscreenEnabled) {
+    tools.appendChild(button('fill the screen', () => {
+      const canvas = world?.canvas
+      if (!canvas) return
+      if (document.fullscreenElement === canvas) document.exitFullscreen()
+      else canvas.requestFullscreen?.().catch(err => console.warn('fullscreen refused:', err.message))
+    }, 'fill the screen with the room', 'expand'))
+  }
+
+  tools.appendChild(button('save frame', ev => saveWindow(stage, ev.currentTarget),
+    'save what is in this window as a PNG', 'camera'))
+
+  for (const b of tools.querySelectorAll('button')) b.classList.add('win-btn')
+  fig.appendChild(tools)
+  paintStill(still())
 }
+
+/** A still of what is in her window. She is drawn into the one canvas behind
+ *  every page, so there is no canvas of her own to read: the world renders a
+ *  frame to order and cuts this rectangle out of it. */
+function saveWindow(stage, btn) {
+  const say = word => {
+    const was = btn.title
+    btn.title = word
+    setTimeout(() => { btn.title = was }, 1400)
+  }
+  const url = world?.snapshot?.(stage.getBoundingClientRect())
+  if (!url) return say('nothing to save')
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${docSlug()}-${stampNow()}.png`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  say('saved')
+}
+
+const docSlug = () => (document.title.split('—')[0] || 'the-room')
+  .trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'the-room'
 
 /** yyyymmdd-hhmmss, so one save does not overwrite the last. */
 function stampNow() {
@@ -759,12 +816,7 @@ export function startReader() {
   modeButton?.addEventListener('click', () => setMode(book?.on ? 'scroll' : 'book'))
 
   paintStill(still())
-  document.querySelector('[data-still]')?.addEventListener('click', () => {
-    const on = !still()
-    write(STILL, on ? '1' : '0')      // '0' is a decision too, so reduced motion does not override it
-    paintStill(on)
-    world?.setPaused(on)
-  })
+  document.querySelector('[data-still]')?.addEventListener('click', () => setStill(!still()))
 
   paintRoom(roomLevel())       // the slider exists by now, so it gets its value
   for (const el of document.querySelectorAll('[data-room]')) {

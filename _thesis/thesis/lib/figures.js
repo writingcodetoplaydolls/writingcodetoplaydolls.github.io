@@ -167,6 +167,12 @@ const ICON = {
     + '<path d="M3 8.5h3.5L8 6h8l1.5 2.5H21v11H3z"/><circle cx="12" cy="13.5" r="3.4"/></g>',
   page: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
     + '<path d="M13 4h7v7"/><path d="M20 4l-9 9"/><path d="M18 14.5V20H4V6h5.5"/></g>',
+  /* Two bars and a triangle, the pair everyone reads without being told. Filled
+     rather than stroked: at the size these are drawn in a window corner a
+     stroked bar is a line with a hole in it. */
+  pause: '<g fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/>'
+    + '<rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></g>',
+  play: '<path d="M8 5.2 19 12 8 18.8z" fill="currentColor"/>',
 
   /* ---- the four mouse gestures -------------------------------------------
    * One mouse, drawn the same way every time, so the family reads as one
@@ -195,12 +201,12 @@ const ICON = {
     + '<path d="M7.4 14.6h9.2" stroke-linecap="round"/></g>',
 }
 
-function icon(name) {
+export function icon(name) {
   return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`
 }
 
 /** A button in the figure bar: an icon, and a name that comes out on hover. */
-function button(label, onClick, title = '', glyph = '') {
+export function button(label, onClick, title = '', glyph = '') {
   const b = document.createElement('button')
   b.type = 'button'
   b.className = 'fig-btn'
