@@ -3,6 +3,9 @@
 //   node thesis/build.mjs            → thesis/preview/   (read at https://localhost:5173/thesis/preview/)
 //   node thesis/build.mjs --site     → site/MaximalistAssemblage/   (for the GitHub Pages repo)
 //
+// The tuning panel is built into every page unless --no-tune, or `tune: off`
+// at the top of the sheet, says to leave it out. Open a page with ?tune=on.
+//
 // --base=/some/folder/ with --site writes the same pages for a different place
 // in the Pages repo, and puts them in site/<last segment>/ to be copied there:
 //
@@ -54,7 +57,14 @@ const SLOTS_OUT = process.argv.find(a => a.startsWith('--slots='))?.slice(8)
 const VARIANT = process.argv.find(a => a.startsWith('--variant='))?.slice(10)
   ?? JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'thesis.json'), 'utf8')).defaultVersion
   ?? ''
-const TUNE_MODE = process.argv.includes('--tune')   // build the tuning panel into the pages
+// The tuning panel is built into the pages unless something asks for it to
+// be left out. The controls are part of the document rather than a debug
+// build of it: she tunes the figure on the page she is reading, on whatever
+// machine she is at, without a flag to remember. --no-tune leaves the panel
+// out, and so does `tune: off` at the top of the sheet. --tune wins over
+// both, so the controls can always be asked for outright.
+const TUNE_FLAG = process.argv.includes('--tune')
+const NO_TUNE = process.argv.includes('--no-tune')
 const THESIS = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(THESIS, '..')
 // Where the published document's parts go in the Pages repository. They are
@@ -145,6 +155,19 @@ if (FROM_SHEET) {
   }
   doc.chapters = JSON.parse(fs.readFileSync(manifest, 'utf8'))
 }
+
+/* What the top of the sheet asked for, which thesis/sheet.mjs has written
+ * down beside the chapters. Only the panel so far, and the panel is on
+ * unless the sheet says otherwise: `tune: off` is the thing that has to be
+ * asked for, not `tune: on`. The flag still wins over the sheet either way,
+ * so there is always a way to see the controls, or to be rid of them, from
+ * the command line without editing the document to get at them. */
+const SHEET_SETTINGS = (() => {
+  const file = path.join(GENERATED, 'settings.json')
+  if (!FROM_SHEET || !fs.existsSync(file)) return {}
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return {} }
+})()
+const TUNE_MODE = TUNE_FLAG || (!NO_TUNE && SHEET_SETTINGS.tune !== false)
 // Everything in public/ is served at the root by Vite and copied to
 // site/assets/<folder> by tools/export_site.mjs, so a path into it differs
 // between the two modes. Anything the world is given — the models, and the
@@ -354,7 +377,9 @@ function figure(attrs, caption, chapter) {
     if (spec || !Object.keys(PROCESSING).length) {
       attrs = {
         id: `fig-${slug(attrs.processing)}`,
-        ...(spec ? { title: spec.title, aspect: spec.aspect } : { title: attrs.processing }),
+        ...(spec
+          ? { title: spec.title, aspect: spec.aspect, does: spec.does ?? [] }
+          : { title: attrs.processing }),
         ...attrs,
         embed: `${PROCESSING_AT}${attrs.processing}/`,
       }
@@ -437,6 +462,9 @@ function figure(attrs, caption, chapter) {
   if (kind === 'embed') data.src = attrs.embed
   if (attrs.autoplay) data.autoplay = attrs.autoplay
   if (attrs.weight) data.weight = attrs.weight
+  // What the sketch answers to, out of sketches.json: a click, a drag, a key.
+  // The bar draws each one as an icon and keeps the words beside it clipped.
+  if (Array.isArray(attrs.does) && attrs.does.length) data.does = JSON.stringify(attrs.does)
   if (attrs.params) data.params = attrs.params
   const dataAttrs = Object.entries(data).map(([k, v]) => ` data-${k}="${attr(v)}"`).join('')
 
@@ -720,7 +748,7 @@ function render(body, chapter) {
 // argument. The chooser is not a version of the document -- it is the page
 // that offers them -- so it passes variant: '' and its own base, and does not
 // change depending on which version was built last.
-const head = (title, { description = '', variant = VARIANT, base = BASE, places = PLACES } = {}) => `<!doctype html>
+const head = (title, { description = '', variant = VARIANT, base = BASE, places = PLACES, her = HER_SHAPES[0] } = {}) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -739,6 +767,10 @@ const head = (title, { description = '', variant = VARIANT, base = BASE, places 
     world: (() => {
       const w = { assets: ASSETS, ...(doc.world ?? {}) }
       if (w.module) w.module = inPublic(w.module)
+      // which of her two cycles this page's window is cut for; the body module
+      // reads it and loads that payload. Left out for the first shape, which
+      // is whatever the module loads on its own.
+      if (her?.payload) w.payload = her.payload
       return w
     })(),
     places,
@@ -748,6 +780,39 @@ const head = (title, { description = '', variant = VARIANT, base = BASE, places 
     try { var a = localStorage.getItem('thesis-page-alpha'); if (a) document.documentElement.style.setProperty('--page-alpha', a) } catch (e) {}
   </script>
 </head>`
+
+/* ---- the standing window ------------------------------------------------
+ * One opening on every page that the writing did not have to ask for, so there
+ * is always somewhere the figure behind the pages can be seen rather than only
+ * guessed at through the sheet. It is the same thing a `:::window` makes, and
+ * lib/windows.js cuts it and offers it to her by the same rule -- the class is
+ * what it reads. It carries nothing and says nothing, so it is hidden from a
+ * screen reader; the room is already aria-hidden.
+ *
+ * `"standing": false` in the world block takes it away again, which leaves her
+ * to whatever windows the writing cuts, and to her place when it cuts none. */
+const STANDING = doc.world?.standing !== false
+
+/* The window turns chapter by chapter, because the figure does. She holds
+ * seated asanas in one payload and standing ones in another, and they are not
+ * the same shape: the seated body measures about 1.0 m and is as wide as it is
+ * tall, the standing one 2.05 m with an arm overhead. A square that suits the
+ * first wastes most of its area on the second. So the opening alternates with
+ * the chapters -- one shape to a page, never two windows on a page, because
+ * she holds one window and the other would stand empty for as long as the page
+ * was open. The payload goes through the world block into the body module. */
+const HER_SHAPES = [
+  { name: 'seated',   aspect: '1 / 1', payload: null },
+  { name: 'standing', aspect: '2 / 3', payload: 'skin-data-standing.bin' },
+]
+const herShape = i => HER_SHAPES[((i % HER_SHAPES.length) + HER_SHAPES.length) % HER_SHAPES.length]
+
+const standingWindow = (shape = HER_SHAPES[0]) => STANDING
+  ? `  <figure class="window her her--${shape.name}" data-fig="window" data-title="the room" aria-hidden="true">
+    <div class="fig-stage" style="--fig-aspect:${shape.aspect}"></div>
+  </figure>
+`
+  : ''
 
 const railHtml = (chapters, current) => `<nav class="rail" aria-label="Contents">
   <button class="rail-close" aria-label="close contents">&times;</button>
@@ -842,12 +907,14 @@ function chapterPage(chapter, chapters, i) {
   ${prev ? `<a class="prev" href="${BASE}${prev.slug}.html"><span>previous</span>${esc(prev.title)}</a>` : ''}
   ${next ? `<a class="next" href="${BASE}${next.slug}.html"><span>next</span>${esc(next.title)}</a>` : ''}
 </nav>`
-  return `${head(`${chapter.title} — ${doc.title}`, { description: chapter.abstract })}
+  const her = herShape(i)
+  return `${head(`${chapter.title} — ${doc.title}`, { description: chapter.abstract, her })}
 <body class="chapter" data-mode="${SITE_MODE ? 'site' : 'dev'}">
 ${topbar(chapter.title)}
 ${railHtml(chapters, chapter.slug)}
 <main class="sheetbox">
   <div class="sheet"></div>
+${standingWindow(her)}
   <div class="page">
   <div class="chapter-head">
     ${chapter.number ? `<div class="kicker">Chapter ${esc(chapter.number)}</div>` : chapter.kicker ? `<div class="kicker">${esc(chapter.kicker)}</div>` : ''}
@@ -875,6 +942,7 @@ ${topbar(doc.shortTitle || doc.title)}
 ${railHtml(chapters, 'index')}
 <main class="sheetbox">
   <div class="sheet"></div>
+${standingWindow()}
   <div class="page">
   <div class="titlepage">
     <div class="kicker">${esc(doc.kicker || '')}</div>
@@ -1110,6 +1178,14 @@ if (SITE_MODE) {
   for (const [what, dir] of [['pages', OUT], ['engine', OUT_LIB], ['figures', OUT_FIGS], ['writing', OUT_WRITING]]) {
     if (dir) console.log(`    ${what.padEnd(8)} ${path.relative(ROOT, dir)}`)
   }
+}
+if (TUNE_MODE) {
+  const why = TUNE_FLAG ? '--tune'
+    : SHEET_SETTINGS.tune === true ? 'tune: on at the top of the sheet'
+    : 'the default'
+  console.log(`  the tuning panel is built in (${why}) — open a page with ?tune=on`)
+} else {
+  console.log(`  no tuning panel (${NO_TUNE ? '--no-tune' : 'tune: off at the top of the sheet'})`)
 }
 if (!SITE_MODE) console.log(`  read it at https://localhost:5173/thesis/preview/`)
 else console.log('  copy site\\MaximalistAssemblage\\ into the Pages repo (it mirrors the repository, folder for folder)')

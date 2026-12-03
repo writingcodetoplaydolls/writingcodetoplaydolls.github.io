@@ -36,7 +36,24 @@ export function createWindows({ world = null } = {}) {
 
   /** Recompute every hole and tell the world where its windows are. */
   function refresh() {
-    const stages = [...document.querySelectorAll('.fig-stage')]
+    // The standing window is fixed in the margin, and the margin is where the
+    // sidenotes are. Writing laid over an opening is writing over the live
+    // room -- unreadable while the figure moves behind it, and WCAG 1.4.3 and
+    // 2.2.2 both have something to say about that -- so when anything in the
+    // margin reaches the standing window, the window gives way. It is hidden
+    // rather than taken out of the layout: a removed element has no rectangle,
+    // so the next refresh would find nothing in its way and bring it straight
+    // back, on and off for as long as the reader held still. Hidden, its place
+    // is still known, and no hole is cut for it.
+    const standing = document.querySelector('figure.window.her')
+    if (standing) {
+      const sr = standing.getBoundingClientRect()
+      const inTheWay = [...document.querySelectorAll('.page > .sidenote, .page > figure.window .fig-stage')]
+        .some(el => overlaps(el.getBoundingClientRect(), sr))
+      standing.classList.toggle('her--busy', inTheWay)
+    }
+
+    const stages = [...document.querySelectorAll('.fig-stage')].filter(el => !el.closest('.her--busy'))
     const boxes = stages.map(el => ({ el, rect: el.getBoundingClientRect() }))
 
     for (const sheet of document.querySelectorAll('.sheet')) {

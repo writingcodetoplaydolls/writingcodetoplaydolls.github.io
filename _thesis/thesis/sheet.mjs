@@ -28,6 +28,18 @@
 //                                         paragraph above; anything else in
 //                                         this column is a note to yourself
 //
+// Above the first Chapter the sheet can set a few things about the build
+// itself. A row with no Chapter, a Section Heading that names a setting and
+// the value in Section text:
+//
+//   Chapter  Chapter Title  Section Heading  Section Subheading  Section text
+//                           tune                                 off
+//
+// See SETTINGS below for the names. The value is on/off (yes/no, true/false,
+// 1/0 all read the same). A name that is not a setting is said so rather than
+// quietly ignored, because a setting that does nothing and says nothing is
+// worse than no setting at all.
+//
 // Row order is document order. There is no type column: a row with a Figure is
 // a figure and every other row is a paragraph. The text is markdown and goes
 // through untouched, so a cell that begins "- " is a bullet and one that begins
@@ -164,6 +176,45 @@ const kindOf = line =>
 // it travels as a block and can be recognised and lifted above a heading.
 const NEWPAGE = ':::newpage'
 
+/* ---- the settings at the top of the sheet --------------------------------
+ * The rows above the first Chapter are not writing: nothing downstream can
+ * place them, and until now they were counted and warned about. They are the
+ * one place in the sheet that is about the document rather than in it, which
+ * makes them where a switch belongs -- so that turning the tuning panel off
+ * does not mean remembering a command-line flag written down nowhere.
+ */
+const SETTINGS = {
+  tune: 'the tuning panel in the pages. On unless this says off',
+}
+
+// on / off, written however it comes naturally.
+const SWITCH = {
+  on: true, yes: true, true: true, 1: true,
+  off: false, no: false, false: false, 0: false,
+}
+
+function settingsFrom(rows) {
+  const out = {}
+  for (const raw of rows) {
+    const r = read(raw)
+    if (r.chapter) break                 // the writing has started
+    if (!r.heading) continue             // a blank row, or a note to herself
+    const name = r.heading.toLowerCase()
+    if (!(name in SETTINGS)) {
+      warn(`"${r.heading}" at the top of the sheet is not a setting -- the ones there are: `
+        + Object.entries(SETTINGS).map(([k, what]) => `${k} (${what})`).join(', '))
+      continue
+    }
+    const value = SWITCH[r.text.toLowerCase()]
+    if (value === undefined) {
+      warn(`"${name}" at the top of the sheet is set to "${r.text}", which is neither on nor off`)
+      continue
+    }
+    out[name] = value
+  }
+  return out
+}
+
 /* ---- the chapters --------------------------------------------------------
  * Chapter Title, Section Heading and Section Subheading are written once, on
  * the first row of what they cover; the rows under them leave the cell blank.
@@ -198,7 +249,9 @@ function chaptersFrom(rows) {
       seenPages = new Set()
     }
     if (!chapter) {
-      if (r.text) orphaned++        // text above the first chapter is text on no page
+      // A row with a Section Heading above the first chapter is a setting,
+      // and settingsFrom() has already said whether it is a good one.
+      if (r.text && !r.heading) orphaned++   // text above the first chapter is text on no page
       continue
     }
     if (r.title) { chapter.titles.add(r.title); if (!chapter.title) chapter.title = r.title }
@@ -378,6 +431,7 @@ if (IF_CHANGED && unchanged.includes('blocks') && fs.existsSync(path.join(OUT, '
   process.exit(0)        // nothing new in the sheet, and the chapters are already written
 }
 const rows = parseCsv(blocksCsv)
+const settings = settingsFrom(rows)
 const chapters = chaptersFrom(rows)
 
 // Written beside the real folder and moved into place at the end. The dev
@@ -396,12 +450,14 @@ const manifest = chapters.map((c, i) => {
 })
 
 fs.writeFileSync(path.join(TMP, 'chapters.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
+fs.writeFileSync(path.join(TMP, 'settings.json'), JSON.stringify(settings, null, 2) + '\n', 'utf8')
 
 // One move, rather than a delete and a slow refill.
 fs.rmSync(OUT, { recursive: true, force: true })
 fs.renameSync(TMP, OUT)
 
 console.log(`sheet → ${OUT}`)
+for (const [k, v] of Object.entries(settings)) console.log(`  ${k}: ${v ? 'on' : 'off'}  (${SETTINGS[k]})`)
 for (const c of manifest) {
   const words = fs.readFileSync(path.join(OUT, c.file), 'utf8').split(/\s+/).length
   console.log(`  ${c.file.padEnd(34)} ${String(words).padStart(6)} words`)

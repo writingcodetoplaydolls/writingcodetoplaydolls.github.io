@@ -15,13 +15,16 @@
 const d2r = Math.PI / 180;
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 
-export async function createBody({ THREE, assets, quiet = false } = {}) {
+export async function createBody({ THREE, assets, quiet = false, payload = 'skin-data.bin' } = {}) {
   // ---- locate + load the payload (relative to this module; works dev + published) ----
+  // `payload` picks which pose set to cycle: 'skin-data.bin' (seated) by default, or e.g.
+  // 'skin-data-standing.bin'. Lets a seated window and a standing window frame the same
+  // module differently -- each bin reports its own height (seated ~0.9 m, standing ~2 m).
   let base;
   if (typeof assets === 'string') base = assets;
   else if (assets && assets.base) base = assets.base;
   else base = new URL('.', import.meta.url).href;
-  const D = await loadPayload(new URL('skin-data.bin', base).href);
+  const D = await loadPayload(new URL(payload, base).href);
 
   // ---- unpack geometry + skinning ----
   const V = Float32Array.from(D.verts), F = Int32Array.from(D.faces);
@@ -50,11 +53,16 @@ export async function createBody({ THREE, assets, quiet = false } = {}) {
   const CFG = {
     MAXN: 160000,                    // max wrapper points; LOD scales the drawn count down
     MINN: 2500,
-    pointsPerDevPx2: 0.45,           // drawn points ~ 0.45 * devicePixelHeight^2 (~1 pt/px of silhouette)
-    dispMax: 0.060, dispMin: -0.016, baseOff: 0.000, hContrast: 1.35, invert: false,
-    protAmount: 0.92, limbScale: 0.5, opacity: 0.95,
+    pointsPerDevPx2: 1.35,           // drawn points ~ k * devicePixelHeight^2 (Amy's tuned default)
+    // Amy's defaults (2026-12-02): flat displacement (contrast 0, slight inward) so the Bubbles
+    // image doesn't bloat her silhouette; her real scanned shape reads instead.
+    dispMax: -0.020, dispMin: -0.002, baseOff: -0.002, hContrast: 0.0, invert: false,
+    protAmount: 0.88, limbScale: 0.90, opacity: 0.95,
     headYaw: 18 * d2r, headPitch: 11 * d2r, headRoll: 7 * d2r, headSpeed: 0.11,
     pointSize: 0.0065,
+    // seated-yoga cycle (used when the payload carries motions[]): hold each asana,
+    // dissolve to the next; a slow ping-pong inside the hold gives a breathing stir.
+    holdSecs: 28, fadeSecs: 6.0, poseSpeed: 0.5,
   };
 
   // =====================================================================
@@ -102,8 +110,25 @@ export async function createBody({ THREE, assets, quiet = false } = {}) {
   const Rmap = new Map();
   const Rof = j => Rmap.get(j) || null;
   let mode = 'rest', clock = 0, headT = 0;
+  // seated yoga holds the figure cycles through (payload motions[]); none -> A-pose fallback.
+  // Each clip is SMPL-X per-frame axis-angle; the figure holds in place (root trans dropped
+  // at export). A clip is Z-up as captured, so the root gets Rx(-90) -> Y-up, then a per-clip
+  // yaw so she faces +Z (the reader). figYaw is solved once per clip by aimClip() below.
+  const clips = (D.motions || []).map(c => ({ name: c.name, fps: c.fps, T: c.T, poses: Float32Array.from(c.poses) }));
+  const figYaw = clips.map(() => 0);
+  let ci = 0, poseFrame = 0, poseT = 0, holdClock = 0, fadeClock = 0, phase = 'hold';
   function buildPose() {
     Rmap.clear(); const P = (j, R) => Rmap.set(j, R);
+    if (clips.length) {                                   // --- seated yoga hold ---
+      const c = clips[ci], b = poseFrame * JN * 3;
+      for (let j = 0; j < JN; j++) {
+        const ax = c.poses[b+3*j], ay = c.poses[b+3*j+1], az = c.poses[b+3*j+2];
+        const ang = Math.hypot(ax, ay, az); if (ang > 1e-7) P(j, rotAxis(ax, ay, az, ang));
+      }
+      const Wm = mat3(rotAxis(0,1,0, figYaw[ci] || 0), rotAxis(1,0,0, -Math.PI/2));  // Z-up -> Y-up, then face +Z
+      Rmap.set(0, mat3(Wm, Rmap.get(0) || ID9));
+      return;
+    }
     // arms-down A-pose (avoids the open T-pose armpit)
     P(JIDX.L_SH, rotAxis(0,0,1,-70*d2r)); P(JIDX.R_SH, rotAxis(0,0,1,70*d2r));
     P(JIDX.L_EL, rotAxis(0,1,0,10*d2r));  P(JIDX.R_EL, rotAxis(0,1,0,-10*d2r));
@@ -220,6 +245,17 @@ export async function createBody({ THREE, assets, quiet = false } = {}) {
   const points = new THREE.Points(geo, mat); points.frustumCulled = false;
   const object = new THREE.Group(); object.add(points);
 
+  // face each seated clip toward the reader (+Z): solve its root yaw from the frame-0
+  // shoulder line (same aim the standalone viewer uses to turn a clip to the camera).
+  function aimClip(k) {
+    const sc = ci, sf = poseFrame; ci = k; poseFrame = 0; figYaw[k] = 0;
+    buildPose(); computeM(Rof);
+    const rx = G[17*16+3] - G[16*16+3], rz = G[17*16+11] - G[16*16+11];  // right-shoulder vector
+    figYaw[k] = -Math.atan2(-rz, rx);                                    // turn forward toward +Z
+    ci = sc; poseFrame = sf;
+  }
+  for (let k = 0; k < clips.length; k++) aimClip(k);
+
   // initial rest skin so height can be measured and the first frame is correct
   let drawCount = Math.min(40000, M_);
   buildPose(); computeM(Rof); skinVerts(); buildPoints(drawCount);
@@ -227,9 +263,17 @@ export async function createBody({ THREE, assets, quiet = false } = {}) {
   geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
   geo.computeBoundingSphere();
 
-  // height = skinned bbox Y extent (metres)
-  let ymin=1e9, ymax=-1e9; for (let v=0; v<nV; v++){ const y=Vp[3*v+1]; if(y<ymin)ymin=y; if(y>ymax)ymax=y; }
-  const height = ymax - ymin;
+  // height = the TALLEST pose's Y extent (metres). With a mix of seated and standing
+  // asanas, reporting the max lets a fixed window fit the standing poses; shorter poses
+  // then sit naturally smaller within it rather than overflowing.
+  function poseExtentY() { let a=1e9,b=-1e9; for (let v=0; v<nV; v++){ const y=Vp[3*v+1]; if(y<a)a=y; if(y>b)b=y; } return b-a; }
+  let height = poseExtentY();
+  if (clips.length) {
+    const sc=ci, sf=poseFrame; let mx=0;
+    for (let k=0; k<clips.length; k++){ ci=k; poseFrame=0; buildPose(); computeM(Rof); skinVerts(); const e=poseExtentY(); if(e>mx)mx=e; }
+    height = mx;
+    ci=sc; poseFrame=sf; buildPose(); computeM(Rof); skinVerts();   // restore the first pose for frame 0
+  }
 
   // =====================================================================
   //  Public API
@@ -265,6 +309,12 @@ export async function createBody({ THREE, assets, quiet = false } = {}) {
     { key: 'pointSize', label: 'point size', group: 'texture',    min: 0.001, max: 0.02, step: 0.0005, unit: 'mm', scale: 1000, digits: 1 },
     { key: 'opacity',   label: 'opacity',    group: 'texture',    min: 0.15,  max: 1,    step: 0.01,  unit: '%',  scale: 100, digits: 0 },
     { key: 'pointsPerDevPx2', label: 'density', group: 'texture', min: 0.05,  max: 1.5,  step: 0.05,  unit: '×',  scale: 1, digits: 2 },
+    // seated-yoga cycle controls -- only offered when the payload carries poses to cycle
+    ...(clips.length ? [
+      { key: 'holdSecs',  label: 'pose hold',   group: 'yoga', min: 2,   max: 40,  step: 1,    unit: 's', scale: 1, digits: 0 },
+      { key: 'fadeSecs',  label: 'dissolve',    group: 'yoga', min: 0.4, max: 6,   step: 0.2,  unit: 's', scale: 1, digits: 1 },
+      { key: 'poseSpeed', label: 'breath stir', group: 'yoga', min: 0,   max: 1.5, step: 0.05, unit: '×', scale: 1, digits: 2 },
+    ] : []),
   ]
   const DEFAULTS = Object.fromEntries(PARAMS.map(p => [p.key, CFG[p.key]]))
 
@@ -301,6 +351,21 @@ export async function createBody({ THREE, assets, quiet = false } = {}) {
         frozen = true; return;
       }
       clock += dt; if (mode === 'rest') headT += dt * CFG.headSpeed;
+      // seated-yoga cycle: ping-pong the hold for a breathing stir; dissolve between asanas
+      if (clips.length && !quiet) {
+        const c = clips[ci], per = 2 * (c.T - 1) || 1;
+        poseT += dt * CFG.poseSpeed;
+        const ph = ((poseT * c.fps % per) + per) % per;
+        poseFrame = ph <= c.T - 1 ? Math.round(ph) : Math.round(per - ph);
+        if (clips.length > 1) {
+          const half = CFG.fadeSecs / 2;
+          if (phase === 'hold') { holdClock += dt; if (holdClock >= CFG.holdSecs) { phase = 'out'; fadeClock = 0; } }
+          else if (phase === 'out') { fadeClock += dt; if (fadeClock >= half) { ci = (ci + 1) % clips.length; poseT = 0; phase = 'in'; fadeClock = 0; } }
+          else { fadeClock += dt; if (fadeClock >= half) { phase = 'hold'; holdClock = 0; } }
+          const fF = phase === 'out' ? 1 - fadeClock / half : phase === 'in' ? fadeClock / half : 1;
+          mat.opacity = CFG.opacity * Math.max(0.04, fF);
+        }
+      }
       const draw = targetDraw(info);
       // re-pose + re-skin (only when animating or just un-frozen or LOD grew)
       const animate = !quiet;
