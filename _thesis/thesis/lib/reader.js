@@ -89,8 +89,23 @@ const ROOM_PAGE = ['dark', 'dark', 'dark', 'light', 'light']
 // on, which is why the middle of the range is nearly opaque.
 const ROOM_FLOOR = [0.25, 0.48, 0.81, 0.88, 0.47]
 const ROOM_DEFAULT = 1
+/* The room a reader is in: the one they chose, or the default.
+ *
+ * Not the document's own. A room named in thesis.json cannot reach the page:
+ * startWorld spreads config.world and then writes room over it, and this runs
+ * at the top of the module anyway, before that object is filled. Nothing is
+ * affected while no thesis.json names one, and the day one does it will be
+ * silently ignored. Reading it off the #thesis-config block is the way in.
+ *
+ * The emptiness has to be tested before the number is. read() gives null when
+ * nothing is stored, +null is 0, Math.round(0) is 0 and 0 is a perfectly good
+ * room -- so the old test fell through to room 0 for every reader who had
+ * never touched the slider, and ROOM_DEFAULT could not be reached at all. The
+ * black room was not a decision; it was arithmetic on an absent key. */
 const roomLevel = () => {
-  const v = Math.round(+read(ROOM))
+  const stored = read(ROOM)
+  if (stored === null || stored === '') return ROOM_DEFAULT
+  const v = Math.round(+stored)
   return Number.isFinite(v) && v >= 0 && v < ROOM_NAMES.length ? v : ROOM_DEFAULT
 }
 const paintRoom = level => {
@@ -816,7 +831,12 @@ export function startReader() {
   for (const el of document.querySelectorAll('[data-room]')) {
     el.addEventListener('input', () => {
       const level = Math.round(+el.value)
-      write(ROOM, level === ROOM_DEFAULT ? '' : String(level))   // the default is stored as nothing
+      // Every level, the default included. Storing the default as nothing
+      // made a reader who went to the slider and chose it indistinguishable
+      // from one who had never been there -- and since write() removes the
+      // key for a falsy value, choosing it actually threw the choice away.
+      // An absent key now means one thing: never chosen.
+      write(ROOM, String(level))
       paintRoom(level)
       world?.setRoom(level)
     })
