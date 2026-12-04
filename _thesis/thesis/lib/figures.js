@@ -78,6 +78,10 @@ function register(el) {
     poster: stage.querySelector('.fig-poster'),
     hintEl: null, doesPanel: null, embed: null, iframe: null,
     seenAt: 0, booted: false,
+    // The reader has pressed pause on this one. Held is not the same as paused:
+    // a figure pauses itself whenever it scrolls off screen and starts again on
+    // the way back, and that must not undo a reader who asked it to stop.
+    held: false, stillBtn: null,
   }
   registry.push(fig)
 
@@ -97,7 +101,16 @@ function asList(s) {
   return Array.isArray(v) ? v.filter(x => typeof x === 'string' && x.trim()) : []
 }
 
-/* ---- the bar across the top of a figure, and the start plate ------------- */
+/* ---- the bar across the top of a figure, and the start plate -------------
+ *
+ * The bar says what the figure is: its title, what it is doing, and what it
+ * answers to. The controls are not in it. They sit in a cluster at the bottom
+ * right of the opening, because that is where every opening in the document
+ * keeps them -- the figure window behind the pages is built from the same two
+ * class names (.win-tools and .win-btn, in lib/thesis.css), so a reader learns
+ * one corner and one set of icons rather than one of each per kind of figure.
+ * Before this the figure's controls were along the top and hers were along the
+ * centre of the foot, and nothing was where anything else was. */
 function chrome(fig) {
   const bar = document.createElement('div')
   bar.className = 'fig-bar'
@@ -107,27 +120,16 @@ function chrome(fig) {
   if (fig.does.length) bar.insertBefore(doesRow(fig.does), fig.hintEl)
   fig.doesPanel = fig.does.length ? doesPanel(fig.does) : null
 
+  // The one control that is a word rather than a picture, and the one that is
+  // not about this frame: it hands the figure to a headset. It stays in the
+  // bar, where a word belongs, and it is only built at all on a machine that
+  // has XR to go to.
   if (fig.kind === 'sketch') {
     createXRButton(() => fig.embed?.renderer).then(btn => btn && bar.appendChild(btn))
-    if (isDev()) bar.appendChild(button('poster', () => savePoster(fig), 'save a still for print and for the fallback', 'camera'))
-  }
-  if (document.fullscreenEnabled) bar.appendChild(button('expand', () => toggleFullscreen(fig.stage), 'fill the window', 'expand'))
-  if (fig.fullpage) {
-    const a = document.createElement('a')
-    a.href = fig.fullpage
-    a.target = '_blank'
-    a.rel = 'noopener'
-    a.className = 'fig-btn'
-    a.innerHTML = icon('page')
-    const name = document.createElement('span')
-    name.className = 'fig-btn-label'
-    name.textContent = 'own page'
-    a.appendChild(name)
-    a.title = 'open this figure on its own page'
-    bar.appendChild(a)
   }
   fig.stage.appendChild(bar)
   if (fig.doesPanel) fig.stage.appendChild(fig.doesPanel)
+  fig.stage.appendChild(tools(fig))
 
   if (!fig.autoplay) {
     const plate = document.createElement('button')
@@ -142,6 +144,81 @@ function chrome(fig) {
     fig.stage.appendChild(plate)
     fig.plate = plate
   }
+}
+
+/* ---- the controls, at the bottom right of the opening --------------------
+ * Three of them, and they are the three a reader asks of anything that moves:
+ * hold it still, fill the screen with it, keep a picture of it. Out of sight
+ * until the pointer is over the opening or something in the cluster takes
+ * focus -- the icons are over the work, and a figure is crossed by a pointer
+ * on its way elsewhere all day.
+ *
+ * An embed is somebody else's finished page in an iframe. There is no loop in
+ * this document to stop and no canvas in this document to read, so it is
+ * offered neither: a pause that did nothing would be worse than no pause. */
+function tools(fig) {
+  const row = document.createElement('div')
+  row.className = 'win-tools'
+  const sketch = fig.kind === 'sketch'
+
+  if (sketch) row.appendChild(stillButton(fig))
+  if (document.fullscreenEnabled) {
+    row.appendChild(button('fill the screen', () => toggleFullscreen(fig.stage),
+      'fill the screen with this figure', 'expand'))
+  }
+  if (sketch) {
+    row.appendChild(button('save frame', ev => saveShot(fig, ev.currentTarget),
+      isDev() ? 'save a still for print and for the fallback' : 'save what is in this window as a PNG',
+      'camera'))
+  }
+  if (fig.fullpage) {
+    const a = document.createElement('a')
+    a.href = fig.fullpage
+    a.target = '_blank'
+    a.rel = 'noopener'
+    a.innerHTML = icon('page')
+    const name = document.createElement('span')
+    name.className = 'fig-btn-label'
+    name.textContent = 'own page'
+    a.appendChild(name)
+    a.title = 'open this figure on its own page'
+    row.appendChild(a)
+  }
+  for (const b of row.children) b.classList.add('win-btn')
+  return row
+}
+
+/** The reader's own pause, which outlasts a scroll. */
+function stillButton(fig) {
+  fig.stillBtn = button('hold this figure still', () => setFigStill(fig, !fig.held), '', 'pause')
+  paintFigStill(fig)
+  return fig.stillBtn
+}
+
+function setFigStill(fig, on) {
+  fig.held = on
+  if (on) fig.embed?.pause()
+  else wake(fig)
+  paintFigStill(fig)
+}
+
+/** Start again, unless the reader has asked it to stand still. Every resume
+ *  that is the page's idea rather than the reader's goes through here. */
+function wake(fig) {
+  if (!fig.held) fig.embed?.resume()
+}
+
+function paintFigStill(fig) {
+  const b = fig.stillBtn
+  if (!b) return
+  const says = fig.held ? 'let this figure move again' : 'hold this figure still'
+  b.innerHTML = icon(fig.held ? 'play' : 'pause')
+  const name = document.createElement('span')
+  name.className = 'fig-btn-label'
+  name.textContent = says
+  b.appendChild(name)
+  b.setAttribute('aria-pressed', String(fig.held))
+  b.title = says
 }
 
 /* ---- the icons in the figure bar -----------------------------------------
@@ -341,7 +418,7 @@ function observe() {
     for (const e of entries) {
       const fig = registry.find(f => f.el === e.target)
       if (!fig) continue
-      if (e.isIntersecting) { fig.seenAt = performance.now(); fig.embed?.resume() }
+      if (e.isIntersecting) { fig.seenAt = performance.now(); wake(fig) }
       else fig.embed?.pause()
     }
   }, { root: ioRoot, rootMargin: '0px', threshold: 0 })
@@ -354,7 +431,7 @@ function observe() {
   document.addEventListener('visibilitychange', () => {
     for (const fig of registry) {
       if (document.hidden) fig.embed?.pause()
-      else if (isOnScreen(fig.el)) fig.embed?.resume()
+      else if (isOnScreen(fig.el)) wake(fig)
     }
   })
 }
@@ -368,7 +445,7 @@ function isOnScreen(el) {
 
 /** Start a figure, waiting its turn so two never load at once. */
 function boot(fig, force = false) {
-  if (fig.booted) { fig.embed?.resume(); return queue }
+  if (fig.booted) { wake(fig); return queue }
   if (fig.kind !== 'sketch' && fig.kind !== 'embed') return queue
   if (!fig.autoplay && !force) return queue
   fig.booted = true
@@ -397,7 +474,7 @@ async function bootSketch(fig) {
     },
   })
   await fig.embed.start()
-  if (!isOnScreen(fig.el)) fig.embed.pause()
+  if (fig.held || !isOnScreen(fig.el)) fig.embed.pause()
 }
 
 async function bootEmbed(fig) {
@@ -447,33 +524,58 @@ function setHint(fig, text) {
   if (fig.hintEl) fig.hintEl.textContent = text ?? ''
 }
 
-/* ---- posters -------------------------------------------------------------
- * Print needs a still of every figure, and so does a browser with no WebGL.
- * Rather than a headless-browser capture step, the figure itself offers a
- * "poster" button while the dev server is running: set the figure up the way it
- * should be seen and press it. The frame is drawn again immediately before
- * reading the canvas, because a WebGL drawing buffer is not kept after it has
- * been composited.
+/* ---- the still -----------------------------------------------------------
+ * One button, two jobs, because they are the same act: draw the figure as it
+ * stands and keep the picture. The frame is rendered again immediately before
+ * the canvas is read, because a WebGL drawing buffer is not kept after it has
+ * been composited -- read a tick later and the file is blank.
  *
- * The still goes to the dev server, which writes it into thesis/posters/ for
- * the next build (the thesis-posters plugin in vite.config.js). With no server
- * to take it — the published site, a page opened off the disk — it falls back
- * to a download, which is then a file to move by hand. */
-async function savePoster(fig) {
-  const ctx = fig.embed?.ctx
-  if (!ctx) { setHint(fig, 'start the figure first'); return }
-  ctx.renderer.render(ctx.scene, ctx.camera)
-  const url = ctx.renderer.domElement.toDataURL('image/jpeg', 0.82)
-  const name = `${fig.id || 'figure'}.jpg`
-  try {
-    const res = await fetch(`/__poster/${name}`, { method: 'POST', body: url })
-    if (!res.ok) throw new Error(await res.text())
-    setHint(fig, `saved into thesis/posters/${name} — build again to use it`)
-  } catch (err) {
-    const a = document.createElement('a')
-    a.href = url
-    a.download = name
-    a.click()
-    setHint(fig, `saved ${name} to downloads — move it into thesis/posters/`)
+ * Reading, it is a picture for the reader: a PNG into their downloads, named
+ * for the figure and the minute, so one save does not overwrite the last.
+ *
+ * On the dev server it is the figure's poster instead -- what print shows, and
+ * what a browser with no WebGL shows. Set the figure up the way it should be
+ * seen and press it; the server writes it into thesis/posters/ for the next
+ * build (the thesis-posters plugin in vite.config.js). With dev set but no
+ * server listening it falls back to the reader's download. */
+async function saveShot(fig, btn) {
+  const say = word => {
+    if (!btn) return
+    const was = btn.title
+    btn.title = word
+    setTimeout(() => { btn.title = was }, 1400)
   }
+  const ctx = fig.embed?.ctx
+  if (!ctx) { setHint(fig, 'start the figure first'); say('start the figure first'); return }
+  ctx.renderer.render(ctx.scene, ctx.camera)
+
+  if (isDev()) {
+    const name = `${fig.id || 'figure'}.jpg`
+    try {
+      const res = await fetch(`/__poster/${name}`, {
+        method: 'POST',
+        body: ctx.renderer.domElement.toDataURL('image/jpeg', 0.82),
+      })
+      if (!res.ok) throw new Error(await res.text())
+      setHint(fig, `saved into thesis/posters/${name} — build again to use it`)
+      return
+    } catch (err) {
+      setHint(fig, '')                           // no server listening: it is a download
+    }
+  }
+
+  const a = document.createElement('a')
+  a.href = ctx.renderer.domElement.toDataURL('image/png')
+  a.download = `${fig.id || 'figure'}-${stamp()}.png`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  say('saved')
+}
+
+/** yyyymmdd-hhmmss, so one save does not overwrite the last. */
+export function stamp(d = new Date()) {
+  const two = n => String(n).padStart(2, '0')
+  return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}`
+    + `-${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`
 }

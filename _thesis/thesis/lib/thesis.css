@@ -731,37 +731,47 @@ figure.window.her .fig-stage { max-height: calc(100vh - 9rem); }
    back to -- see the note there. */
 figure.window.her--busy { visibility: hidden; }
 
-/* The controls on her window: three icons along the foot of the opening, out
-   of sight until the pointer is over it. No words -- the title says what each
-   one is for a mouse, and each keeps its own held-back <span> for everything
-   else. They are over the stage and not in it, because the stage is
-   aria-hidden and a focusable control inside a hidden subtree is reachable by
-   keyboard and nameless to a screen reader.
+/* ---- the controls on an opening -----------------------------------------
+   Every opening in the document keeps them in the same corner: the bottom
+   right, inside the frame, out of sight until the pointer is over it. Her
+   window and the figures are built from this one pair of class names, so the
+   reader learns one corner and one set of icons instead of one of each per
+   kind of figure. lib/reader.js hangs hers on the figure, lib/figures.js hangs
+   a figure's in the stage, and the rules below are the same for both.
 
-   The chip is the page's own chrome colour and the icon the page's own ink, so
-   the pair turns over with the room: the document goes light at the two
-   lightest rooms, which is exactly when a dark icon is the readable one. A
-   fixed colour would have failed at one end or the other. */
+   No words -- the title says what each one is for a mouse, and each keeps its
+   own held-back <span> for everything else. Hers are over the stage and not in
+   it, because her stage is aria-hidden and a focusable control inside a hidden
+   subtree is reachable by keyboard and nameless to a screen reader.
+
+   22 square with .3rem between them. WCAG 2.5.8 asks 24, or less if a 24-wide
+   circle on one target does not reach the next: 22 and 4.8 apart puts the
+   centres 26.8 apart, so the circles clear each other and the small icon she
+   asked for stands. */
 .win-tools {
-  position: absolute; left: 0; right: 0; bottom: .4rem;
-  display: flex; justify-content: center; gap: .25rem;
+  position: absolute; right: .4rem; bottom: calc(.4rem + var(--tools-lift, 0px)); z-index: 5;
+  display: flex; gap: .3rem;
   opacity: 0; pointer-events: none;
   transition: opacity .15s ease;
 }
 figure.window.her:hover .win-tools,
-figure.window.her:focus-within .win-tools { opacity: 1; pointer-events: auto; }
-/* No pointer to hover with: they stay out. One of them is the room's pause,
-   and a control a touch screen cannot reach is not a control. */
+figure.window.her:focus-within .win-tools,
+.fig-stage:hover .win-tools,
+.fig-stage:focus-within .win-tools { opacity: 1; pointer-events: auto; }
+/* No pointer to hover with: they stay out. One of them is a pause, and WCAG
+   2.2.2 is not met by a control a touch screen cannot reach. */
 @media (hover: none) {
   .win-tools { opacity: 1; pointer-events: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .win-tools { transition: none; } }
 .win-btn {
-  min-width: 22px; min-height: 22px; padding: .18rem; border-radius: 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; min-height: 22px; padding: .18rem; box-sizing: border-box;
+  border-radius: 5px; cursor: pointer; text-decoration: none;
   color: var(--ink-soft); background: var(--chrome-firm);
-  border: 1px solid var(--rule-soft); cursor: pointer;
+  border: 1px solid var(--rule-soft);
 }
-.win-btn svg { width: 13px; height: 13px; }
+.win-btn svg { width: 13px; height: 13px; display: block; flex: 0 0 auto; }
 .win-btn:hover, .win-btn:focus-visible { color: var(--ink); border-color: var(--ink-faint); }
 /* just the icon: the word stays in the accessibility tree and out of sight */
 .win-btn .fig-btn-label {
@@ -769,7 +779,28 @@ figure.window.her:focus-within .win-tools { opacity: 1; pointer-events: auto; }
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   max-width: none; opacity: 1;
 }
-figure.window.her--busy .win-tools { display: none; }
+
+/* Her window is a hole in the page, so its chip can be the page's own chrome
+   and its icon the page's own ink: the pair turns over with the room, and the
+   document goes light at the two lightest rooms, which is exactly when a dark
+   icon is the readable one. A figure's opening has a sketch in it instead, and
+   a sketch is any colour it likes, so there the chip carries its own ground --
+   the same dark it carries under the gesture icons, measured at 12.48:1 for an
+   icon over white and 17.16:1 over black, where 1.4.11 asks 3. */
+.fig-stage .win-btn {
+  color: #f2f0ea; background: rgba(14, 14, 10, .88);
+  border-color: rgba(242, 240, 234, .32);
+}
+.fig-stage .win-btn:hover, .fig-stage .win-btn:focus-visible {
+  color: #fff; background: rgba(14, 14, 10, .96); border-color: #f2f0ea;
+}
+
+figure.window.her--busy .win-tools,
+/* the open panel is over the whole opening: see lib/windows.js */
+figure.window.her--covered .win-tools { display: none; }
+/* nothing is running yet: the start plate is the whole opening, and a pause
+   and a camera have nothing to act on until something is */
+.fig-stage:has(> .fig-start:not([hidden])) .win-tools { display: none; }
 @media print { .win-tools { display: none; } }
 
 figcaption {
@@ -791,7 +822,9 @@ figcaption .liveat { display: none; }
 .fig-stage > .lil-gui.lil-root,
 .fig-stage > .lil-gui.root {
   position: absolute; top: 2rem; right: .5rem; z-index: 4;
-  max-height: calc(100% - 2.6rem); overflow-y: auto;
+  /* stops short of the foot, so the panel and the controls at the bottom
+     right are never stacked one over the other */
+  max-height: calc(100% - 5rem); overflow-y: auto;
   --width: 240px; --font-size: 11px; --name-width: 44%;
 }
 

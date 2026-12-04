@@ -51,6 +51,9 @@ export function createWindows({ world = null } = {}) {
     // over it. It is also a `.page > figure.window` itself there -- so without
     // skipping its own stage it would find its own opening in its way and give
     // way to itself, for as long as the page stayed open.
+    const panel = document.querySelector('[data-panel]')
+    const pr = panel && panel.getClientRects().length ? panel.getBoundingClientRect() : null
+
     const standing = document.querySelector('figure.window.her')
     if (standing) {
       const fixed = getComputedStyle(standing).position === 'fixed'
@@ -58,6 +61,17 @@ export function createWindows({ world = null } = {}) {
       const inTheWay = fixed && [...document.querySelectorAll('.page > .sidenote, .page > figure.window .fig-stage')]
         .some(el => !standing.contains(el) && overlaps(el.getBoundingClientRect(), sr))
       standing.classList.toggle('her--busy', inTheWay)
+
+      // The panel is fixed in the corner her window stands in, and the controls
+      // are in the corner of the window: shut, it lies exactly over them. So
+      // they step up over it rather than sit under it. Past a third of the
+      // window's height the panel is open and covering the opening wholesale --
+      // there is nothing left to press them against, and a control that cannot
+      // be seen to be pressed is worse than none, so they go.
+      const over = fixed && pr && overlaps(sr, pr) ? Math.round(sr.bottom - pr.top + 6) : 0
+      const cap = Math.round(sr.height / 3)
+      standing.style.setProperty('--tools-lift', `${Math.min(over, cap)}px`)
+      standing.classList.toggle('her--covered', over > cap)
     }
 
     const stages = [...document.querySelectorAll('.fig-stage')].filter(el => !el.closest('.her--busy'))
@@ -81,8 +95,6 @@ export function createWindows({ world = null } = {}) {
     // Of those it wants the ones the reader can actually see, and not one the
     // panel is sitting over -- which matters most when the panel is open
     // precisely to retune how she looks.
-    const panel = document.querySelector('[data-panel]')
-    const pr = panel && panel.getClientRects().length ? panel.getBoundingClientRect() : null
     world?.setWindows(
       boxes
         .filter(b => onScreen(b.rect) && b.el.closest('figure.window'))
