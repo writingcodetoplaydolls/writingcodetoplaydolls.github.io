@@ -25,9 +25,32 @@
 // pages are in order, the flattened document reads correctly.
 
 const isHeading = el => /^H[1-4]$/.test(el.tagName)
-const isPagePlate = el => el.classList?.contains('fig--full') && !el.classList.contains('fig--spread')
 const isSpreadPlate = el => el.classList?.contains('fig--spread')
+const isPagePlate = el => el.classList?.contains('fig--full') && !isSpreadPlate(el)
+const isFigure = el => el.tagName === 'FIGURE'
+// Her standing window belongs to the scrolling column. In the book every
+// spread has an opening of its own, so it has nothing to do here.
+const isHers = el => el.classList?.contains('her')
 const SLACK = 2            // px: sub-pixel layout noise, not a real overflow
+
+/* ---- where the window falls ----------------------------------------------
+ * The first spread is all text: the chapter has to begin, and a title facing
+ * a hole in the page begins nothing. From the second, every spread is one
+ * page of writing facing one page that is nothing but opening — a figure, a
+ * sketch, something to work, or where there is none of those, the room
+ * itself. The opening changes hands each turn, starting on the left, so it is
+ * never twice running under the same thumb.
+ *
+ * Counted over every spread the reader turns through, plates included, so the
+ * alternation is the one they see rather than one the blocks happen to make.
+ */
+const windowSideFor = i => i === 0 ? null : (i % 2 === 1 ? 0 : 1)
+
+// Unless there is no room to look into. On a machine whose browser would not
+// give the page WebGL, an opening is a blank page, and half a book of blank
+// pages is not a book: there the writing takes both pages as it used to, and
+// a figure sets in the column it is written in.
+const roomless = () => document.body.classList.contains('no-world')
 
 export function createBook({ page, host, onTurn }) {
   const blocks = []        // every block, in reading order, whoever is holding it
@@ -79,8 +102,45 @@ export function createBook({ page, host, onTurn }) {
       folio: leaf.querySelector('.folio'),
       slot: leaf.querySelector('.leaf-slot'),
     }))
+    // One page of this spread is the opening, and the writing never goes
+    // there: it is kept out of the list the pouring draws from, so no block
+    // can land on it and nothing has to remember to skip it.
+    const windowAt = roomless() ? null : windowSideFor(spreads.length)
+    if (windowAt !== null) leaves[windowAt].el.classList.add('leaf--window')
     track.appendChild(el)
-    return { el, leaves, plate: false }
+    return {
+      el, leaves, plate: false, windowAt,
+      text: leaves.filter((_, i) => i !== windowAt),
+    }
+  }
+
+  /** The page of this spread given over to the opening, if it has one. */
+  const windowLeaf = s => s && s.windowAt != null ? s.leaves[s.windowAt] : null
+
+  /** Stand a figure in this spread's opening. False if there is no room. */
+  function placeFigure(s, fig) {
+    const l = windowLeaf(s)
+    if (!l || l.body.firstChild) return false
+    l.body.appendChild(fig)
+    return true
+  }
+
+  /* An opening with nothing in it but the room. lib/windows.js cuts the hole
+   * from the stage's rectangle and offers the opening to the world, so she can
+   * come and stand in it; nothing here has to know how either of those works.
+   * It is made rather than moved, so it is marked as this file's own and left
+   * out of everything that counts the chapter's blocks. */
+  function opening() {
+    const fig = document.createElement('figure')
+    fig.className = 'window leaf-opening'
+    fig.dataset.fig = 'window'
+    fig.dataset.title = 'the room'
+    fig.dataset.made = '1'
+    const stage = document.createElement('div')
+    stage.className = 'fig-stage'
+    stage.setAttribute('aria-hidden', 'true')
+    fig.appendChild(stage)
+    return fig
   }
 
   function makePlate(figure) {
@@ -106,10 +166,17 @@ export function createBook({ page, host, onTurn }) {
     spreads = []
 
     let spread = null, leafIndex = 0
-    const newSpread = () => { spread = makeSpread(); spreads.push(spread); leafIndex = 0 }
-    const leaf = () => spread.leaves[leafIndex]
+    const pending = []                 // figures waiting for an opening to stand in
+    const newSpread = () => {
+      spread = makeSpread()
+      spreads.push(spread)
+      leafIndex = 0
+      if (pending.length && placeFigure(spread, pending[0])) pending.shift()
+    }
+    const leaf = () => spread.text[leafIndex]
     const body = () => leaf().body
-    const spreadEmpty = () => spread.leaves.every(l => !l.body.firstChild)
+    const spreadEmpty = () => spread.text.every(l => !l.body.firstChild)
+      && !windowLeaf(spread)?.body.firstChild
     const dropIfEmpty = () => {
       if (!spread || !spreadEmpty()) return false
       spread.el.remove()
@@ -117,13 +184,18 @@ export function createBook({ page, host, onTurn }) {
       spread = null
       return true
     }
-    const nextLeaf = () => { if (leafIndex === 0) leafIndex = 1; else newSpread() }
+    // The next page that takes writing. After the first spread there is only
+    // one of those on a spread, so this nearly always turns the page.
+    const nextLeaf = () => { if (leafIndex + 1 < spread.text.length) leafIndex++; else newSpread() }
     // A page with a quotation standing on it is not empty, even with nothing
     // written on it yet: a figure given the whole page would cover it.
     const leafEmpty = () => !leaf().body.firstChild && !leaf().slot?.dataset.filled
 
     newSpread()
     for (const block of blocks) {
+      // her standing window: it is the scrolling column's, and the book has
+      // an opening on every spread instead
+      if (isFigure(block) && isHers(block)) continue
       // a page break asked for in the writing: start the next page here, and
       // put nothing on this one. An empty page is not left behind, because a
       // break at the top of a page it has not written on yet does nothing.
@@ -138,7 +210,9 @@ export function createBook({ page, host, onTurn }) {
       // page. If there is no free box, or no box at all (v1 hides them, and
       // so does print), it stays where it was written and sets in the column.
       if (block.classList.contains('pullquote')) {
-        const target = spread.leaves[1]
+        // the right-hand page, and only if it is a page of writing: where the
+        // opening is on the right there is no box on this spread at all
+        const target = spread.text.find(l => l.el.classList.contains('leaf--recto'))
         const slot = target?.slot
         if (slot && !slot.dataset.filled && !target.body.firstChild) {
           slot.dataset.filled = '1'
@@ -158,8 +232,16 @@ export function createBook({ page, host, onTurn }) {
         newSpread()
         continue
       }
-      // a figure asking for the width of the page: it takes a page to itself,
-      // usually the one facing the text that introduces it
+      // Every other figure goes in an opening, never in the column. This
+      // spread's if it is still free -- so the figure faces the writing that
+      // introduces it -- and otherwise the next one's, which is one turn of
+      // the page away.
+      if (isFigure(block) && !roomless()) {
+        if (!placeFigure(spread, block)) pending.push(block)
+        continue
+      }
+      // no room to look into: a figure the width of the page takes a page to
+      // itself as it did before, and anything narrower sets in the column
       if (isPagePlate(block)) {
         if (!leafEmpty()) nextLeaf()
         leaf().el.classList.add('leaf--plate')
@@ -184,6 +266,24 @@ export function createBook({ page, host, onTurn }) {
       }
     }
     dropIfEmpty()
+
+    // More figures than there were openings to put them in: give each one a
+    // spread of its own rather than drop it. The facing page comes out blank,
+    // which is what the end of a chapter looks like in any book.
+    while (pending.length) {
+      const before = pending.length
+      newSpread()
+      if (pending.length === before) break      // nowhere left to put it
+    }
+
+    // Every opening nothing was put in shows the room, which is the whole
+    // reason the page is an opening and not a margin.
+    for (const s of spreads) {
+      const l = windowLeaf(s)
+      if (!l || l.body.firstChild) continue
+      l.el.classList.add('leaf--room')
+      l.body.appendChild(opening())
+    }
 
     // running heads and page numbers, once the pages are settled
     let folio = 1
@@ -248,7 +348,10 @@ export function createBook({ page, host, onTurn }) {
   function current() {
     const s = spreads[index]
     if (!s) return { index, count: spreads.length, blocks: [], heading: null }
-    const inside = s.plate ? [s.figure] : s.leaves.flatMap(l => [...l.body.children])
+    // the chapter's own blocks: an opening this file made is furniture, not
+    // something the reader is anywhere in
+    const inside = s.plate ? [s.figure]
+      : s.leaves.flatMap(l => [...l.body.children]).filter(el => !el.dataset.made)
     let heading = [...inside].reverse().find(b => b.tagName === 'H2' || b.tagName === 'H3') ?? null
     if (!heading) {
       const first = inside[0]

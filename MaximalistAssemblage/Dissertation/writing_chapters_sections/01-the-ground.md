@@ -3,6 +3,8 @@ published: false      # the pages are built from this; Jekyll should not render 
 title: The Ground
 ---
 
+:::newpage custom=yes
+
 ## Maximalist Assemblage
 
 ### Update December 2, 2026 at 6:47PM
@@ -33,6 +35,8 @@ Making Strange. Transposition. Diffraction.
 Entanglement. 2024
 :::
 
+:::newpage custom=yes
+
 ## Ontological commitments
 
 Once the figure of Man and the figure of inert matter are both refused, what is left is not nothing “(while not being some thing), but it may in fact be the source of all that is, a womb that births existence” (Barad, 2012, p. 9). It is a world that has been there all along, now reportable because the frames that obscured it have been set down.
@@ -52,6 +56,9 @@ Haudenosaunee and Anishinaabe scholar Vanessa Watts names the same ground throug
 Trinh T. Minh-ha articulated the same ground in her 1989 text, Woman, Native, Other: Writing Postcoloniality and Feminism. Writing from Taoist, Zen, and Vietnamese frames against the Western mirror ontology, in the book section titled “The infinite play of empty mirrors,” she writes that “reality is not reconstituted, it is put into pieces so as to allow another world to rebuild (keep on unbuilding and rebuilding) itself with its debris” (Minh-ha, 1989, p. 23). The mirror is not the symbol of a pre-given vision but, in the Asian traditions she draws on, “the ‘symbol of the very void of symbols’”; “the perfect man’s mind is like a mirror,” Chuang Tzu observed, “it reflects things but does not retain them” (Minh-ha, 1989, p. 23) (citing Chuang Tzu). Trinh’s formulation, written from within artistic practice rather than from the philosophy of matter, is contemporaneous with Haraway’s 1988 “Situated Knowledges” and predates by more than a decade the posthumanist/new materialist vocabulary that would name what she was already articulating. Like Watts’s Place-Thought and Todd’s account of Indigenous engagement with sentient environments, Trinh’s relational ontology is part of the genealogy the standard origin story has tended to omit.
 
 ### The arbitrarily chosen frame (Hayles, p. 46)
+
+:::figure sketch=asanas
+:::
 
 The arbitrarily chosen frame (Hayles, p. 46)
 
@@ -108,6 +115,9 @@ With the support of interwoven/kaleidoscopic methods:
 cartography
 
 making strange
+
+:::figure sketch=asanas params='{"standing":true}'
+:::
 
 speaking nearby and refusing exhaustive capture
 

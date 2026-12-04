@@ -23,6 +23,9 @@ During exhibition users are invited to take new sunset images and text them to m
 
 ## Assemblages as memory keepers, as understanding
 
+:::figure sketch=proto-assemblage
+:::
+
 **\[Note\]** The corpus begins with the potato bin on   mother’s 110 camera (1982–85, in 1.1), then the Mamiya photographs of the kite and the kitchen. The past works fold into the corpus as evidence that theory and abstraction have always been   diffraction grating.
 
 I provided several examples of art installation as the dissertation to cite as examples for my committee, though my research will go far beyond any of those listed, to become a fully multi modal, transdisciplinary, interactive, multi-layered, generative installation that lives in and out of digital space via a website I create that acts as the corpus, the body. My dissertation will fold past work into the current corpus/body as evocative that I have always lived/thought/worked with theory/abstraction as a diffraction grating/lens, dynamic component of my nomadic subjectivities. the previous work begins with the potato bin. the art work also weaves together my subjectivities, mother, artist, photographer, computational person.

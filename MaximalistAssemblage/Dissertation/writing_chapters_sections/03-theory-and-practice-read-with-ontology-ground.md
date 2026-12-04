@@ -41,6 +41,9 @@ Puar: "'Assemblage' is actually an awkward translation of the French term agence
 
 Frohmann: "Agencement suggests design, a sense missing from the French assemblage" (2012, cited in Goehring, 2019, p. 13).
 
+:::figure processing=blackholeshader16
+:::
+
 **Downstream.** DeLanda builds a large-scale social ontology on the English term (2006; 2016). Prokić (2021) and Buchanan (2015) argue that it departs from Deleuze and Guattari. Bennett's "agency of assemblages" (2010, ch. 2) is the line that reaches   comps. Pennycook's *Language Assemblages* (2024), already in   references, carries the term into applied linguistics, and Siffrinn and Coda (2025, p. 195), in   comps, take the assemblage as the basic unit of inquiry there:   LLSS bridge.   comps keep the units distinct (Bennett's thing or actant, Barad's phenomenon), so assemblage is not the universal unit.
 
 ### Strand 2: assemblage, the art term
@@ -78,6 +81,9 @@ Reading the two strands through each other
 **Collective enunciation.** For Deleuze and Guattari, speech belongs to collective assemblages, not to a sovereign speaker. That joins the art lineage's "refusal of a sovereign authoring subject" (  v35 phrase about Rauschenberg) to literacy: reading and writing as arrangements of many voices, which is what   thick-text site did for students.
 
 **Translation as a cut.** Bogic writes that "translation flows in academia and elsewhere are not coincidental but are rather reflections of geopolitics, socio-historical moments, and power relations" (2017, p. 145). A translation that fixed a process into a thing may be a small instance of the erasure   trace in 2.4: the insistence on the word, the one stable meaning. That one is my association; it is  s to keep or cut.
+
+:::figure processing=blackholestars
+:::
 
 **  own naming.**   called   earlier works assemblages (1.3).   naming sits in the art lineage, and   theory sits in the *agencement* lineage. The proposal can be where the two interfere.
 

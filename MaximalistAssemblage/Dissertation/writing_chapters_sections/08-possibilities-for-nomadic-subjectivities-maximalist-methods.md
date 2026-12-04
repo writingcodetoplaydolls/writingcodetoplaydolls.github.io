@@ -79,6 +79,9 @@ title: "Maximalist Methods for a Maximalist Assemblage"\nsubtitle: "Search, Scre
 
 Maximalist Methods for a Maximalist Assemblage
 
+:::figure processing=sphereharmonics
+:::
+
 A Maximalist Assemblage needs a maximalist methodology and maximalist methods.
 
 A maximalist methodology grew from the creation of tools for maximalist methods to:
@@ -164,6 +167,9 @@ Figure 1. The 56 keyword queries of instrument one placed on the months they wer
 ### Round one: 9 to 13 May 2025, with a coda on 21 August
 
 Round one: 9 to 13 May 2025, with a coda on 21 August
+
+:::figure processing=switchscenes
+:::
 
 <div class="figrow">\n<div class="figtext" markdown="1">
 
@@ -254,6 +260,9 @@ Five queries returned 2,709 records on two days after the examination was submit
 **15 May.** `'Merce Cunningham' AND quantum` 667. `'Leonard Shlain'` 316.
 
 A sixth query that day, `Mattox+BMC`, returned nothing.
+
+:::figure processing=tiltawhirl
+:::
 
 :::pullquote
 **[TO WRITE: the post-examination opening. Mid-century artists at the moment quantum physics entered general culture, and why Shlain.]**
@@ -351,6 +360,9 @@ Keywords are given as stems and expanded before the pass runs, which is why `fem
 
 The sketch also reports on the corpus as it goes. It measures the mean and spread of characters per page, and a PDF below that threshold is judged image-only, skipped, and written to a `needs_ocr` log. Eighteen of those logs survive. Every concordance pass was therefore also an audit of which sources had no readable text layer.
 
+:::figure sketch=tree
+:::
+
 Eighteen passes between September 2025 and September 2026 returned 111,107 hits across 58 keywords.
 
 | Date | Hits | Documents | Keywords |
@@ -432,6 +444,9 @@ One sheet infers a title and author for each extracted text and records the line
 :::
 
 ### Instrument seven: coded close reading
+
+:::figure sketch=loops
+:::
 
 Instrument seven: coded close reading
 
