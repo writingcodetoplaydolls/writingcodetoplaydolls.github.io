@@ -27,6 +27,19 @@
 //   Notes                inline           "inline" joins this row to the
 //                                         paragraph above; anything else in
 //                                         this column is a note to yourself
+//   Custom               yes              the page this row begins is set by
+//                                         hand: its writing was made for that
+//                                         page and is not to be treated as
+//                                         text to pour. Only read on the row
+//                                         that starts a page -- the row whose
+//                                         Page is the new number -- because a
+//                                         page has one beginning and looking
+//                                         in several places for one answer is
+//                                         how two of them end up disagreeing.
+//                                         What the mark does to the layout is
+//                                         not decided yet: for now it travels
+//                                         through to the page as data-custom
+//                                         and the build says how many it saw.
 //
 // Above the first Chapter the sheet can set a few things about the build
 // itself. A row with no Chapter, a Section Heading that names a setting and
@@ -161,6 +174,7 @@ const read = r => ({
   page: pick(r, 'page'),
   figure: pick(r, 'figure'),
   notes: pick(r, 'notes'),
+  custom: pick(r, 'custom'),
 })
 
 // What a line of a cell is, for deciding whether the line under it belongs to
@@ -175,6 +189,8 @@ const kindOf = line =>
 // there is nothing to put inside a page break — and it is one string so that
 // it travels as a block and can be recognised and lifted above a heading.
 const NEWPAGE = ':::newpage'
+// The same break, for a page whose writing was made for it. See Custom above.
+const CUSTOMPAGE = ':::newpage custom=yes'
 
 /* ---- the settings at the top of the sheet --------------------------------
  * The rows above the first Chapter are not writing: nothing downstream can
@@ -234,7 +250,7 @@ function chaptersFrom(rows) {
   const chapters = new Map()
   let chapter = null, heading = null, subheading = null
   let pageNo = null, seenPages = new Set()
-  let placed = 0, orphaned = 0, breaks = 0, figures = 0, inlined = 0, quotes = 0
+  let placed = 0, orphaned = 0, breaks = 0, figures = 0, inlined = 0, quotes = 0, customs = 0
 
   for (const raw of rows) {
     const r = read(raw)
@@ -274,7 +290,13 @@ function chaptersFrom(rows) {
     if (r.page && r.page !== pageNo) {
       const first = pageNo === null
       pageNo = r.page
-      if (!first) section(chapter, heading, subheading).push(NEWPAGE)
+      // A chapter's first page needs no break before it -- except a custom one,
+      // which needs somewhere to carry the mark. A break at the top of a page
+      // nothing has been written on yet does nothing (see lib/book.js), so the
+      // extra one costs no page.
+      const custom = SWITCH[r.custom.toLowerCase()] ?? !!r.custom
+      if (custom) customs++
+      if (!first || custom) section(chapter, heading, subheading).push(custom ? CUSTOMPAGE : NEWPAGE)
       if (seenPages.has(r.page)) {
         warn(`chapter ${chapter.number}: page "${r.page}" is started again further down the sheet`
           + ' — the rows of one page have to be together, because row order is the order of the writing')
@@ -374,6 +396,7 @@ function chaptersFrom(rows) {
   }
   console.log(`  ${placed} block(s) placed`
     + (figures ? `, ${figures} figure(s)` : '')
+    + (customs ? `, ${customs} page(s) set by hand` : '')
     + (quotes ? `, ${quotes} inset quote(s)` : '')
     + (breaks ? `, ${breaks} page(s)` : '')
     + (inlined ? `, ${inlined} row(s) run on` : ''))
@@ -395,7 +418,7 @@ function chaptersFrom(rows) {
   // left alone at the foot of the page the break was meant to end. The break
   // was pushed into the section's blocks, so it is lifted back out here.
   const liftBreak = (blocks, lines) => {
-    if (blocks[0] === NEWPAGE) lines.push('', blocks.shift())
+    if (blocks[0] === NEWPAGE || blocks[0] === CUSTOMPAGE) lines.push('', blocks.shift())
   }
 
   return ordered.map(ch => {

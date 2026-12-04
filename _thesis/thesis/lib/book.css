@@ -171,6 +171,44 @@ body.book .leaf-body .fig--wide .fig-stage { aspect-ratio: 16 / 9; }
 body.book .leaf--plate .fig-stage { flex: 1 1 auto; height: auto; aspect-ratio: auto; min-height: 0; }
 .leaf--plate figcaption { flex: 0 0 auto; }
 
+/* ---- the opening page ----------------------------------------------------
+ * Every spread after the first is one page of writing facing one page that is
+ * nothing but opening. lib/book.js decides which hand it falls on; this says
+ * what it looks like.
+ *
+ * Nothing of the page's furniture is on it: no running head, no folio, no
+ * place for a quotation. The hole is cut from the stage's rectangle, so the
+ * stage is the page -- edge to edge inside the leaf, under the same rounded
+ * corner the paper has. A figure keeps its caption, as a strip along the
+ * foot; an opening with only the room in it has nothing to say. */
+.leaf--window { padding: 0; }
+.leaf--window .leaf-head,
+.leaf--window .leaf-foot,
+.leaf--window .leaf-slot { display: none; }
+/* The measure a variant caps the writing to is for writing. An opening is
+   the page, so it takes the leaf whole, corner to corner. */
+body.book .leaf--window .leaf-body {
+  display: flex; column-count: 1; column-span: none;
+  width: auto; max-width: none; margin: 0;
+  padding: 0; overflow: hidden;
+}
+/* Specific enough to beat the rules above that keep an aperture inside a
+   column -- those are for a window set in the writing, and this page IS the
+   window. */
+body.book .leaf--window .leaf-body > figure {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+  margin: 0; min-height: 0; width: auto; max-width: none;
+}
+body.book .leaf--window .leaf-body .fig-stage {
+  flex: 1 1 auto; height: auto; aspect-ratio: auto; min-height: 0;
+  width: auto; max-width: none; border-radius: inherit; border: 0;
+}
+body.book .leaf--window .leaf-body figcaption {
+  flex: 0 0 auto; margin: 0;
+  padding: .5rem 1.1rem .7rem;
+  font-size: .72rem; line-height: 1.4;
+}
+
 /* a figure the width of the spread is a plate, on a spread of its own */
 .spread--plate .pages { display: block; padding: 0 1rem; max-width: 86rem; }
 .spread--plate figure { height: 100%; display: flex; flex-direction: column; margin: 0; }
@@ -223,6 +261,11 @@ body.book .leaf--plate .fig-stage { flex: 1 1 auto; height: auto; aspect-ratio: 
   /* a plate page is a flex column on screen; on paper it is an ordinary block,
      and the stage takes its height from the poster inside it */
   .leaf--plate .leaf-body, .leaf--plate figure, .spread--plate figure { display: block; }
+  /* An opening with only the room in it is a screen's worth of nothing on
+     paper, so it is not printed. One with a figure in it prints the figure. */
+  .leaf--room { display: none; }
+  .leaf--window { padding: 0; }
+  .leaf--window .leaf-body, .leaf--window .leaf-body > figure { display: block; }
   body.book .leaf-body .fig-stage,
   body.book .leaf--plate .fig-stage,
   .spread--plate .fig-stage { aspect-ratio: auto; height: auto; flex: none; }

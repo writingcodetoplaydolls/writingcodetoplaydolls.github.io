@@ -597,7 +597,12 @@ function render(body, chapter) {
     // starts a new page at, and that print breaks the sheet of paper at. In
     // the scrolling column it has no height and does nothing, because there
     // are no pages there to break.
-    if (block.name === 'newpage') out.push('<div class="newpage" aria-hidden="true"></div>')
+    // custom=yes: the writing on the page this break begins was made for that
+    // page. Nothing acts on it yet; it is carried so that whatever does can.
+    if (block.name === 'newpage') {
+      const custom = block.attrs?.custom && block.attrs.custom !== 'no' ? ' data-custom' : ''
+      out.push(`<div class="newpage"${custom} aria-hidden="true"></div>`)
+    }
     else if (block.name === 'figure') out.push(figure(block.attrs, blockLines.join(' ').trim(), chapter))
     else if (block.name === 'window') out.push(windowBlock(block.attrs, blockLines.join(' ').trim(), chapter))
     // An inset quotation: the same shape as an epigraph, but it is furniture

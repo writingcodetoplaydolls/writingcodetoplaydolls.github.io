@@ -130,6 +130,7 @@ function chrome(fig) {
   fig.stage.appendChild(bar)
   if (fig.doesPanel) fig.stage.appendChild(fig.doesPanel)
   fig.stage.appendChild(tools(fig))
+  keysFollowThePointer(fig)
 
   if (!fig.autoplay) {
     const plate = document.createElement('button')
@@ -144,6 +145,55 @@ function chrome(fig) {
     fig.stage.appendChild(plate)
     fig.plate = plate
   }
+}
+
+/* ---- the keys go where the pointer is ------------------------------------
+ * A sketch that answers to a key — B clears the trails, R draws a new form,
+ * 0 goes back to the start — was answering to nothing at all until the reader
+ * clicked it first. The mouse reaches a figure by being over it; the keyboard
+ * reaches whatever holds focus, and that is the page. So a reader hovered a
+ * figure, pressed the key it answers to, and nothing happened, with nothing on
+ * the page to say why.
+ *
+ * The pointer is the thing the reader is already pointing with, so the keys
+ * follow it: over the opening, the figure has them; off it, the page has them
+ * back. The book already steps out of the way of its own arrow keys while the
+ * pointer is over a figure (see onKey in lib/book.js), so this makes the two
+ * halves of that agree rather than introducing a new rule.
+ *
+ * Never over something being typed in or dragged: a slider in the tuning panel
+ * holds focus while it is being nudged with the arrow keys, and a figure
+ * stealing that mid-nudge would be worse than the problem.
+ */
+const TYPING = 'input, textarea, select, [contenteditable]'
+
+function keysFollowThePointer(fig) {
+  const held = () => document.activeElement?.closest?.(TYPING)
+  const inner = () => fig.stage.querySelector('iframe, canvas')
+
+  fig.stage.addEventListener('pointerenter', () => {
+    if (held()) return
+    const el = inner()
+    if (!el) return
+    // a canvas takes focus only if it is allowed to; an iframe always can
+    if (el.tagName === 'CANVAS' && !el.hasAttribute('tabindex')) el.tabIndex = -1
+    if (document.activeElement !== el) el.focus({ preventScroll: true })
+  })
+
+  fig.stage.addEventListener('pointerleave', () => {
+    const el = document.activeElement
+    if (!el || !fig.stage.contains(el)) return
+    // only what this gave it: a reader who clicked into the figure keeps it
+    if (el.dataset?.clicked) return
+    el.blur()
+  })
+
+  // A click is the reader saying they mean it, and the figure keeps the keys
+  // until they click somewhere else.
+  fig.stage.addEventListener('pointerdown', () => {
+    const el = inner()
+    if (el) el.dataset.clicked = '1'
+  })
 }
 
 /* ---- the controls, at the bottom right of the opening --------------------

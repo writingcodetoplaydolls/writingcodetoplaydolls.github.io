@@ -29,6 +29,19 @@ function roundRect(x, y, w, h, r) {
 }
 
 const overlaps = (a, b) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom
+const area = r => Math.max(0, r.width) * Math.max(0, r.height)
+const shared = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left))
+                       * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))
+// How much of a window something has to cover before standing in it means
+// standing behind that thing. The panel is a chip in one corner; an opening in
+// the book is a whole page, and a corner of it is not the window.
+const COVERED = 0.25
+// And how much of a window has to be in sight before standing in it means
+// being seen. In the book the next spread is parked immediately to the right
+// of this one, so the opening on its left-hand page shows a few pixels at the
+// edge of the screen and is, by the old test, on it.
+const INSIGHT = 0.6
+const inView = r => shared(r, { left: 0, top: 0, right: innerWidth, bottom: innerHeight }) >= area(r) * INSIGHT
 const onScreen = r => r.width > 0 && r.height > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight
 
 export function createWindows({ world = null } = {}) {
@@ -106,7 +119,14 @@ export function createWindows({ world = null } = {}) {
           el: b.el.closest('figure.window'),
           rect: b.rect,
           open: !b.el.querySelector('canvas, iframe'),
-          clear: !(pr && overlaps(b.rect, pr)),
+          // Clear enough to stand in, which is two things. Not mostly off the
+          // screen -- it stays in the list so that a window she is already in
+          // is still recognised as itself while it scrolls, but she will not
+          // be sent to one. And not covered by the panel: not "the panel
+          // touches it", because in the book every other page is an opening
+          // and the panel sits in the corner of whichever one is on the right,
+          // which would rule that page out on every second turn.
+          clear: inView(b.rect) && (!pr || shared(b.rect, pr) < area(b.rect) * COVERED),
         })),
     )
   }

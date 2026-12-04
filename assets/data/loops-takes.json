@@ -1,0 +1,392 @@
+{
+  "_comment": [
+    "Merce Cunningham, Loops: the hand motion capture, as joint positions.",
+    "Built by tools/htr_to_joints.mjs from the .htr files in the open-access",
+    "release. Int16, quarter-millimetre steps, frame-major: frame -> joint ->",
+    "x, y, z. Divide by 4 for millimetres. The first jointsPerHand joints are",
+    "the left hand, the rest the right, and positions are relative to each",
+    "take's own mean wrist midpoint.",
+    "",
+    "The choreography of Loops is the Merce Cunningham Trust's and is licensed",
+    "Creative Commons Attribution-NonCommercial-ShareAlike. The capture was",
+    "made by the OpenEnded Group -- Marc Downie, Shelley Eshkar, Paul Kaiser --",
+    "in 2000, and released as open access in 2008. Anything built on it, this",
+    "file included, carries the same licence."
+  ],
+  "quantum": 0.25,
+  "units": "mm",
+  "layout": "frame,joint,xyz",
+  "type": "int16",
+  "jointsPerHand": 27,
+  "joints": [
+    "LWrist",
+    "LArm",
+    "LThumbMetacarpal",
+    "LThumbPhalange1",
+    "LThumbPhalange2",
+    "LIndexCarpal",
+    "LIndexPhalange1",
+    "LIndexPhalange2",
+    "LIndexPhalange3",
+    "LMiddleCarpal",
+    "LMiddlePhalange1",
+    "LMiddePhalange2",
+    "LMiddlePhalange3",
+    "LRingCarpal",
+    "LRingPhalange1",
+    "LRingPhalange2",
+    "LRingPhalange3",
+    "LPinkyCarpal",
+    "LPinkyPhalange1",
+    "LPinkyPhalange2",
+    "LPinkyPhalange3",
+    "LArm.tip",
+    "LThumbPhalange2.tip",
+    "LIndexPhalange3.tip",
+    "LMiddlePhalange3.tip",
+    "LRingPhalange3.tip",
+    "LPinkyPhalange3.tip",
+    "RWrist",
+    "RArm",
+    "RThumbMetacarpal",
+    "RThumbPhalange1",
+    "RThumbPhalange2",
+    "RIndexCarpal",
+    "RIndexPhalange1",
+    "RIndexPhalange2",
+    "RIndexPhalange3",
+    "RMiddleCarpal",
+    "RMiddlePhalange1",
+    "RMiddePhalange2",
+    "RMiddlePhalange3",
+    "RRingCarpal",
+    "RRingPhalange1",
+    "RRingPhalange2",
+    "RRingPhalange3",
+    "RPinkyCarpal",
+    "RPinkyPhalange1",
+    "RPinkyPhalange2",
+    "RPinkyPhalange3",
+    "RArm.tip",
+    "RThumbPhalange2.tip",
+    "RIndexPhalange3.tip",
+    "RMiddlePhalange3.tip",
+    "RRingPhalange3.tip",
+    "RPinkyPhalange3.tip"
+  ],
+  "bones": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      0,
+      13
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      0,
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      1,
+      21
+    ],
+    [
+      4,
+      22
+    ],
+    [
+      8,
+      23
+    ],
+    [
+      12,
+      24
+    ],
+    [
+      16,
+      25
+    ],
+    [
+      20,
+      26
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      27,
+      29
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      27,
+      32
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      27,
+      36
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      27,
+      40
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      41,
+      42
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      27,
+      44
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      46,
+      47
+    ],
+    [
+      28,
+      48
+    ],
+    [
+      31,
+      49
+    ],
+    [
+      35,
+      50
+    ],
+    [
+      39,
+      51
+    ],
+    [
+      43,
+      52
+    ],
+    [
+      47,
+      53
+    ]
+  ],
+  "takes": [
+    {
+      "take": 1,
+      "file": "./data/loops-take-1.bin",
+      "frames": 2700,
+      "fps": 30,
+      "sourceFps": {
+        "left": 60,
+        "right": 60
+      },
+      "sourceFrames": 10040,
+      "fullSeconds": 167.3,
+      "windowSeconds": 90,
+      "madeBy": {
+        "left": "Created by Nuance(tm) version 0.42 on Sunday Sep 17, 2000.",
+        "right": "Created by Nuance(tm) version 0.42 on Sunday Sep 17, 2000."
+      },
+      "editGraph": [],
+      "centreMm": [
+        -10.5,
+        55.4,
+        -72.8
+      ],
+      "disagrees": []
+    },
+    {
+      "take": 2,
+      "file": "./data/loops-take-2.bin",
+      "frames": 2700,
+      "fps": 30,
+      "sourceFps": {
+        "left": 60,
+        "right": 60
+      },
+      "sourceFrames": 17868,
+      "fullSeconds": 297.8,
+      "windowSeconds": 90,
+      "madeBy": {
+        "left": "Created by Nuance(tm) version 0.42 on Tuesday Sep 26, 2000.",
+        "right": "Created by Nuance(tm) version 0.42 on Wednesday Sep 27, 2000."
+      },
+      "editGraph": [],
+      "centreMm": [
+        -24.9,
+        -1.3,
+        -57.5
+      ],
+      "disagrees": []
+    },
+    {
+      "take": 3,
+      "file": "./data/loops-take-3.bin",
+      "frames": 2700,
+      "fps": 30,
+      "sourceFps": {
+        "left": 30,
+        "right": 30
+      },
+      "sourceFrames": 21062,
+      "fullSeconds": 702.1,
+      "windowSeconds": 90,
+      "madeBy": {
+        "left": "HTR file created by Mocap Director/Sequencer on Mon Oct 02 10:49:10 2000",
+        "right": "HTR file created by Mocap Director/Sequencer on Mon Oct 02 10:41:33 2000"
+      },
+      "editGraph": [
+        "Blend(duration 21062, t1 1, t2 21062, in 10000, out 10001)",
+        "Move(file loops3_part_1_10_left.htr, duration 10000, t1 1, t2 10000)",
+        "Move(file loops3_part_11_21_left.htr, duration 11062, t1 10001, t2 21062)"
+      ],
+      "centreMm": [
+        -25.2,
+        153.8,
+        -64.6
+      ],
+      "disagrees": []
+    },
+    {
+      "take": 4,
+      "file": "./data/loops-take-4.bin",
+      "frames": 2700,
+      "fps": 30,
+      "sourceFps": {
+        "left": 60,
+        "right": 30
+      },
+      "sourceFrames": 19102,
+      "fullSeconds": 318.4,
+      "windowSeconds": 90,
+      "madeBy": {
+        "left": "Created by Nuance(tm) version 0.42 on Sunday Sep 17, 2000.",
+        "right": "HTR file created by Mocap Director/Sequencer on Tue Oct 03 09:38:58 2000"
+      },
+      "editGraph": [],
+      "centreMm": [
+        -5.1,
+        13.8,
+        -49.2
+      ],
+      "disagrees": [
+        "declared frame rate: left 60, right 30, off the same 19102 frames",
+        "written by two different programs"
+      ]
+    }
+  ]
+}
