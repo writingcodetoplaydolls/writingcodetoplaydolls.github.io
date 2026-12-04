@@ -17,7 +17,7 @@ import { createBook } from './book.js'
 import { createWorld } from './world.js'
 import { createWindows } from './windows.js'
 import { createNavigator } from './navigator.js'
-import { mountFigures, resetFigures, setScrollRoot, icon, button } from './figures.js'
+import { mountFigures, resetFigures, setScrollRoot, icon, button, stamp } from './figures.js'
 
 /* ---- what is remembered about a reader ----------------------------------
  * localStorage can throw and can come back empty, so every touch is wrapped
@@ -771,7 +771,7 @@ function saveWindow(stage, btn) {
   if (!url) return say('nothing to save')
   const a = document.createElement('a')
   a.href = url
-  a.download = `${docSlug()}-${stampNow()}.png`
+  a.download = `${docSlug()}-${stamp()}.png`
   document.body.appendChild(a)
   a.click()
   a.remove()
@@ -781,12 +781,6 @@ function saveWindow(stage, btn) {
 const docSlug = () => (document.title.split('—')[0] || 'the-room')
   .trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'the-room'
 
-/** yyyymmdd-hhmmss, so one save does not overwrite the last. */
-function stampNow() {
-  const d = new Date()
-  const two = n => String(n).padStart(2, '0')
-  return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`
-}
 
 function unmountChapter() {
   book?.leave()
