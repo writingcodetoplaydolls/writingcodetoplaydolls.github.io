@@ -7,7 +7,7 @@ title: The Ground
 
 ## Maximalist Assemblage
 
-### Update December 2, 2026 at 6:47PM
+### Update December 8, 2026 at 3:00PM
 
 “In a world that already feels overwhelmingly unfamiliar, making things stranger somehow allows me to inhabit that strangeness, as if it was mine” (Andersen, 2016, p. 47).
 
