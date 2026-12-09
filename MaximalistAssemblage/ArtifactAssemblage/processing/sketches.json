@@ -27,6 +27,8 @@
     "molnarshouse":      { "title": "Molnar's House",              "aspect": "1 / 1",  "ready": true },
     "playhouse":         { "title": "Play House",                  "aspect": "16 / 9", "ready": true },
     "sphereharmonics":   { "title": "Sphere Harmonics",            "aspect": "1 / 1",  "ready": true },
+    "swaybreathing":     { "title": "Sway and Breathing",           "aspect": "16 / 10", "ready": true,
+                           "does": ["click: choose a mode, pluck the end ion, open the leak, hear it"] },
     "switchscenes":      { "title": "Switch Scenes",               "aspect": "1 / 1",  "ready": true },
     "tiltawhirl":        { "title": "Tilt-A-Whirl",                "aspect": "1 / 1",  "ready": true },
     "traylorcinema":     { "title": "Traylor Cinema",              "aspect": "16 / 9", "ready": false,

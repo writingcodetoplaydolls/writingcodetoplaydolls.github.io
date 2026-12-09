@@ -28,6 +28,7 @@ any page.
 | `lsystems2a/`     | LSystems2a    | 2D | none | ✅ tested |
 | `lsystems3/`      | LSystems3     | 2D | none | ✅ tested |
 | `lsystems3a/`     | LSystems3a    | 2D | none | ✅ tested |
+| `swaybreathing/`  | written for the web | 2D canvas + WebAudio | none | ✅ tested |
 | `traylorcinema/`  | TraylorCinema5| 2D (+sound) | audio + **465 frames (missing)** | ⚠ needs images |
 
 \* PlayHouse6 renders correctly; one original video (`Animation1_2.mp4`) was not
@@ -70,11 +71,19 @@ Swap `src`, `background`, and `aspect-ratio` per sketch:
 | lsystems2a      | `…/lsystems2a/`       | `#FBFF90`    | `1 / 1` |
 | lsystems3       | `…/lsystems3/`        | `#64c864`    | `1 / 1` |
 | lsystems3a      | `…/lsystems3a/`       | `#FBFF90`    | `1 / 1` |
+| swaybreathing   | `…/swaybreathing/`    | `#000000`    | `16 / 10` |
 | traylorcinema   | `…/traylorcinema/`    | `#000000`    | `16 / 9` |
 
 All canvases fill their window and the original coordinate systems scale to fit.
 
 ## Per-sketch notes
+
+**swaybreathing** — not a Processing port: the normal modes of a chain of trapped
+ions (the centre-of-mass sway, the breathing stretch, the higher modes), in plain
+canvas with WebAudio for the tones. Choose a mode, change the number of ions,
+pluck the end ion to hear every mode at once, open the leak to let the energy
+drain to zero-point jitter. Its own Pause button also suspends the sound; held
+still under reduced motion.
 
 **embryos** — video-textured cells divide (1→2→…→64) and shrink over ~5 s, inside
 a rotating wireframe shell, centered together. Press **r** to restart. Video is
