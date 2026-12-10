@@ -27,6 +27,18 @@
 //   Notes                inline           "inline" joins this row to the
 //                                         paragraph above; anything else in
 //                                         this column is a note to yourself
+//   Window               left             this row stands in an opening on
+//                                         that side of the spine: left or
+//                                         right. On a row with a Figure it
+//                                         is that figure's opening; on a
+//                                         row with none it is an opening
+//                                         with nothing in it but the room,
+//                                         put where you put the row. "yes"
+//                                         asks for an opening without
+//                                         saying which side, and the
+//                                         alternation chooses. Only the
+//                                         book has a spine, so the
+//                                         scrolling column ignores it.
 //   Custom               yes              the page this row begins is set by
 //                                         hand: its writing was made for that
 //                                         page and is not to be treated as
@@ -175,6 +187,7 @@ const read = r => ({
   figure: pick(r, 'figure'),
   notes: pick(r, 'notes'),
   custom: pick(r, 'custom'),
+  window: pick(r, 'window'),
 })
 
 // What a line of a cell is, for deciding whether the line under it belongs to
@@ -191,6 +204,14 @@ const kindOf = line =>
 const NEWPAGE = ':::newpage'
 // The same break, for a page whose writing was made for it. See Custom above.
 const CUSTOMPAGE = ':::newpage custom=yes'
+
+/* The Window column, as the attribute lib/book.js reads off the element.
+ * Left or right names a side of the spine; anything else that is set asks
+ * for an opening and leaves the side to the alternation. */
+const side = r => {
+  const v = r.window.toLowerCase()
+  return v === 'left' || v === 'right' ? `opening=${v}` : ''
+}
 
 /* ---- the settings at the top of the sheet --------------------------------
  * The rows above the first Chapter are not writing: nothing downstream can
@@ -251,6 +272,7 @@ function chaptersFrom(rows) {
   let chapter = null, heading = null, subheading = null
   let pageNo = null, seenPages = new Set()
   let placed = 0, orphaned = 0, breaks = 0, figures = 0, inlined = 0, quotes = 0, customs = 0
+  let windows = 0, pinned = 0
 
   for (const raw of rows) {
     const r = read(raw)
@@ -313,10 +335,25 @@ function chaptersFrom(rows) {
      * it is the caption, not a paragraph. */
     if (r.figure) {
       const [head, ...rest] = r.figure.split(/\s+/)
-      const attrs = [head.includes('=') ? head : `processing=${head}`, ...rest].join(' ')
+      const attrs = [head.includes('=') ? head : `processing=${head}`, ...rest, side(r)].filter(Boolean).join(' ')
       const lines = [`:::figure ${attrs}`, ...(r.text ? [r.text] : []), ':::']
       section(chapter, heading, subheading).push(lines.join('\n'))
       figures++
+      if (r.window) pinned++
+      continue
+    }
+
+    /* ---- Window: an opening with nothing in it ---------------------------
+     * A figure makes its own opening; this is the other one -- the room seen
+     * through the page, put where the writing wants it rather than wherever
+     * the alternation happened to leave a gap. The Section text beside it is
+     * its caption, as a figure's is. */
+    if (r.window) {
+      const open = [':::window', side(r)].filter(Boolean).join(' ')
+      const lines = [open, ...(r.text ? [r.text] : []), ':::']
+      section(chapter, heading, subheading).push(lines.join(String.fromCharCode(10)))
+      windows++
+      pinned++
       continue
     }
 
@@ -396,6 +433,8 @@ function chaptersFrom(rows) {
   }
   console.log(`  ${placed} block(s) placed`
     + (figures ? `, ${figures} figure(s)` : '')
+    + (windows ? `, ${windows} empty opening(s)` : '')
+    + (pinned ? `, ${pinned} of them put on a named side` : '')
     + (customs ? `, ${customs} page(s) set by hand` : '')
     + (quotes ? `, ${quotes} inset quote(s)` : '')
     + (breaks ? `, ${breaks} page(s)` : '')
@@ -448,9 +487,70 @@ function section(chapter, heading, subheading) {
   return subs.get(subKey)
 }
 
+/* ---- the windows tab -----------------------------------------------------
+ * One row per window, in the order a chapter's openings are filled.
+ *
+ * Here rather than between the paragraphs, because a row between paragraphs
+ * says "after this sentence" and the sentence moves: how many pages a chapter
+ * runs to depends on the reader's window and type size, so a figure placed in
+ * the prose lands in a different opening on a different screen. A list says
+ * "the third opening of chapter three", which is the same everywhere.
+ *
+ * Columns, read by any capitalisation. The first two are needed, the rest are
+ * not:
+ *
+ *   Chapter      1              whose openings these are, written as the
+ *                               Chapter column of the blocks tab writes it
+ *   Interactive  embryos        the same language the Figure column takes: a
+ *                               bare name is one of the Processing sketches,
+ *                               a cell whose first word has an = goes through
+ *                               whole, and attributes follow either
+ *   Caption      Entanglement.  what sits under it
+ *   Side         left           which side of the spine it has to be on, if
+ *                               it has to be on one. Only the book has a
+ *                               spine; the scrolling column ignores it
+ *   Opening      3              the Nth opening of that chapter, counting
+ *                               from the first. Blank takes the next free one
+ *                               in row order, which is the usual case
+ */
+function windowsFrom(rows) {
+  const by = new Map()
+  let n = 0
+  for (const r of rows) {
+    const chapter = pick(r, 'chapter')
+    const interactive = pick(r, 'interactive') || pick(r, 'figure')
+    if (!chapter || !interactive) {
+      if (chapter || interactive) {
+        warn(`the windows tab has a row with ${chapter ? 'nothing to put in it' : 'no chapter'}`
+          + ` -- "${chapter || interactive}"`)
+      }
+      continue
+    }
+    const side = pick(r, 'side').toLowerCase()
+    if (side && side !== 'left' && side !== 'right') {
+      warn(`the windows tab: "${side}" is neither left nor right`
+        + ` -- ${interactive}, chapter ${chapter}`)
+    }
+    if (!by.has(chapter)) by.set(chapter, [])
+    by.get(chapter).push({
+      interactive,
+      caption: pick(r, 'caption') || pick(r, 'section text'),
+      side: side === 'left' || side === 'right' ? side : '',
+      nth: pick(r, 'opening'),
+    })
+    n++
+  }
+  return { list: Object.fromEntries(by), n }
+}
+
+
 /* ---- write it out -------------------------------------------------------- */
 const blocksCsv = await tab(sheet.tabs.blocks, 'blocks')
-if (IF_CHANGED && unchanged.includes('blocks') && fs.existsSync(path.join(OUT, 'chapters.json'))) {
+// The windows tab is optional: without one in thesis.json every opening is
+// filled the way it always was, by what the prose hands it.
+const windowsCsv = sheet.tabs.windows ? await tab(sheet.tabs.windows, 'windows') : null
+const bothOld = unchanged.includes('blocks') && (!windowsCsv || unchanged.includes('windows'))
+if (IF_CHANGED && bothOld && fs.existsSync(path.join(OUT, "chapters.json"))) {
   process.exit(0)        // nothing new in the sheet, and the chapters are already written
 }
 const rows = parseCsv(blocksCsv)
@@ -474,12 +574,20 @@ const manifest = chapters.map((c, i) => {
 
 fs.writeFileSync(path.join(TMP, 'chapters.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
 fs.writeFileSync(path.join(TMP, 'settings.json'), JSON.stringify(settings, null, 2) + '\n', 'utf8')
+const win = windowsCsv ? windowsFrom(parseCsv(windowsCsv)) : { list: {}, n: 0 }
+fs.writeFileSync(path.join(TMP, 'windows.json'), JSON.stringify(win.list, null, 2) + String.fromCharCode(10), 'utf8')
 
 // One move, rather than a delete and a slow refill.
 fs.rmSync(OUT, { recursive: true, force: true })
 fs.renameSync(TMP, OUT)
 
 console.log(`sheet → ${OUT}`)
+if (sheet.tabs.windows) {
+  const chs = Object.keys(win.list).length
+  console.log(`  windows tab: ${win.n} window(s) over ${chs} chapter(s)`)
+} else {
+  console.log('  no windows tab named in thesis.json — the openings take what the prose hands them')
+}
 for (const [k, v] of Object.entries(settings)) console.log(`  ${k}: ${v ? 'on' : 'off'}  (${SETTINGS[k]})`)
 for (const c of manifest) {
   const words = fs.readFileSync(path.join(OUT, c.file), 'utf8').split(/\s+/).length

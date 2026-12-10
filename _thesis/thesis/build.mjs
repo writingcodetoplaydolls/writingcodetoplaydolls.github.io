@@ -477,6 +477,15 @@ function figure(attrs, caption, chapter) {
   // The bar draws each one as an icon and keeps the words beside it clipped.
   if (Array.isArray(attrs.does) && attrs.does.length) data.does = JSON.stringify(attrs.does)
   if (attrs.params) data.params = attrs.params
+  // Which side of the spine the writing asked this figure for, from the
+  // Window column of the sheet. Only the book can honour it -- the scrolling
+  // column has no spine -- and lib/book.js reads it off the element.
+  if (attrs.opening === 'left' || attrs.opening === 'right') data.opening = attrs.opening
+  // And, when it came from the windows tab rather than from the prose: that
+  // it is one of the chapter's listed windows, and which opening it asked
+  // for by number. lib/book.js fills the openings from these in order.
+  if (attrs.listed) data.listed = '1'
+  if (attrs.nth) data.nth = attrs.nth
   const dataAttrs = Object.entries(data).map(([k, v]) => ` data-${k}="${attr(v)}"`).join('')
 
   const inner = []
@@ -542,11 +551,51 @@ function windowBlock(attrs, caption, chapter) {
     : attrs.aspect ? `--fig-aspect:${esc(attrs.aspect)}`
     : attrs.size ? `--win-size:${esc(attrs.size)}` : ''
   const side = attrs.side === 'left' ? ' win--left' : ''
-  return `<figure id="${attr(id)}" class="window ${width}${side}" data-fig="window" data-title="${attr(attrs.title || 'a window')}">
+  // Which side of the spine this opening asked for, in the book. Not `side`,
+  // which is where it stands in the margin of the scrolling column: the two
+  // are different questions and a reader may be looking at either layout.
+  const opening = attrs.opening === 'left' || attrs.opening === 'right'
+    ? ` data-opening="${attr(attrs.opening)}"` : ''
+  return `<figure id="${attr(id)}" class="window ${width}${side}" data-fig="window"${opening} data-title="${attr(attrs.title || 'a window')}">
     <div class="fig-stage" style="${style}"></div>
 ${caption ? `    <figcaption>${inline(caption, null)}</figcaption>` : ''}
   </figure>`
 }
+
+/* ---- the chapter's own windows -------------------------------------------
+ * The windows tab (see thesis/sheet.mjs), rendered as figures at the end of
+ * the chapter.
+ *
+ * In the flow and not hidden away: the scrolling column has no openings to
+ * put them in, and a figure a reader cannot reach because the book is off is
+ * worse than one at the foot of the chapter. In book mode lib/book.js takes
+ * them out of the column and fills the openings with them, in this order.
+ */
+let WINDOWS = null
+function windowList(chapter) {
+  if (!WINDOWS) {
+    const f = path.join(GENERATED, 'windows.json')
+    WINDOWS = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}
+  }
+  const key = String(chapter.number ?? '').trim()
+  const list = WINDOWS[key] ?? WINDOWS[chapter.slug] ?? WINDOWS[chapter.title] ?? []
+  if (!list.length) return ''
+  const blocks = list.map(w => {
+    const words = String(w.interactive ?? '').trim().split(' ').filter(Boolean)
+    if (!words.length) return ''
+    const [head, ...rest] = words
+    const attrs = [
+      head.includes('=') ? head : `processing=${head}`,
+      ...rest,
+      'listed=yes',
+      w.side ? `opening=${w.side}` : '',
+      w.nth ? `nth=${w.nth}` : '',
+    ].filter(Boolean).join(' ')
+    return [`:::figure ${attrs}`, ...(w.caption ? [w.caption] : []), ':::'].join(String.fromCharCode(10))
+  }).filter(Boolean).join(String.fromCharCode(10, 10))
+  return blocks ? String.fromCharCode(10) + render(blocks, chapter) : ''
+}
+
 
 const ASIDE_KINDS = { aside: '', note: '', method: 'method', caution: 'caution' }
 
@@ -988,10 +1037,11 @@ ${topbar(title, '', { rail: false, mode: false, print: false, bar: false, room: 
   <div class="chapter-head">
     ${meta.kicker ? `<div class="kicker">${esc(meta.kicker)}</div>` : ''}
     <h1>${esc(title)}</h1>
+    ${meta.subtitle ? `<p class="subtitle">${esc(meta.subtitle)}</p>` : ''}
     ${meta.abstract ? `<p class="abstract">${inline(meta.abstract, null)}</p>` : ''}
   </div>
-${standingWindow()}
 ${html}
+${standingWindow()}
   <nav class="chapter-nav">
     <a class="next" href="${BASE}"><span>next</span>${esc(doc.title)}</a>
   </nav>
@@ -1057,6 +1107,7 @@ for (const entry of doc.chapters) {
   heading = null
   slotNo = new Map()
   chapter.html = render(body, chapter)
+  chapter.html += windowList(chapter)
   chapters.push(chapter)
 }
 
