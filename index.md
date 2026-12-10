@@ -11,5 +11,9 @@
 - [Version 2 &mdash; ion sketches](https://writingcodetoplaydolls.github.io/wekinator_p5js/v2-ion-sketches.html)
 - [Version 1 &mdash; original Wekinator](https://writingcodetoplaydolls.github.io/wekinator_p5js/v1-original.html)
 
+### Ion Trap Simulations/Sonifications
+- [Sway and Breathing](https://writingcodetoplaydolls.github.io/wekinator_p5js/ion-sims/collective-ion-motion.html) &mdash; the normal modes of a chain of trapped ions, with frequency-ratio sonification
+- [Spatial listening](https://writingcodetoplaydolls.github.io/wekinator_p5js/ion-sims/spatial-listening.html) &mdash; ion modes and a binaural sphere: choose a mode, start audio, listen from inside (headphones)
+
 
 
