@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Threshold — Dissertation Proposal</title>
+  
+  <meta name="author" content="Amy Traylor">
+  <link rel="stylesheet" href="/MaximalistAssemblage/ThesisTemplate/lib/thesis.css">
+  <link rel="stylesheet" href="/MaximalistAssemblage/ThesisTemplate/lib/book.css">
+  <link rel="stylesheet" href="/MaximalistAssemblage/ThesisTemplate/variants/v2.css">
+  <script type="importmap">
+  { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+        "lil-gui": "https://cdn.jsdelivr.net/npm/lil-gui@0.21.0/dist/lil-gui.esm.min.js"
+  } }
+  </script>
+  <script type="application/json" id="thesis-config">{"base":"/MaximalistAssemblage/Threshold/","world":{"assets":"/assets/models/","module":"/assets/floating-skin/skin.js","colour":"#2b2b2b","figure":"pregnant.fbx","clips":["ginga.fbx","esquiva.fbx","armada.fbx","meia-lua-de-compasso.fbx","martelo.fbx"],"waiting":"ginga"},"places":[]}</script>
+  <script>
+    /* the page's own opacity over the room, before the first paint */
+    try { var a = localStorage.getItem('thesis-page-alpha'); if (a) document.documentElement.style.setProperty('--page-alpha', a) } catch (e) {}
+  </script>
+</head>
+<body class="chapter" data-mode="site">
+<header class="topbar">
+  <button data-rail-open aria-label="contents">&#9776; contents</button>
+  <div class="where"><b>A Threshold</b> <span class="section"></span></div>
+  <span class="spacer"></span>
+  
+  <button data-mode-toggle>book</button>
+  <label class="alpha" title="how light the room behind the page is: a floor and her shadow appear partway up">room<input type="range" min="0" max="4" step="1" data-room aria-label="how light the room is"><output data-out="room"></output></label>
+  <label class="alpha" title="how solid the page is over the room behind it">page<input type="range" min="0.25" max="1" step="0.01" data-page-alpha aria-label="page opacity"></label>
+  <button data-still aria-pressed="false" title="hold the room behind the page still">stop the room</button>
+  <button onclick="window.print()" title="print, or save as PDF: every figure prints as its still with its address">print</button>
+  <div class="progress"></div>
+</header>
+<details class="panel" data-panel>
+  <summary title="the room behind the page, and her">
+    <span class="panel-dot" data-her-dot aria-hidden="true"></span>
+    <span class="panel-name">her</span>
+    <span class="panel-read" data-her-read></span>
+  </summary>
+  <div class="panel-body">
+    <div class="panel-her">
+      <h3>where she is</h3>
+      <div class="panel-row" role="group" aria-label="where she is">
+        <button data-her="watch" title="keep her at a window, watching you read">at a window</button>
+        <button data-her="auto" title="let her come and go as she does">let her be</button>
+        <button data-her="away" title="leave her to the room">away</button>
+      </div>
+      <div class="panel-row" role="group" aria-label="how much of her a window frames">
+        <button data-crop="head" title="her head in the window: the portrait the frame is for">head</button>
+        <button data-crop="bust" title="waist up">bust</button>
+        <button data-crop="figure" title="all of her, which puts her a long way off">whole</button>
+      </div>
+      <label title="how much of the window she fills">fills<input type="range" min="0.3" max="1" step="0.01" data-her-fill aria-label="how much of the window she fills"><output data-out="fill"></output></label>
+      <label title="where the mist begins: low and she is a rumour behind the page">presence<input type="range" min="0" max="1" step="0.02" data-her-presence aria-label="how far back the mist begins"><output data-out="presence"></output></label>
+      <div class="panel-row">
+        <button data-her="next" title="move her to the next window on this page">next window</button>
+        <button data-her="play" title="stop the room moving">pause</button>
+      </div>
+      <details class="panel-sub" data-skin hidden>
+        <summary>her surface</summary>
+        <p class="panel-note" data-skin-note hidden>Nowhere here to see her: scroll to a window this panel is not covering.</p>
+        <div data-skin-controls></div>
+      </details>
+    </div>
+    <h3>the page over her</h3>
+    <label title="how solid the page is over the room behind it">page<input type="range" min="0.25" max="1" step="0.01" data-page-alpha aria-label="page opacity"><output data-out="alpha"></output></label>
+    <div class="panel-row panel-keep">
+      <button data-her="copy" title="the world block for thesis.json, with everything you have changed">copy settings</button>
+    </div>
+  </div>
+</details>
+<nav class="rail" aria-label="Contents">
+  <button class="rail-close" aria-label="close contents">&times;</button>
+  <h2>Maximalist Assemblage</h2>
+  <div class="nav-host" data-navigator></div>
+  <ol>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/">Contents</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/the-ground.html"><span class="num">1</span>The Ground</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/theory-method-transposition-through-art-practice-as-research.html"><span class="num">2</span>Theory, Method, Transposition Through Art Practice As Research</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/theory-and-practice-read-with-ontology-ground.html"><span class="num">3</span>Theory and Practice Read With Ontology/Ground</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/the-violence-of-traditional-methods-and-a-history-of-erasure.html"><span class="num">4</span>The Violence of Traditional Methods and a History of Erasure</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/theory-breathes-practices-and-methods.html"><span class="num">5</span>Theory Breathes Practices and Methods</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/reading-with.html"><span class="num">6</span>Reading With</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/possibilities-for-nomadic-subjectivities-how-do-we-navigate.html"><span class="num">7</span>Possibilities for Nomadic Subjectivities: How do we navigate?</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/possibilities-for-nomadic-subjectivities-maximalist-methods.html"><span class="num">8</span>Possibilities for Nomadic Subjectivities: Maximalist Methods?</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/we-have-always-been-posthuman-i-have-always-been-posthuman.html"><span class="num">9</span>We have always been posthuman. I have always been posthuman.</a></li>
+    <li><a href="/MaximalistAssemblage/Dissertation/v2/the-living-work.html"><span class="num">10</span>The Living Work</a></li>
+  </ol>
+  <h2>This chapter</h2>
+  <div data-sections></div>
+</nav>
+<main class="sheetbox">
+  <div class="sheet"></div>
+  <div class="page">
+  <div class="chapter-head">
+    
+    <h1>A Threshold</h1>
+    
+  </div>
+  <figure class="window her her--seated" data-fig="window" data-title="the room">
+    <div class="fig-stage" style="--fig-aspect:1 / 1" aria-hidden="true"></div>
+  </figure>
+
+
+  <nav class="chapter-nav">
+    <a class="next" href="/MaximalistAssemblage/Dissertation/v2/"><span>next</span>Dissertation Proposal</a>
+  </nav>
+  </div>
+</main>
+<div class="book-shell" aria-label="the threshold as a two-page spread"></div>
+<script type="module">
+  import { startReader } from '/MaximalistAssemblage/ThesisTemplate/lib/reader.js'
+  startReader()
+</script>
+</body>
+</html>

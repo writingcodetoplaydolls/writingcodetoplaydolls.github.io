@@ -94,18 +94,6 @@
     "ArtifactAssemblage/processing/traylorcinema/index.html",
     "ArtifactAssemblage/processing/traylorcinema/motion.js",
     "ArtifactAssemblage/processing/traylorcinema/traylorcinema.js",
-    "Dissertation/index.html",
-    "Dissertation/v1/index.html",
-    "Dissertation/v1/possibilities-for-nomadic-subjectivities-how-do-we-navigate.html",
-    "Dissertation/v1/possibilities-for-nomadic-subjectivities-maximalist-methods.html",
-    "Dissertation/v1/reading-with.html",
-    "Dissertation/v1/the-ground.html",
-    "Dissertation/v1/the-living-work.html",
-    "Dissertation/v1/the-violence-of-traditional-methods-and-a-history-of-erasure.html",
-    "Dissertation/v1/theory-and-practice-read-with-ontology-ground.html",
-    "Dissertation/v1/theory-breathes-practices-and-methods.html",
-    "Dissertation/v1/theory-method-transposition-through-art-practice-as-research.html",
-    "Dissertation/v1/we-have-always-been-posthuman-i-have-always-been-posthuman.html",
     "Dissertation/v2/index.html",
     "Dissertation/v2/possibilities-for-nomadic-subjectivities-how-do-we-navigate.html",
     "Dissertation/v2/possibilities-for-nomadic-subjectivities-maximalist-methods.html",
@@ -136,7 +124,7 @@
     "ThesisTemplate/lib/thesis.css",
     "ThesisTemplate/lib/windows.js",
     "ThesisTemplate/lib/world.js",
-    "ThesisTemplate/variants/v1.css",
-    "ThesisTemplate/variants/v2.css"
+    "ThesisTemplate/variants/v2.css",
+    "Threshold/index.html"
   ]
 }
