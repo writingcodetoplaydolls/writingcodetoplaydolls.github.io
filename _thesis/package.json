@@ -11,7 +11,7 @@
     "thesis": "node thesis/build.mjs",
     "thesis:slots": "node thesis/build.mjs --slots=thesis/slots.csv",
     "thesis:sheet": "node thesis/sheet.mjs",
-    "thesis:publish": "node thesis/sheet.mjs && node thesis/build.mjs --site --variant=v2 && node thesis/build.mjs --site --variant=v1 && node tools/changed_since_live.mjs --stage",
+    "thesis:publish": "node thesis/sheet.mjs && node thesis/build.mjs --site --variant=v2 && node tools/changed_since_live.mjs --stage",
     "thesis:changed": "node tools/changed_since_live.mjs"
   },
   "dependencies": {

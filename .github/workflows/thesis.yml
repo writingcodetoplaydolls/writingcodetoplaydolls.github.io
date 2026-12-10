@@ -15,8 +15,9 @@
 # What it writes:
 #
 #   MaximalistAssemblage/
-#     ThesisTemplate/lib/, variants/     the engine and the two versions
-#     Dissertation/                      the chooser, v1/ and v2/
+#     Threshold/                         the page between the way in and the work
+#     ThesisTemplate/lib/, variants/     the engine and the version stylesheet
+#     Dissertation/v2/                   the pages
 #       writing_chapters_sections/       the markdown, as the writing of record
 #     ArtifactAssemblage/figures/        the posters
 #
@@ -71,17 +72,15 @@ jobs:
         working-directory: _thesis
         run: node thesis/sheet.mjs
 
-      - name: build both versions
+      - name: build the pages
         working-directory: _thesis
-        run: |
-          node thesis/build.mjs --site --variant=v2
-          node thesis/build.mjs --site --variant=v1
+        run: node thesis/build.mjs --site --variant=v2
 
       # A build that wrote nothing is a build that failed quietly.
       - name: check it wrote something
         run: |
           test -s "_thesis/site/$MANIFEST" || { echo "::error::no manifest — the build wrote nothing"; exit 1; }
-          for f in Dissertation/index.html Dissertation/v1/index.html Dissertation/v2/index.html ThesisTemplate/lib/reader.js; do
+          for f in Dissertation/v2/index.html Threshold/index.html ThesisTemplate/lib/reader.js; do
             test -s "_thesis/site/$ROOT/$f" || { echo "::error::$f is missing or empty"; exit 1; }
           done
           grep -q 'ThesisTemplate/variants/v2.css' "_thesis/site/$ROOT/Dissertation/v2/index.html" \

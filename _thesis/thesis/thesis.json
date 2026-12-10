@@ -27,6 +27,7 @@
   },
   "site": {
     "pages": "/MaximalistAssemblage/Dissertation/",
+    "threshold": "/MaximalistAssemblage/Threshold/",
     "lib": "/MaximalistAssemblage/ThesisTemplate/lib/",
     "figures": "/MaximalistAssemblage/ArtifactAssemblage/figures/",
     "writing": "/MaximalistAssemblage/Dissertation/writing_chapters_sections/",
@@ -38,11 +39,6 @@
       "id": "v2",
       "title": "One column a page",
       "note": "One column, larger type, more leading, and a reserved place for a figure or an inset quotation on every page. About 50 characters to the line."
-    },
-    {
-      "id": "v1",
-      "title": "Two columns a page",
-      "note": "The draft as first shown: two columns, justified, smaller type. About 27 characters to the line."
     }
   ],
   "defaultVersion": "v2"

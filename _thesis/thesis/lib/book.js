@@ -207,8 +207,9 @@ export function createBook({ page, host, onTurn }) {
       // page, not in the column. Only while that page is still empty — the
       // box is furniture in the page's flex column, so filling it after text
       // has been measured against it would push the foot of that text off the
-      // page. If there is no free box, or no box at all (v1 hides them, and
-      // so does print), it stays where it was written and sets in the column.
+      // page. If there is no free box, or no box at all (print has none, and
+      // neither has a version whose stylesheet hides them), it stays where it
+      // was written and sets in the column.
       if (block.classList.contains('pullquote')) {
         // the right-hand page, and only if it is a page of writing: where the
         // opening is on the right there is no box on this spread at all
@@ -217,9 +218,9 @@ export function createBook({ page, host, onTurn }) {
         if (slot && !slot.dataset.filled && !target.body.firstChild) {
           slot.dataset.filled = '1'
           slot.appendChild(block)
-          // v1 has no box, and neither has a layout with no variant
-          // stylesheet. Asking after putting it there is the only honest way
-          // to find out: the stylesheet decides, not this file.
+          // A layout with no version stylesheet has no box, and a version
+          // may hide it. Asking after putting it there is the only honest
+          // way to find out: the stylesheet decides, not this file.
           if (getComputedStyle(slot).display !== 'none') continue
           delete slot.dataset.filled
           slot.removeChild(block)

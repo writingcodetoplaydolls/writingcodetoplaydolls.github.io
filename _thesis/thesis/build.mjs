@@ -51,9 +51,10 @@ const SLOTS_OUT = process.argv.find(a => a.startsWith('--slots='))?.slice(8)
 // stylesheet and live in their own folders, so building one never overwrites
 // another. See thesis/variants/ and "versions" in thesis.json.
 // Falls back to the document's default version rather than to no version at
-// all. A page with no variant is styled by neither v1 nor v2 -- book.css alone
-// holds only what they share -- so the preview was showing a layout that does
-// not exist anywhere, and measuring it said nothing about either.
+// all. A page with no variant is styled by no version stylesheet at all --
+// book.css holds only what every version would share -- so the preview was
+// showing a layout that does not exist anywhere, and measuring it said
+// nothing about the document.
 const VARIANT = process.argv.find(a => a.startsWith('--variant='))?.slice(10)
   ?? JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'thesis.json'), 'utf8')).defaultVersion
   ?? ''
@@ -82,6 +83,7 @@ const SITE = (() => {
     ? {
         pages: at('pages', '/MaximalistAssemblage/Dissertation/') + (VARIANT ? VARIANT + '/' : ''),
         chooser: at('pages', '/MaximalistAssemblage/Dissertation/'),
+        threshold: at('threshold', '/MaximalistAssemblage/Threshold/'),
         variants: at('lib', '/MaximalistAssemblage/ThesisTemplate/lib/').replace(/lib\/$/, 'variants/'),
         lib: at('lib', '/MaximalistAssemblage/ThesisTemplate/lib/'),
         figures: at('figures', '/MaximalistAssemblage/ArtifactAssemblage/figures/'),
@@ -92,8 +94,12 @@ const SITE = (() => {
     // Dev keeps one folder: everything sits under thesis/preview/, and
     // public/ is served at the root by Vite.
     : {
-        pages: '/thesis/preview/' + (VARIANT ? VARIANT + '/' : ''),
+        // One folder, so no version segment: the pages are written flat into
+        // thesis/preview/, and a URL with the version in it pointed at files
+        // that are not there -- every link in the preview led nowhere.
+        pages: '/thesis/preview/',
         chooser: '/thesis/preview/',
+        threshold: '/thesis/preview/threshold.html',
         lib: '/thesis/preview/lib/',
         variants: '/thesis/preview/variants/',
         figures: '/thesis/preview/posters/',
@@ -117,6 +123,11 @@ const OUT = SITE_MODE ? under(SITE.pages) : path.join(THESIS, 'preview')
 const OUT_LIB = SITE_MODE ? under(SITE.lib) : path.join(OUT, 'lib')
 const OUT_FIGS = SITE_MODE ? under(SITE.figures) : path.join(OUT, 'posters')
 const OUT_WRITING = SITE_MODE ? under(SITE.writing) : null
+// The threshold is one page outside the document: a folder of its own on the
+// site, one file in the preview, because the preview is a single folder.
+const OUT_THRESHOLD = SITE_MODE
+  ? path.join(under(SITE.threshold), 'index.html')
+  : path.join(THESIS, 'preview', 'threshold.html')
 
 const doc = JSON.parse(fs.readFileSync(path.join(THESIS, 'thesis.json'), 'utf8'))
 
@@ -938,6 +949,48 @@ ${nav}
 ${foot}`
 }
 
+/* ---- the threshold -------------------------------------------------------
+ * The page between the way in and the document. A reader who follows the
+ * Maximalist Assemblage link arrives here, and goes on to the dissertation
+ * from this page rather than straight into its contents.
+ *
+ * Its words are hers and live in thesis/threshold.md, which this renders and
+ * nothing else. The page carries the rail, so a reader who would rather not
+ * be introduced can go wherever they like from here, and it carries the room
+ * and the standing window, because it is a spread of the same book.
+ *
+ * Written by every version build and the same each time, like the chooser,
+ * which is what makes writing it more than once safe.
+ */
+function thresholdPage(meta, html, page, chapters) {
+  const title = meta.title || 'A Threshold'
+  return `${head(`${title} — ${doc.title}`, {
+    description: meta.abstract || '',
+    base: SITE.threshold,
+    places: [],                  // it is the way in, and in no reading order
+  })}
+<body class="chapter" data-mode="${SITE_MODE ? 'site' : 'dev'}">
+${topbar(title)}
+${railHtml(chapters, 'threshold')}
+<main class="sheetbox">
+  <div class="sheet"></div>
+  <div class="page">
+  <div class="chapter-head">
+    ${meta.kicker ? `<div class="kicker">${esc(meta.kicker)}</div>` : ''}
+    <h1>${esc(title)}</h1>
+    ${meta.abstract ? `<p class="abstract">${inline(meta.abstract, null)}</p>` : ''}
+  </div>
+${standingWindow()}
+${html}
+  <nav class="chapter-nav">
+    <a class="next" href="${BASE}"><span>next</span>${esc(doc.title)}</a>
+  </nav>
+  </div>
+</main>
+<div class="book-shell" aria-label="the threshold as a two-page spread"></div>
+${foot}`
+}
+
 function indexPage(chapters) {
   const list = chapters.map(c => `    <li>
       <a class="ch" href="${BASE}${c.slug}.html">${c.number ? `<span class="num">${esc(c.number)}</span>` : ''}${esc(c.title)}</a>
@@ -1016,6 +1069,20 @@ for (const [i, chapter] of chapters.entries()) {
   fs.writeFileSync(path.join(OUT, chapter.slug + '.html'), chapterPage(chapter, chapters, i))
 }
 fs.writeFileSync(path.join(OUT, 'index.html'), indexPage(chapters))
+
+// the threshold, if there is one to build
+const THRESHOLD_SRC = path.join(THESIS, 'threshold.md')
+if (fs.existsSync(THRESHOLD_SRC)) {
+  const { meta, body } = frontMatter(fs.readFileSync(THRESHOLD_SRC, 'utf8'))
+  const page = { slug: 'threshold', sections: [], figures: 0, ids: new Set() }
+  heading = null
+  slotNo = new Map()
+  const html = render(body, page)
+  fs.mkdirSync(path.dirname(OUT_THRESHOLD), { recursive: true })
+  fs.writeFileSync(OUT_THRESHOLD, thresholdPage(meta, html, page, chapters))
+  console.log(`  ${path.relative(ROOT, OUT_THRESHOLD).split(path.sep).join('/')}  ${meta.title || 'A Threshold'}`
+    + `  ${page.figures} figure(s), ${page.sections.length} section(s)`)
+}
 
 // the engine
 fs.mkdirSync(OUT_LIB, { recursive: true })
