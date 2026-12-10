@@ -41,48 +41,6 @@ Entanglement. 2024
 
 Once the figure of Man and the figure of inert matter are both refused, what is left is not nothing “(while not being some thing), but it may in fact be the source of all that is, a womb that births existence” (Barad, 2012, p. 9). It is a world that has been there all along. The frames that obscured it have been set down.
 
-### Quantum Theory
-
-I don't think separate thoughts. I can only keep a boundary around a train of thought for a brief time before all the other trains of thought float/push/weep as in a leaky body back in. It also relates to Trinhs speaking nearby. You can't measure location and momentum at the same time. You can only get so close (constrain so tightly) without destroying the phenomenon.
-
-Most current applications of quantum mechanics isolate discrete fluctuations in the field, a handful of degrees of freedom Thus applied quantum mechanics focuses on isolating/manipulating/communicating with one small part of the entire field.
-
-Isolation is a movement, an ongoing act. The handful of modes you chose stays coupled, weakly, to all the modes you did not choose. That residual coupling is decoherence: the rest of the field quietly getting entangled with your piece until its superpositions are no longer visible from inside the boundary. Every quantum device is a wall with a half-life. Error correction is the attempt to rebuild the wall faster than it leaks.
-
-:::newpage
-
-A phonon is a quantum of vibration, twin of the photon, applied to motion instead of to the electromagnetic field.
-
-Take the ion in its trap. The trap acts like a spring, so the ion oscillates back and forth, a mass on a spring. A phonon is the measurement of one step in the oscillation.
-
-In a crystal, an acoustic phonon is a quantum of a sound wave running through the lattice. Atoms are displaced slightly from their rest positions in coordinated patterns, giving rise to phonons, scattering off each other, carrying crystal momentum, obeying Bose statistics. These quanta of collective movement we call quasiparticles. A pattern in something, countable.
-
-:::newpage
-
-In a chain of trapped ions, the ions repel each other electrically, coupling their movements. There is a mode where the whole chain sways as one, and a mode where it breathes in and out. This shared motion becomes a communication conduit, what physicists call a quantum bus. Swaying, breathing, exchanging information, forming and undoing entanglements. The shared motion can return to its original quantum state while the ions remain entangled. The encounter has changed their relationship.
-
-Sound and light turn out to be the same kind of thing. Light is the quantized electromagnetic field. Sound in a solid is the quantized displacement field. Photon and phonon are parallel words for parallel facts. The difference is that nobody doubts a crystal is just atoms, so phonons make the lesson impossible to dodge: what you call a particle depends on which pattern you choose to count.
-
-:::newpage
-
-A phonon is a difference that has been made countable. It is one of the cuts the apparatus makes.
-
-A mode is a pattern of vibration in which every part of a system moves at the same single frequency, one harmonic oscillator per mode, in a fixed shape that can be seen, like Chladni figures, drumheads, bells, or the boom that vibrates a room. Modes are not given by nature. They are a choice of how to decompose the motion, a boundary setting, a containment.
-
-:::newpage
-
-Imagine a body as a mechanical system near equilibrium, with rocking as a mode: the whole body swaying as a unit at roughly the pendulum frequency of its height, the centre-of-mass mode of a one-ion chain. Stimming is self-produced periodic input, a sustained tone the nervous system plays to itself. Often described as regulating by the rockers, regulating against docoherence, against the leak: too much of the world getting in, the boundary between self and world not holding? Rocking may be an attempt to rebuild the boundary faster than it leaks.
-
-Two systems, each holding a boundary by oscillating, and the question of whether they are the same kind of thing is a question about which categories we find useful to hold.
-
-I am not saying autistics stim and rock with the sway and breathing of the quantum field,  but I am not saying they don't either
-
-I developed a method for containing the swarm long enough and compact enough to maintain coherence, as opposed to quantum decoherence. Machine learning agents act help create scaffolds on which deposit like a coral reef. The agents facilitate reaching further to maintain my expansiveness, without which my work loses its resonance or any core of meaning for me.
-
-Pre-arranging interactions seems somewhat patronizing, like I don't trust the reader. (Remember the Czikmihali (the flow guy) assemblage/object experiment)
-
-### Swaying and Breathing
-
 The Wild. The void. The absolute. Non-identity. A life. The primordial swerve. Zoe. The virtual. The plane of immanence. These terms do not collapse into one another; each carries the weight of the theoretical tradition from which it comes. They resonate as names for a ground that exists before and after any specific intra-action, outside any particular agential cut, beyond the reach of any apparatus that would make it measurable. It is the field of virtual potential from which phenomena emerge when conditions for their emergence are met, and into which they dissolve when the apparatus that held them in place is released (Bennett, 2010; Braidotti, 2013) (Deleuze, as cited in Cheah, 2010).
 
 In quantum physics, before measurement, before the agential cut that produces a phenomenon, there is superposition: not multiple things coexisting but a state of ontological indeterminacy in which the boundaries and properties of the thing have not yet been enacted. “At the heart of quantum physics is an inherent ontological indeterminacy” (Barad, 2012, p. 7). Barad reads physicist Niels Bohr as having advanced an ontic (ontological) interpretation against the epistemic interpretations: entities “do not determinately exist apart from the particular, physical measuring apparatuses that constitute them one way to the exclusion of others” (Gamble et al., 2019, p. 122).
@@ -96,6 +54,36 @@ Braidotti calls the force that moves through this ground Zoe: life as a cosmic f
 Haudenosaunee and Anishinaabe scholar Vanessa Watts names the same ground through Place-Thought: “the non-distinctive space where place and thought were never separated because they never could or can be separated. Place-Thought is based upon the premise that land is alive and thinking and that humans and non-humans derive agency through the extensions of these thoughts” (Watts, cited in Anderson, 2020, p. 211). Zoe Todd argues that Indigenous thinkers deserve recognition for “their millennia of engagement with sentient environments, with cosmologies that enmesh people into complex relationships between themselves and all relations, and with climates and atmospheres as important points of organization and action” (Todd, cited in Anderson, 2020, p. 210). Anderson, following Braidotti, argues that placing different orders of knowledge in dialogue “does not mean creating false equivalences” but instead “aims at amplifying possible resonances between them” (Braidotti, cited in Anderson, 2020, p. 205). Indigenous frameworks and new materialist ontology resonate at important points, and Anderson (Anderson, 2020) reports that Indigenous scholarship has been omitted from standard origin stories of new materialism.
 
 Trinh T. Minh-ha articulated the same ground in her 1989 text, Woman, Native, Other: Writing Postcoloniality and Feminism. Writing from Taoist, Zen, and Vietnamese frames against the Western mirror ontology, in the book section titled “The infinite play of empty mirrors,” she writes that “reality is not reconstituted, it is put into pieces so as to allow another world to rebuild (keep on unbuilding and rebuilding) itself with its debris” (Minh-ha, 1989, p. 23). The mirror is not the symbol of a pre-given vision but, in the Asian traditions she draws on, “the ‘symbol of the very void of symbols’”; “the perfect man’s mind is like a mirror,” Chuang Tzu observed, “it reflects things but does not retain them” (Minh-ha, 1989, p. 23) (citing Chuang Tzu). Trinh’s formulation, written from within artistic practice rather than from the philosophy of matter, is contemporaneous with Haraway’s 1988 “Situated Knowledges” and predates by more than a decade the posthumanist/new materialist vocabulary that would name what she was already articulating. Like Watts’s Place-Thought and Todd’s account of Indigenous engagement with sentient environments, Trinh’s relational ontology is part of the genealogy the standard origin story has tended to omit.
+
+### Quantum Theory
+
+I don't think separate thoughts. I can only keep a boundary around a train of thought for a brief time before all the other trains of thought float/push/weep (as in a leaky body) back in. Trinh Minh-ha reminds us to speak nearby, because you can only get so close (constrain so tightly) without destroying the phenomenon.
+
+Imagine the universe as a vast expanse of interacting quantum fields, fluctuating, rippling, overlapping. Within this polyphony of movements, we draw boundaries, distinguishing quantized (occurring in discrete, countable units) excitations of the fields. These we call particles. Quantum engineering navigates this vastness through a handful of degrees of freedom, a few directions on a map of possibilities. Isolating, manipulating, communicating.
+
+Isolation of particles is a movement, an ongoing act. The scientist struggles to maintain coherence within the boundary. Zurek (2003) calls the environment's selection of stable states einselection, environment-induced superselection. What lies outside the boundary participates in what persists within it.
+
+Decoherence: the environment outside the boundary quietly seeping back in, disrupting the interference within. Every quantum device is a leaky enclosure. Error correction is the attempt to rebuild the wall faster than it leaks.
+
+A phonon is a quantum (a discrete unit of excitation) of vibration, twin of the photon, applied to motion instead of to the electromagnetic field.
+
+:::newpage
+
+In a crystal, atoms move in coordinated patterns. These quanta of collective movement behave like particles, scattering off each other, carrying crystal momentum, obeying Bose statistics. These we call quasiparticles. A pattern in something, countable.
+
+:::newpage
+
+Take the ion in its trap, oscillating back and forth, a mass on a spring. Add more ions and their electrical repulsion couples their movements. The whole chain swaying, breathing, rocking. Shared motion becomes a conduit for communication, a quantum bus. Exchanging information, folding and unfolding entanglements. The shared motion can return to its original quantum state while the ions remain entangled. The encounter has changed their relationship.
+
+A normal mode is a pattern of vibration at a single frequency. Chladni figures, drumheads, ringing bells, the boom that vibrates a room. Material arrangements, interactions, and boundaries shape these modes. What we call a particle depends on which excitations we count. A boundary setting, a containment, a cut.
+
+:::newpage
+
+Imagine the rocking body as an oscillating system. Stimming is self-produced rhythmic input, a sustained tone the nervous system plays to itself. Rocking, regulating against the leak. Too much of the world getting in, the boundary between self and world not holding? Rocking may be an attempt to rebuild the boundary faster than it leaks.
+
+Two oscillating systems. Two struggles for coherence. Whether they are the same kind of thing is a question about which categories we find useful to hold.
+
+I am not saying autistics stim and rock with the sway and breathing of the quantum field,  but I am not saying they don't either
 
 ### The arbitrarily chosen frame (Hayles, p. 46)
 

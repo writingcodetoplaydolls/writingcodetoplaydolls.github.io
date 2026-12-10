@@ -3,6 +3,33 @@ published: false      # the pages are built from this; Jekyll should not render 
 title: Possibilities for Nomadic Subjectivities: Maximalist Methods?
 ---
 
+## Maximalist Methods for a Maximalist Assemblage
+
+I developed a method for containing the swarm long enough and compact enough to maintain coherence, as opposed to quantum decoherence. Machine learning agents act help create scaffolds on which deposit like a coral reef. The agents facilitate reaching further to maintain my expansiveness, without which my work loses its resonance or any core of meaning for me.
+
+:::figure processing=sphereharmonics
+:::
+
+A Maximalist Assemblage needs a maximalist methodology and maximalist methods.
+
+A maximalist methodology grew from the creation of tools for maximalist methods to:
+
+search the existing literature
+
+examine the scope and breadth of the corpus
+
+place permeable breathable boundaries around texts to include and texts to exclude
+
+read with and through the texts word by word and phrase by phrase
+
+to work the texts like clay
+
+massage an amorphous non-linear body without organs into linear flow
+
+to chunk and rework, assemble and disassemble
+
+to root back to ground by ensuring provenance to source
+
 ## Instruments for a maximalist assemblage
 
 ### Search tools
@@ -70,37 +97,6 @@ Like most designers, I oscillate between reading and making. Often the objects I
 **\[Note\]** Andersen quotes Barad: “A diffractive methodology provides a way of attending to entanglements in reading important insights and approaches through one another,” and dates it 2003. As far as I know the line is in *Meeting the Universe Halfway* (2007, p. 30); check before citing.
 
 **\[Note\]** Leads to check, from my knowledge rather than a search: Barad (2014), “Diffracting diffraction: Cutting together-apart,” *Parallax*, on reading insights through one another; Bozalek and Zembylas (2017), “Diffraction or reflection? Sketching the contours of two methodologies in educational research,” *International Journal of Qualitative Studies in Education*; Murris and Bozalek (2019), “Diffraction and response-able reading of texts,” same journal; Mazzei (2014), “Beyond an easy sense: A diffractive analysis,” *Qualitative Inquiry*; MacLure (2013) on data that glow. The education-journal pieces will be familiar to an LLSS committee.
-
-**\[Note\]** The arbitrary-restrictions material in 2.2 bears directly on this section: a restriction set in advance on what may count as meaningful is also a restriction on what a literature review may contain. Hayles's account of the positivist programme, pp. 37 to 40, is the worked case, and Bohr's method at pp. 54 to 55 is the procedural alternative.
-
-## Maximalist Methods for a Maximalist Assemblage
-
-title: "Maximalist Methods for a Maximalist Assemblage"\nsubtitle: "Search, Screening, Retrieval, Verification, and Document Production"\nauthor: "Amy Traylor"\ndate: "October 14-22, 2026"
-
-Maximalist Methods for a Maximalist Assemblage
-
-:::figure processing=sphereharmonics
-:::
-
-A Maximalist Assemblage needs a maximalist methodology and maximalist methods.
-
-A maximalist methodology grew from the creation of tools for maximalist methods to:
-
-search the existing literature
-
-examine the scope and breadth of the corpus
-
-place permeable breathable boundaries around texts to include and texts to exclude
-
-read with and through the texts word by word and phrase by phrase
-
-to work the texts like clay
-
-massage an amorphous non-linear body without organs into linear flow
-
-to chunk and rework, assemble and disassemble
-
-to root back to ground by ensuring provenance to source
 
 ## Collecting Materials
 

@@ -195,6 +195,16 @@ body.book .leaf--window .leaf-body {
 /* Specific enough to beat the rules above that keep an aperture inside a
    column -- those are for a window set in the writing, and this page IS the
    window. */
+/* A figure in an opening belongs to the page it is on: it comes up with that
+   page and goes with it, rather than sliding across the screen beside it. The
+   room is left out -- the opening it fills is a hole cut in the sheet, and
+   fading a hole does nothing but fade the frame around it. */
+body.book .spread:not(.spread--here) .leaf--window .leaf-body > figure:not(.leaf-opening) { opacity: 0; }
+body.book .leaf--window .leaf-body > figure:not(.leaf-opening) { transition: opacity .3s ease; }
+@media (prefers-reduced-motion: reduce) {
+  body.book .leaf--window .leaf-body > figure:not(.leaf-opening) { transition: none; }
+}
+
 body.book .leaf--window .leaf-body > figure {
   flex: 1 1 auto; display: flex; flex-direction: column;
   margin: 0; min-height: 0; width: auto; max-width: none;
