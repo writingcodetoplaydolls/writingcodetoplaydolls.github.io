@@ -138,6 +138,19 @@ canvas.world {
   pointer-events: none;
 }
 
+/* ---- the threshold -------------------------------------------------------
+ * One page of its own outside the document, and a short one: a few paragraphs
+ * and the way on. The sheet is absolute inside .sheetbox, so on a page this
+ * short it stopped partway down the screen and left her standing window --
+ * which is fixed to the viewport -- hanging in the bare room beneath it. The
+ * sheet has to reach the bottom of the screen whether or not the writing does.
+ *
+ * A flex column rather than a height: the top bar is in the flow above it, so
+ * any 100vh on the sheet itself overshoots by exactly the bar and puts a
+ * scrollbar on a page with nothing to scroll. */
+body.threshold { min-height: 100vh; display: flex; flex-direction: column; }
+body.threshold .sheetbox { flex: 1 0 auto; }
+
 /* ---- the grid ------------------------------------------------------------
  * Named lines, so a figure spans by name and never by a pixel count. */
 /* The sheet is the page's black. It cannot live inside the grid below: an

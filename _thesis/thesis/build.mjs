@@ -847,19 +847,24 @@ ${chapters.map(c => `    <li><a href="${BASE}${c.slug}.html"${c.slug === current
   <div data-sections></div>
 </nav>`
 
-const topbar = (where, extra = '') => `<header class="topbar">
-  <button data-rail-open aria-label="contents">&#9776; contents</button>
+/* The top bar, minus whatever a page has no use for. A page outside the
+ * document has no contents to open, no spread to turn into and no reading to
+ * be a fraction of; it still stands over the room, so the room's controls
+ * stay. Every flag defaults to true, so the document's own pages are
+ * unchanged. */
+const topbar = (where, extra = '', { rail = true, mode = true, print = true, bar = true, room = true, tune = true } = {}) => `<header class="topbar">
+  ${rail ? '<button data-rail-open aria-label="contents">&#9776; contents</button>' : ''}
   <div class="where"><b>${esc(where)}</b> <span class="section"></span></div>
   <span class="spacer"></span>
   ${extra}
-  <button data-mode-toggle>book</button>
-  <label class="alpha" title="how light the room behind the page is: a floor and her shadow appear partway up">room<input type="range" min="0" max="4" step="1" data-room aria-label="how light the room is"><output data-out="room"></output></label>
+  ${mode ? '<button data-mode-toggle>book</button>' : ''}
+  ${room ? `<label class="alpha" title="how light the room behind the page is: a floor and her shadow appear partway up">room<input type="range" min="0" max="4" step="1" data-room aria-label="how light the room is"><output data-out="room"></output></label>
   <label class="alpha" title="how solid the page is over the room behind it">page<input type="range" min="0.25" max="1" step="0.01" data-page-alpha aria-label="page opacity"></label>
-  <button data-still aria-pressed="false" title="hold the room behind the page still">stop the room</button>
-  <button onclick="window.print()" title="print, or save as PDF: every figure prints as its still with its address">print</button>
-  <div class="progress"></div>
+  <button data-still aria-pressed="false" title="hold the room behind the page still">stop the room</button>` : ''}
+  ${print ? `<button onclick="window.print()" title="print, or save as PDF: every figure prints as its still with its address">print</button>` : ''}
+  ${bar ? '<div class="progress"></div>' : ''}
 </header>
-${panel}`
+${tune ? panel : ''}`
 
 /* The tuning panel: an instrument for setting her up, not a feature of the
    document. No build writes it out unless it is asked for with --tune, so
@@ -950,28 +955,33 @@ ${foot}`
 }
 
 /* ---- the threshold -------------------------------------------------------
- * The page between the way in and the document. A reader who follows the
- * Maximalist Assemblage link arrives here, and goes on to the dissertation
- * from this page rather than straight into its contents.
+ * The page between the way in and the document, and not part of it: a reader
+ * who follows the Maximalist Assemblage link arrives here, and goes on to the
+ * dissertation from this page.
+ *
+ * Outside the book, deliberately. No rail, because it has no contents to
+ * offer; no book shell and no `chapter` on the body, which is what
+ * lib/reader.js reads before it makes a spread at all, so this is one page
+ * and stays one page; no spread toggle, no progress bar, no print button.
+ * The room's controls go too, and so does the tuning panel, whose collapsed
+ * state is the chip in the corner: the bar carries the page's name and
+ * nothing else. The room itself stays -- it runs behind this page as it
+ * does behind every other, and the standing window is cut in it -- but a
+ * reader meets it here rather than tunes it.
  *
  * Its words are hers and live in thesis/threshold.md, which this renders and
- * nothing else. The page carries the rail, so a reader who would rather not
- * be introduced can go wherever they like from here, and it carries the room
- * and the standing window, because it is a spread of the same book.
- *
- * Written by every version build and the same each time, like the chooser,
- * which is what makes writing it more than once safe.
+ * nothing else. Written by every version build and the same each time, which
+ * is what makes writing it more than once safe.
  */
-function thresholdPage(meta, html, page, chapters) {
+function thresholdPage(meta, html) {
   const title = meta.title || 'A Threshold'
   return `${head(`${title} — ${doc.title}`, {
     description: meta.abstract || '',
     base: SITE.threshold,
     places: [],                  // it is the way in, and in no reading order
   })}
-<body class="chapter" data-mode="${SITE_MODE ? 'site' : 'dev'}">
-${topbar(title)}
-${railHtml(chapters, 'threshold')}
+<body class="threshold" data-mode="${SITE_MODE ? 'site' : 'dev'}">
+${topbar(title, '', { rail: false, mode: false, print: false, bar: false, room: false, tune: false })}
 <main class="sheetbox">
   <div class="sheet"></div>
   <div class="page">
@@ -987,7 +997,6 @@ ${html}
   </nav>
   </div>
 </main>
-<div class="book-shell" aria-label="the threshold as a two-page spread"></div>
 ${foot}`
 }
 
@@ -1079,7 +1088,7 @@ if (fs.existsSync(THRESHOLD_SRC)) {
   slotNo = new Map()
   const html = render(body, page)
   fs.mkdirSync(path.dirname(OUT_THRESHOLD), { recursive: true })
-  fs.writeFileSync(OUT_THRESHOLD, thresholdPage(meta, html, page, chapters))
+  fs.writeFileSync(OUT_THRESHOLD, thresholdPage(meta, html))
   console.log(`  ${path.relative(ROOT, OUT_THRESHOLD).split(path.sep).join('/')}  ${meta.title || 'A Threshold'}`
     + `  ${page.figures} figure(s), ${page.sections.length} section(s)`)
 }
