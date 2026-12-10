@@ -242,6 +242,13 @@ export async function createBody({ THREE, assets, quiet = false, payload = 'skin
   geo.setAttribute('color', new THREE.BufferAttribute(pcol, 3));
   geo.setDrawRange(0, 0);
   const mat = new THREE.PointsMaterial({ size: CFG.pointSize, vertexColors: true, sizeAttenuation: true, transparent: true, opacity: CFG.opacity });
+  // What is drawn is CFG.opacity times two things that are not hers to set.
+  // poseFade is the dissolve between asanas, below. veil is held from outside:
+  // the room uses it to take her out of a window and put her in another one
+  // without walking her across the screen. Both are multipliers so neither has
+  // to know about the other, and CFG.opacity stays the number the panel shows.
+  let poseFade = 1, veil = 1;
+  const paint = () => { mat.opacity = CFG.opacity * poseFade * veil; };
   const points = new THREE.Points(geo, mat); points.frustumCulled = false;
   const object = new THREE.Group(); object.add(points);
 
@@ -330,7 +337,7 @@ export async function createBody({ THREE, assets, quiet = false, payload = 'skin
     }
     if (key === 'hContrast' || key === 'invert') applyHeights()
     if (key === 'pointSize') mat.size = CFG[key]
-    if (key === 'opacity') mat.opacity = CFG[key]
+    if (key === 'opacity') paint()
     frozen = true                   // rebuild the points next frame, even at rest
     return CFG[key]
   }
@@ -338,6 +345,9 @@ export async function createBody({ THREE, assets, quiet = false, payload = 'skin
   return {
     object,
     height,
+    /** Hold her back from full strength without touching the panel's opacity.
+     *  1 is as she is set; 0 is not drawn at all. */
+    setVeil(v) { veil = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; paint(); },
     params: PARAMS.map(p => ({ ...p, get value() { return CFG[p.key] }, reset: DEFAULTS[p.key] })),
     get: key => CFG[key],
     set,
@@ -363,9 +373,10 @@ export async function createBody({ THREE, assets, quiet = false, payload = 'skin
           else if (phase === 'out') { fadeClock += dt; if (fadeClock >= half) { ci = (ci + 1) % clips.length; poseT = 0; phase = 'in'; fadeClock = 0; } }
           else { fadeClock += dt; if (fadeClock >= half) { phase = 'hold'; holdClock = 0; } }
           const fF = phase === 'out' ? 1 - fadeClock / half : phase === 'in' ? fadeClock / half : 1;
-          mat.opacity = CFG.opacity * Math.max(0.04, fF);
+          poseFade = Math.max(0.04, fF);
         }
       }
+      paint();
       const draw = targetDraw(info);
       // re-pose + re-skin (only when animating or just un-frozen or LOD grew)
       const animate = !quiet;

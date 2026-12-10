@@ -63,6 +63,15 @@ const sideWanted = el => {
 // a figure sets in the column it is written in.
 const roomless = () => document.body.classList.contains('no-world')
 
+// How long the opening stays on one page: at least three turns, at most five.
+// Short of three, a change of side is the twitch the content rule is there to
+// stop -- she is thrown across the screen before the reader has settled on the
+// page she was in. Past five it is not a rhythm any more, it is a margin, and
+// the facing page stops being somewhere she might appear. Between the two the
+// change goes where the thing in the window changes, so the reader sees her
+// move because something arrived, not because a counter came round.
+const SIDE_RUN = [3, 5]
+
 export function createBook({ page, host, onTurn }) {
   const blocks = []        // every block, in reading order, whoever is holding it
   let spreads = []
@@ -365,6 +374,67 @@ export function createBook({ page, host, onTurn }) {
       l.body.appendChild(opening())
     }
 
+    /* Which page of the spread the opening is on.
+     *
+     * The alternation is a rhythm, and it is only a rhythm while the thing it
+     * moves is the same thing. Nearly every opening in a chapter is the room:
+     * she stood in the right-hand page, the reader turned, and she was thrown
+     * across the screen into the left-hand one -- the same figure, somewhere
+     * else, on every turn. That is not a rhythm, it is a twitch.
+     *
+     * So the side follows what is in the window rather than the count. An
+     * opening holding what the one before it held keeps its side; the side
+     * changes only where the thing changes. She stays where she was, and a
+     * sketch arrives on the other page, which is a move that can be read.
+     *
+     * It is settled here, after everything has been placed, because when a
+     * spread is made nothing is yet known about what will end up in its
+     * opening: the windows tab is dealt out after the pour, and the room
+     * takes whatever is left after that. Swapping the two pages of a finished
+     * spread moves no writing off the spread -- the leaves are the same size
+     * -- so nothing repaginates, and the heads and folios below are written
+     * afterwards either way.
+     *
+     * A spread whose page of writing has a quotation standing in its box is
+     * left where it is. The box is furniture of the right-hand page and there
+     * is none on the left, so swapping that spread would either strand the
+     * quotation on the window page or move it into a box not meant for it.
+     * The run picks up from where such a spread actually sits. */
+    const fillKey = l => {
+      const fig = l.body.firstElementChild
+      if (!fig) return 'room'
+      if (fig.dataset.made === '1' || fig.dataset.fig === 'window') return 'room'
+      return fig.id || [fig.dataset.fig, fig.dataset.module, fig.dataset.src].join('|')
+    }
+    const swapSides = s => {
+      const [a, b] = s.leaves
+      const an = [...a.body.childNodes], bn = [...b.body.childNodes]
+      for (const n of an) b.body.appendChild(n)
+      for (const n of bn) a.body.appendChild(n)
+      for (const c of ['leaf--window', 'leaf--room']) {
+        const onA = a.el.classList.contains(c)
+        a.el.classList.toggle(c, b.el.classList.contains(c))
+        b.el.classList.toggle(c, onA)
+      }
+      s.windowAt = s.windowAt === 0 ? 1 : 0
+      s.text = s.leaves.filter((_, i) => i !== s.windowAt)
+    }
+    let want = null, lastKey = null, run = 0
+    for (const s of spreads) {
+      const l = windowLeaf(s)
+      if (!l) continue                       // the first spread, and plates
+      const key = fillKey(l)
+      if (lastKey === null) { want = s.windowAt; run = 1 }
+      else if (run >= SIDE_RUN[1] || (key !== lastKey && run >= SIDE_RUN[0])) {
+        want = want === 0 ? 1 : 0
+        run = 1
+      } else run++
+      lastKey = key
+      const quoted = s.text.some(t => t.slot?.dataset.filled)
+      if (s.windowAt !== want && !quoted) swapSides(s)
+      want = s.windowAt
+    }
+
     // running heads and page numbers, once the pages are settled
     let folio = 1
     for (const s of spreads) {
@@ -395,6 +465,13 @@ export function createBook({ page, host, onTurn }) {
   /* ---- turning ------------------------------------------------------------ */
   function show() {
     track.style.transform = `translateX(${-index * 100}%)`
+    // Which spread the reader is on, for anything that wants to know without
+    // measuring. A figure standing in an opening fades out with the page it
+    // was on and the next one fades in, so the two do not slide past each
+    // other as two solid things; the room does not fade here, because an
+    // opening with nothing in it is a hole and a hole has no opacity -- she
+    // crosses it herself, in lib/world.js.
+    spreads.forEach((s, i) => s.el.classList.toggle('spread--here', i === index))
     prevBtn.disabled = index === 0
     nextBtn.disabled = index >= spreads.length - 1
     const here = spreads[index]

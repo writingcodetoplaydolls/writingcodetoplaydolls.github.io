@@ -114,6 +114,8 @@ const MAX_FPS = 30         // the pages are the thing being read; she gets half 
 const WATCH = [14, 26]     // seconds she stays at a window
 const AWAY = [10, 20]      // seconds she stays away
 const TRAVEL = 2.8         // seconds to cross between the two
+const CUT = 0.26           // seconds to fade out of a window the page took away, and again to fade in
+const WAIT = 0.12          // the longest she waits out of sight for the page to settle before coming back anyway
 // Where she stands when no window is offered her: across the screen, up it,
 // and metres back -- the first two from -1 to 1 as the corners of the frame.
 // The bottom right corner, where the standing window is, so that losing the
@@ -161,6 +163,7 @@ export function createWorld(config = {}) {
   let paused = false               // the reader stopped the room; stronger than stop(), which is the tab going away
   let windows = []                 // { rect, open } in screen coordinates
   let state = 'away', until = 0, from = null, target = null, progress = 0
+  let cut = null                   // { phase: 'out' | 'in', t, to } -- a page turn, being crossed by fading
   let fill = fillAt                // how much of a window she fills: the panel moves this
   let presence = presenceAt        // how far back the mist starts
   let framing = CROPS[framingAt] ? framingAt : CROP   // which part of her a window frames
@@ -530,6 +533,43 @@ export function createWorld(config = {}) {
     }
   }
 
+  /** Take a window the page has just put there, without walking to it.
+   *
+   *  A turn is not a journey. Her window goes when the page goes, and the
+   *  answer to that was to set off across the room -- which the reader sees
+   *  as her being thrown sideways, because the page they turned to is already
+   *  in front of them and she is still catching up with it. The walk is hers
+   *  to make when she picks a window herself. This one she did not pick: the
+   *  page moved under her. So she goes out where she stood and comes back in
+   *  the opening the new page has, and the crossing is a fade rather than a
+   *  walk. Where she would not be seen to fade -- reduced motion, or a body
+   *  with no veil to hold -- she simply arrives. */
+  function cutTo(w) {
+    if (quiet || !body?.setVeil) { goWatch(w); return }
+    // Already on her way out: a page settles over several frames and every one
+    // of them reports the windows again, so without this the fade would be
+    // started afresh each time and she would hang at nothing, never arriving.
+    if (cut?.phase === 'out') return
+    cut = { phase: 'out', t: 0 }
+  }
+
+  /** Come back in whatever opening the page has now. Called when the page has
+   *  just said where its windows are, so the rectangle is the settled one. */
+  function land(now) {
+    const w = chooseWindow()
+    if (!w) { cut = null; body?.setVeil?.(1); goAway(true); return false }
+    target = { rect: w.rect, el: w.el ?? null }
+    from = rig.position.clone()
+    progress = 1
+    state = 'watching'
+    until = now + rand(...WATCH)
+    rig.position.copy(anchorFor(target.rect, tmp))
+    body.rest?.()
+    cut = { phase: 'in', t: 0 }
+    body.setVeil(0)
+    return true
+  }
+
   function goAway(immediate = false) {
     state = immediate ? 'away' : 'going'
     target = { point: wanderPoint() }
@@ -580,6 +620,38 @@ export function createWorld(config = {}) {
       else if (pinned) rig.position.copy(placePoint(tmp))
       face(camera.position)
       return
+    }
+
+    // The crossing of a page turn. Out, then the arrival, then in -- and
+    // while she is on her way out nothing else moves her, or the window that
+    // was taken away would carry her off the screen as it went.
+    if (cut) {
+      cut.t += dt
+      const k = Math.min(1, cut.t / CUT)
+      if (cut.phase === 'out') {
+        body.setVeil(1 - k)
+        if (k < 1) { face(camera.position); return }
+        // Out of sight, and waiting there. Where she comes back in is decided
+        // by the page, and the page is still moving: a spread slides for a
+        // third of a second and the openings are only where they will stay
+        // once it has stopped. So she holds at nothing until the page says
+        // where its windows are -- setWindows lands her -- and the wait costs
+        // the reader nothing, because there is nothing of her to see.
+        cut = { phase: 'wait', t: 0 }
+        face(camera.position)
+        return
+      } else if (cut.phase === 'wait') {
+        // Unless the page has already said. The measurement that found her
+        // window gone is the one taken after the spread stopped sliding, so
+        // the list she would land from is usually settled already and the
+        // wait is only there for the case where it is not. It is short for
+        // that reason: she is invisible while it runs.
+        if (cut.t < WAIT) { face(camera.position); return }
+        if (!land(now)) return
+      } else {
+        body.setVeil(k)
+        if (k >= 1) { body.setVeil(1); cut = null }
+      }
     }
 
     if (state === 'coming' || state === 'going') {
@@ -705,6 +777,9 @@ export function createWorld(config = {}) {
    */
   function setWindows(list) {
     windows = list.filter(w => w.rect.width > 40 && w.rect.height > 40)
+    // She is waiting out of sight for exactly this. The list has just been
+    // measured, so an opening in it is where it will stay.
+    if (cut?.phase === 'wait' && rig) { land(performance.now() / 1000); return }
     // if she is watching a window that has gone (a page turned), send her off —
     // unless the reader is holding her at a window, in which case she moves to
     // whatever window this page has instead of leaving
@@ -712,8 +787,23 @@ export function createWorld(config = {}) {
       const still = windows.find(w => same(w, target))
       if (still) target.rect = still.rect      // it moved with the page; she moves with it
       if (!still) {
-        const w = held === 'watch' ? chooseWindow() : null
-        if (w) goWatch(w)
+        // Only a turned page is crossed by fading. In the scrolling column a
+        // window leaves this list whenever it scrolls off, and answering that
+        // with a fade would have her blinking in and out all the way down the
+        // page; there she goes off as she always did, and comes back when the
+        // opening does. A window in a spread is the book, and the book only
+        // loses a window because the reader turned to another page.
+        const turning = !!target?.el?.closest?.('.spread')
+        const w = held === 'watch' || turning ? chooseWindow() : null
+        // Held at a window she does not cross the room, and until now that
+        // meant she was simply somewhere else on the next page -- gone from
+        // one opening and already standing in the other, between two frames.
+        // That is the jump, and it is the usual way to read: she is held at a
+        // window unless the reader lets her wander. A fade is what "do not
+        // cross the room" should have meant, so a turned page is faded through
+        // whether she is held or not, and only a window taken by something
+        // other than a turn is still stepped to directly.
+        if (w) turning ? cutTo(w) : goWatch(w)
         // Held at a window with no other to take, she stays exactly where she
         // is. The window has not been taken away, only scrolled off, and it
         // comes back when the reader scrolls back. Sending her off here was
@@ -721,10 +811,16 @@ export function createWorld(config = {}) {
         // leaves the list on every scroll.
         else if (held !== 'watch') goAway()
       } else if (still.clear === false) {
-        // the panel has opened over the window she is in: step aside to a
-        // clear one if the page has one, and stay put if it has not
+        // Her window is still in the list but no longer in sight: either the
+        // panel has opened over it, or -- in the book -- the page it is on has
+        // been turned and is sitting just off the edge of the screen, which is
+        // how a turn nearly always arrives here rather than as a window that
+        // has gone. Step aside to a clear one if the page has one, and stay
+        // put if it has not; and where it was the turn that did it, fade
+        // across rather than stepping, which is the jump the reader sees.
         const w = windows.find(x => x.clear !== false && x.open) ?? windows.find(x => x.clear !== false)
-        if (w) goWatch(w)
+        const turning = !!target?.el?.closest?.('.spread')
+        if (w) turning ? cutTo(w) : goWatch(w)
       }
     }
     if (paused) renderOnce()        // the page moved; she should be where its windows are
