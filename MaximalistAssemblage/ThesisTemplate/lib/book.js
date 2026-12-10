@@ -44,7 +44,18 @@ const SLACK = 2            // px: sub-pixel layout noise, not a real overflow
  * Counted over every spread the reader turns through, plates included, so the
  * alternation is the one they see rather than one the blocks happen to make.
  */
-const windowSideFor = i => i === 0 ? null : (i % 2 === 1 ? 0 : 1)
+/* Which side of the spine an opening asks for, when the writing says. A
+ * figure or a :::window carries it as data-opening, from the Window column of
+ * the sheet. Anything else is placed by where it falls. */
+/* A figure that came from the windows tab rather than from the prose. It is
+ * at the foot of the chapter in the scrolling column, and here it is one of
+ * the chapter's openings instead -- in the order the list was written. */
+const isListed = el => el.dataset?.listed === '1'
+
+const sideWanted = el => {
+  const v = el?.dataset?.opening
+  return v === 'left' ? 0 : v === 'right' ? 1 : null
+}
 
 // Unless there is no room to look into. On a machine whose browser would not
 // give the page WebGL, an opening is a blank page, and half a book of blank
@@ -55,6 +66,8 @@ const roomless = () => document.body.classList.contains('no-world')
 export function createBook({ page, host, onTurn }) {
   const blocks = []        // every block, in reading order, whoever is holding it
   let spreads = []
+  // which side the last opening fell on, so the next one is the other
+  let lastSide = null
   let index = 0
   let on = false
   let track, viewport, foot, prevBtn, nextBtn
@@ -90,7 +103,7 @@ export function createBook({ page, host, onTurn }) {
     `<div class="leaf-slot" data-slot="${kind}"></div>` +
     `<div class="leaf-body"></div><div class="leaf-foot"><span class="folio"></span></div>`
 
-  function makeSpread() {
+  function makeSpread(want = null) {
     const el = document.createElement('div')
     el.className = 'spread'
     el.innerHTML = `<div class="pages"><div class="leaf leaf--verso">${leafHtml('figure')}</div>`
@@ -105,8 +118,19 @@ export function createBook({ page, host, onTurn }) {
     // One page of this spread is the opening, and the writing never goes
     // there: it is kept out of the list the pouring draws from, so no block
     // can land on it and nothing has to remember to skip it.
-    const windowAt = roomless() ? null : windowSideFor(spreads.length)
-    if (windowAt !== null) leaves[windowAt].el.classList.add('leaf--window')
+    // The first spread has no opening: the two pages a reader opens on are
+    // both writing. After that they alternate, starting on the left -- and the
+    // alternation is kept against the last opening made rather than counted
+    // off the spread's number, because the writing can now ask for a side and
+    // a counted rule would go on alternating from a number that no longer says
+    // where the last window was.
+    const windowAt = roomless() || spreads.length === 0 ? null
+      : want != null ? want
+      : lastSide === 0 ? 1 : 0
+    if (windowAt !== null) {
+      leaves[windowAt].el.classList.add('leaf--window')
+      lastSide = windowAt
+    }
     track.appendChild(el)
     return {
       el, leaves, plate: false, windowAt,
@@ -121,6 +145,11 @@ export function createBook({ page, host, onTurn }) {
   function placeFigure(s, fig) {
     const l = windowLeaf(s)
     if (!l || l.body.firstChild) return false
+    // A figure that asked for a side waits rather than take the other one.
+    // newSpread() reads the same wish off whatever is at the head of the
+    // queue, so the spread it waits for is built with the opening it wanted.
+    const want = sideWanted(fig)
+    if (want != null && want !== s.windowAt) return false
     l.body.appendChild(fig)
     return true
   }
@@ -166,9 +195,11 @@ export function createBook({ page, host, onTurn }) {
     spreads = []
 
     let spread = null, leafIndex = 0
+    lastSide = null
     const pending = []                 // figures waiting for an opening to stand in
+    const listed = []                  // the chapter's windows, in the order written
     const newSpread = () => {
-      spread = makeSpread()
+      spread = makeSpread(sideWanted(pending[0]))
       spreads.push(spread)
       leafIndex = 0
       if (pending.length && placeFigure(spread, pending[0])) pending.shift()
@@ -196,6 +227,9 @@ export function createBook({ page, host, onTurn }) {
       // her standing window: it is the scrolling column's, and the book has
       // an opening on every spread instead
       if (isFigure(block) && isHers(block)) continue
+      // the chapter's listed windows: held back, because the list says where
+      // they go and the prose does not
+      if (isFigure(block) && isListed(block) && !roomless()) { listed.push(block); continue }
       // a page break asked for in the writing: start the next page here, and
       // put nothing on this one. An empty page is not left behind, because a
       // break at the top of a page it has not written on yet does nothing.
@@ -276,6 +310,51 @@ export function createBook({ page, host, onTurn }) {
       newSpread()
       if (pending.length === before) break      // nowhere left to put it
     }
+
+    /* The chapter's own windows, from the windows tab.
+     *
+     * These are not placed by where they fall -- they were written as a list,
+     * and the list is the order the openings are filled in. A row that named
+     * an opening by number takes that one; the rest take the free openings in
+     * turn, and a row that asked for a side waits for an opening on it. What
+     * the list does not reach stays the room, which is what an opening is for
+     * when nothing has been put in it. */
+    if (listed.length) {
+      const openings = spreads
+        .map(s => ({ s, l: windowLeaf(s) }))
+        .filter(o => o.l)
+      const free = o => !o.l.body.firstChild
+      // first the ones that asked for an opening by number
+      for (const fig of [...listed]) {
+        const n = Number(fig.dataset.nth)
+        if (!Number.isFinite(n) || n < 1) continue
+        const o = openings[n - 1]
+        if (!o || !free(o)) continue
+        o.l.body.appendChild(fig)
+        listed.splice(listed.indexOf(fig), 1)
+      }
+      // then the rest, in turn
+      for (const o of openings) {
+        if (!free(o)) continue
+        const i = listed.findIndex(f => {
+          const want = sideWanted(f)
+          return want == null || want === o.s.windowAt
+        })
+        if (i >= 0) o.l.body.appendChild(listed.splice(i, 1)[0])
+      }
+      // more in the list than the chapter had openings: a spread each at the
+      // end, the same as a figure the prose could not place
+      if (listed.length) {
+        pending.push(...listed)
+        listed.length = 0
+        while (pending.length) {
+          const before = pending.length
+          newSpread()
+          if (pending.length === before) break
+        }
+      }
+    }
+
 
     // Every opening nothing was put in shows the room, which is the whole
     // reason the page is an opening and not a margin.
