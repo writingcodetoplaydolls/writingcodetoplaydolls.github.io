@@ -49,19 +49,27 @@ Most current applications of quantum mechanics isolate discrete fluctuations in 
 
 Isolation is a movement, an ongoing act. The handful of modes you chose stays coupled, weakly, to all the modes you did not choose. That residual coupling is decoherence: the rest of the field quietly getting entangled with your piece until its superpositions are no longer visible from inside the boundary. Every quantum device is a wall with a half-life. Error correction is the attempt to rebuild the wall faster than it leaks.
 
+:::newpage
+
 A phonon is a quantum of vibration, twin of the photon, applied to motion instead of to the electromagnetic field.
 
-Take the ion in its trap. The trap acts like a spring, so the ion oscillates back and forth, a mass on a spring. Classically it can oscillate with any amplitude. Quantize it and the oscillation energy can only change in fixed steps, each step one unit of ħ times the oscillation frequency. One step is one phonon. Zero phonons is the ion as still as it can be, which is not still, because the ground state still jitters. One phonon is the smallest possible amount of extra motion. You can count them, add one with a laser pulse, remove one, put the ion in a superposition of zero and one.
+Take the ion in its trap. The trap acts like a spring, so the ion oscillates back and forth, a mass on a spring. A phonon is the measurement of one step in the oscillation.
 
 In a crystal, an acoustic phonon is a quantum of a sound wave running through the lattice. Atoms are displaced slightly from their rest positions in coordinated patterns, giving rise to phonons, scattering off each other, carrying crystal momentum, obeying Bose statistics. These quanta of collective movement we call quasiparticles. A pattern in something, countable.
 
-In a chain of trapped ions, the ions repel each other electrically, so they move together. There is a mode where the whole chain sways as one, and a mode where it breathes in and out. One phonon in the sway mode is one unit of excitation of the entire chain's collective motion. It is not in ion one or ion three. This is the bus. Ions entangle, disentangle, break, ???
+:::newpage
+
+In a chain of trapped ions, the ions repel each other electrically, coupling their movements. There is a mode where the whole chain sways as one, and a mode where it breathes in and out. This shared motion becomes a communication conduit, what physicists call a quantum bus. Swaying, breathing, exchanging information, forming and undoing entanglements. The shared motion can return to its original quantum state while the ions remain entangled. The encounter has changed their relationship.
 
 Sound and light turn out to be the same kind of thing. Light is the quantized electromagnetic field. Sound in a solid is the quantized displacement field. Photon and phonon are parallel words for parallel facts. The difference is that nobody doubts a crystal is just atoms, so phonons make the lesson impossible to dodge: what you call a particle depends on which pattern you choose to count.
+
+:::newpage
 
 A phonon is a difference that has been made countable. It is one of the cuts the apparatus makes.
 
 A mode is a pattern of vibration in which every part of a system moves at the same single frequency, one harmonic oscillator per mode, in a fixed shape that can be seen, like Chladni figures, drumheads, bells, or the boom that vibrates a room. Modes are not given by nature. They are a choice of how to decompose the motion, a boundary setting, a containment.
+
+:::newpage
 
 Imagine a body as a mechanical system near equilibrium, with rocking as a mode: the whole body swaying as a unit at roughly the pendulum frequency of its height, the centre-of-mass mode of a one-ion chain. Stimming is self-produced periodic input, a sustained tone the nervous system plays to itself. Often described as regulating by the rockers, regulating against docoherence, against the leak: too much of the world getting in, the boundary between self and world not holding? Rocking may be an attempt to rebuild the boundary faster than it leaks.
 

@@ -152,7 +152,14 @@ function startWorld() {
  * lib/world.js rather than here — a control sends a number, the world decides
  * what it is allowed to mean.
  */
-const applyAlpha = v => document.documentElement.style.setProperty('--page-alpha', String(v))
+/* The page may not go below the opacity this room was measured at for AA.
+ * The slider carries that as its own min, which was enough while every
+ * page had a slider on it. The threshold has none, and a reader who had
+ * set the page thin in the black room would have carried that setting on
+ * to a page with nothing on it to put the floor back. The floor belongs to
+ * the room, not to the control, so it is applied wherever the value is. */
+const applyAlpha = v =>
+  document.documentElement.style.setProperty('--page-alpha', String(Math.max(ROOM_FLOOR[roomLevel()], v)))
 
 const pct = v => `${Math.round(v * 100)}%`
 
