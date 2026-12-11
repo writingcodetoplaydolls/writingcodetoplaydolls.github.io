@@ -512,10 +512,34 @@ function section(chapter, heading, subheading) {
  *   Opening      3              the Nth opening of that chapter, counting
  *                               from the first. Blank takes the next free one
  *                               in row order, which is the usual case
+ *
+ * A row whose Interactive cell says "empty" asks for an opening with nothing
+ * in it -- the hole still cut, the room showing through, and she free to come
+ * and stand in it. It is not a row that does nothing: it holds its place in
+ * the chapter's openings, so what is written after it lands where she put it
+ * rather than sliding forward into the gap. There is nothing to build for one,
+ * because an opening nothing was put in is already the room (see opening() in
+ * lib/book.js); what the row does is move the rows after it along.
  */
+const HOLD = new Set(['empty', 'none', 'room', 'blank', 'nothing', '-', '--', '—'])
+const interactiveOf = r => pick(r, 'interactive') || pick(r, 'figure')
+const isHold = r => HOLD.has(interactiveOf(r).trim().toLowerCase())
+
 function windowsFrom(rows) {
   const by = new Map()
-  let n = 0
+  // Which chapters hold an opening empty somewhere in their list. Those
+  // chapters are numbered through: in them "the next free opening" is the
+  // wrong answer for every row, not only the rows under the empty one -- the
+  // empty opening is free, and whichever row is looking for one would take
+  // it. Chapters with no empty row are left as they were, filling in turn.
+  const counts = new Set()
+  for (const r of rows) {
+    const chapter = pick(r, 'chapter')
+    if (chapter && isHold(r)) counts.add(chapter)
+  }
+  // Where each chapter's list has got to, counting the empty rows.
+  const place = new Map()
+  let n = 0, held = 0
   for (const r of rows) {
     const chapter = pick(r, 'chapter')
     const interactive = pick(r, 'interactive') || pick(r, 'figure')
@@ -526,21 +550,44 @@ function windowsFrom(rows) {
       }
       continue
     }
+    if (!place.has(chapter)) place.set(chapter, { next: 1 })
+    const at = place.get(chapter)
+    const counted = counts.has(chapter)
+    const asked = Number(pick(r, 'opening'))
+    const numbered = Number.isFinite(asked) && asked >= 1
+    const nth = numbered ? asked : at.next
+    at.next = nth + 1
+    const caption = pick(r, 'caption') || pick(r, 'section text')
+    if (isHold(r)) {
+      held++
+      if (caption) {
+        warn(`the windows tab: an empty opening carries no caption`
+          + ` -- "${caption}", chapter ${chapter}`)
+      }
+      continue
+    }
     const side = pick(r, 'side').toLowerCase()
     if (side && side !== 'left' && side !== 'right') {
       warn(`the windows tab: "${side}" is neither left nor right`
         + ` -- ${interactive}, chapter ${chapter}`)
     }
+    if (side && counted && !numbered) {
+      warn(`the windows tab: ${interactive} asks for the ${side}-hand page, and an`
+        + ` empty row in chapter ${chapter} has already said which opening it`
+        + ` stands in (opening ${nth}) -- the opening wins`)
+    }
     if (!by.has(chapter)) by.set(chapter, [])
     by.get(chapter).push({
       interactive,
-      caption: pick(r, 'caption') || pick(r, 'section text'),
+      caption,
       side: side === 'left' || side === 'right' ? side : '',
-      nth: pick(r, 'opening'),
+      // Numbered where she numbered it, and numbered anyway in a chapter
+      // whose list holds an opening empty.
+      nth: numbered || counted ? String(nth) : '',
     })
     n++
   }
-  return { list: Object.fromEntries(by), n }
+  return { list: Object.fromEntries(by), n, held }
 }
 
 
@@ -574,7 +621,7 @@ const manifest = chapters.map((c, i) => {
 
 fs.writeFileSync(path.join(TMP, 'chapters.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
 fs.writeFileSync(path.join(TMP, 'settings.json'), JSON.stringify(settings, null, 2) + '\n', 'utf8')
-const win = windowsCsv ? windowsFrom(parseCsv(windowsCsv)) : { list: {}, n: 0 }
+const win = windowsCsv ? windowsFrom(parseCsv(windowsCsv)) : { list: {}, n: 0, held: 0 }
 fs.writeFileSync(path.join(TMP, 'windows.json'), JSON.stringify(win.list, null, 2) + String.fromCharCode(10), 'utf8')
 
 // One move, rather than a delete and a slow refill.
@@ -584,7 +631,8 @@ fs.renameSync(TMP, OUT)
 console.log(`sheet → ${OUT}`)
 if (sheet.tabs.windows) {
   const chs = Object.keys(win.list).length
-  console.log(`  windows tab: ${win.n} window(s) over ${chs} chapter(s)`)
+  console.log(`  windows tab: ${win.n} window(s) over ${chs} chapter(s)`
+    + (win.held ? `, and ${win.held} opening(s) held empty` : ''))
 } else {
   console.log('  no windows tab named in thesis.json — the openings take what the prose hands them')
 }
