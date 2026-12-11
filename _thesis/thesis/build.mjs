@@ -586,6 +586,7 @@ function windowList(chapter) {
     const f = path.join(GENERATED, 'windows.json')
     WINDOWS = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}
   }
+  if (bare(chapter)) return ''        // the threshold takes nothing from the list
   const key = String(chapter.number ?? '').trim()
   const list = WINDOWS[key] ?? WINDOWS[chapter.slug] ?? WINDOWS[chapter.title] ?? []
   if (!list.length) return ''
@@ -993,6 +994,18 @@ const foot = `<script type="module">
 </html>
 `
 
+/* The threshold, now that its words are in the sheet: chapter 0, the page a
+ * reader arrives on before the document. It is one of the chapters -- it is in
+ * the contents, it turns to the next -- and it is set the way the page outside
+ * the book was set: bare. Nothing is dealt into it. No opening on the spread,
+ * so both pages are writing; no window from the windows tab; and a figure
+ * written into it sets in the column where it was written rather than being
+ * taken away into an opening. The room is behind it as it is behind every
+ * other page, and her standing window is cut in it, which is what the
+ * threshold has had all along. What it does not have is something arriving in
+ * a hole each time the reader turns. */
+const bare = chapter => String(chapter?.number ?? '').trim() === '0'
+
 function chapterPage(chapter, chapters, i) {
   const prev = chapters[i - 1], next = chapters[i + 1]
   const nav = `<nav class="chapter-nav">
@@ -1001,7 +1014,7 @@ function chapterPage(chapter, chapters, i) {
 </nav>`
   const her = herShape(i)
   return `${head(`${chapter.title} — ${doc.title}`, { description: chapter.abstract, her })}
-<body class="chapter" data-mode="${SITE_MODE ? 'site' : 'dev'}">
+<body class="chapter${bare(chapter) ? ' bare' : ''}" data-mode="${SITE_MODE ? 'site' : 'dev'}">
 ${topbar(chapter.title)}
 ${railHtml(chapters, chapter.slug)}
 <main class="sheetbox">
