@@ -3,12 +3,6 @@ published: false      # the pages are built from this; Jekyll should not render 
 title: Reading With
 ---
 
-## Methodology: diffraction, transposition, making strange
-
-### To revisit: the top of Hayles p. 54 through Sapir-Whorf
-
-**\[Note\]** The revisit does not start from zero, because Hayles has Whorf in the book twice with her own caveat attached both times. Her Introduction epigraph is Whorf on "the way we dissect nature and break up the flux of experience into objects and entities to construct propositions about"; her p. 16 uses him for exactly this claim; and her footnote 1 on p. 16 is the caveat: "**The problem with Whorf's thesis is that in some strains of European culture (for example, alchemical thought in sixteenth- and seventeenth-century England), very different world views have emerged, even though the language was essentially the same as that Newton spoke.**" Her reference is Benjamin Whorf, *Collected Papers on Metalinguistics* (Washington, D.C.: Foreign Service Institute, 1952), pp. 3 to 8 and 27 to 52. **Not held, and neither Sapir's nor Whorf's own writing is in the corpora**: Whorf 14 occurrences, Sapir 150 (almost all in two copies of one journal issue), "linguistic relativity" 2, across 1,117 documents. So this revisit needs a fetch.
-
 ## First-Person Inquiry Without a Sovereign Subject
 
 The use of first-person writing in this research presents an apparent tension with its posthuman theoretical orientation. First-person accounts are conventionally associated with an individual subject who experiences, interprets, and narrates phenomena. Posthuman approaches, however, challenge the conception of the subject as autonomous, bounded, and independently constituted. This research does not resolve that tension by removing the first-person voice. Rather, it approaches the tension as a productive methodological problem: how might writing from a situated, embodied position participate in investigating subjectivities that are multiple, relational, and continuously becoming?
@@ -104,8 +98,6 @@ The three ethics converge on the same refusal: the refusal of a sovereign subjec
 
 ## Engaging and assessing the work
 
-**\[Note\]** The crosswalk of evaluation criteria is in the scaffold. The internal-consistency criterion is in the v35 passage in 3.2.
-
 The move from representationalism to relational ontology consistently generates one objection: that in rejecting absolutes, posthumanism and new materialism embrace relativism. If there is no view from nowhere, if knowledge is always situated, if the apparatus is always part of what it produces -- then how is any account better than any other? This is the charge that sank postmodernism's ethical project, and both Barad and Braidotti are aware of it. The answer runs through three moves made in sequence.
 
 The first is Hayles's constrained constructivism (1997): representations are neither mirrors of an independent reality nor purely arbitrary constructions. They are consistent or inconsistent with what Hayles calls "the flux" -- the real but unreachable ground of things. Consistency means local, interactive, instrumentally efficacious engagement; it replaces the true/false binary with a not-true/not-false relation that "rides the cusp" between the world as it is and the world as we can construct it (Hayles, 1997, cited in Timeto, 2011, p. 157). This is not relativism -- it is accountability to the constraints the world imposes on representation, even when those constraints cannot be specified in advance.
@@ -123,8 +115,6 @@ What this changes for artistic research is the location of its authority. Artist
 The commitments the document has traced are not positions to defend but conditions to inhabit. Each of the artist-researchers gathered in Part Three inhabits them differently; each refuses a different separation that traditional method would impose. What they share is the orientation the document has named throughout: generativity as refusal of exhaustive capture. The work is research when it keeps the object open to further intra-action. The work is done when someone else picks it up and makes something of it that the apparatus could not predict.
 
 ## Scope and limitations
-
-**\[Note\]** The specificity argument (“Specificity is not a limitation on generalizability”) is in the v35 passage in 1.2.
 
 Fox & Alldred also provide an essential caution: diffractive methodology can become highly researcher-centric and context-dependent if analytic cuts are treated as interpretive license rather than accountable apparatus-work. They note that DM may be "researcher-centric and context-dependent" and that this raises concerns about transferability and applicability in policy/practice contexts.
 
@@ -153,21 +143,7 @@ Draude and Klumbytė add a further dimension to this pushback by warning against
 
 The necessity of explicitly tying specific methods to research insights is ignoring the emergent causality of the field and that the entanglement of becoming/knowing/doing is a feature, not a bug.
 
-## Form, deposit, and timeline
-
-**\[Note\]** New writing. What the committee receives at the defense; how a generative website is archived (code snapshot, recorded runs, a web-archive capture, a written record); the schedule. Sanders and Coleman are the precedents.
-
 ## Proposed dissertation structure
-
-**\[Note\]** New writing. Rajabali, Andersen, and Coleman offer models; Coleman names her sections after the six a/r/tographic renderings.
-
-The organizing sequence it proposed on October 3:
-
-Attuning → Framing → Transposing → Diffracting → Repeating → Contributing → Reconfiguring
-
-Its reason: the chapters can "follow what the practice does rather than 'Chapter 2: Barad; Chapter 3: Deleuze; Chapter 4: Braidotti.'"
-
-Its reconstructed elements, as listed in the chat:
 
 **Maximalist Assemblage / Introduction:** central research question about the nodes of nomadic subjectivities appearing through art practice as research; theory/abstraction as something already occurring in the making rather than subsequently applied; the apparatus as a temporary framing of a singular time/space/phenomenon within continuous becoming; virtual/actual, material/digital, real/virtual; the dissertation itself operating according to the same maximalist logic.
 

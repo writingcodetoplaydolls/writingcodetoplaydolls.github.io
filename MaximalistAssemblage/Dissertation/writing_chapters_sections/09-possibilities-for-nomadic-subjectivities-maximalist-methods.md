@@ -48,10 +48,6 @@ to root back to ground by ensuring provenance to source
 
 ### Visions for interconnectedness
 
-**\[Note\]** Narrowing criteria, to adjust: keep an example or history if it (a) works in my own media or apparatus (photography, 3D scanning, code, generative or interactive work, installation); (b) carries the genealogy of erasure; (c) bears on pedagogy or literacy; or (d) is a site of documented enactment, which my contribution claim depends on. Leave the rest in the comps and cite it there.
-
-**\[Note\]** This section needs to say how sources entered the review, how they were read, how they were selected and organized, and what the review leaves out, in enough detail that a reader can trace it. Diffractive reading answers the “how they were read” part; the other parts still need a record. Questions only   can answer:
-
 How did sources enter: database searches (which databases, which terms, which dates), citation trails, committee and colleague recommendations, chance?
 
 I built the site that auto-highlights glossary terms, first as thick-text support for my freshman course, then for my own reading.
@@ -67,8 +63,6 @@ I did build that website. The first iteration was creating thick text support fo
 **Pedagogy ([1.6](#m6jbyx8zdwp.48646)).** It began as thick-text support for freshmen: the reading support   would have needed, built for every student. That is facilitated becoming made into a tool.
 
 **The artifact ([3.3–3.4](#m6jbyx8zdwp.176051)).** It is the first iteration of the website as corpus. The dissertation site can be described as its third iteration (students, then   own reading, then the corpus/body), not as something new.
-
-The v35 file is itself evidence: its front matter (`la t: course`, `permalink: /work/comprehensive_exam/`, and the glossary term list) shows the comps draft was written as a page on that site.
 
 To document: screenshots or archived versions of both iterations, dates, the course name, the full glossary term list, and the site's URL or repository if   want the committee to see it.
 
@@ -104,10 +98,6 @@ A note on how theorists are situated across these three questions. New materiali
 
 Like most designers, I oscillate between reading and making. Often the objects I make can be seen as diagrams of ideas, or manifestations of the relationships between one notion and another. In a similar way I don’t read texts properly, instead the texts are like images, like scraps of colour and texture. I carry them with me, take them out, rearrange them, and reconsider them. Most snippets of texts are with me for years, worn and known. Arriving in this manner from a materialist or things-based understanding of the world, my way of reading has similarities to Karen Barad’s practices of diffractive reading: the reading of one text through another
 
-**\[Note\]** Andersen quotes Barad: “A diffractive methodology provides a way of attending to entanglements in reading important insights and approaches through one another,” and dates it 2003. As far as I know the line is in *Meeting the Universe Halfway* (2007, p. 30); check before citing.
-
-**\[Note\]** Leads to check, from my knowledge rather than a search: Barad (2014), “Diffracting diffraction: Cutting together-apart,” *Parallax*, on reading insights through one another; Bozalek and Zembylas (2017), “Diffraction or reflection? Sketching the contours of two methodologies in educational research,” *International Journal of Qualitative Studies in Education*; Murris and Bozalek (2019), “Diffraction and response-able reading of texts,” same journal; Mazzei (2014), “Beyond an easy sense: A diffractive analysis,” *Qualitative Inquiry*; MacLure (2013) on data that glow. The education-journal pieces will be familiar to an LLSS committee.
-
 ## Collecting Materials
 
 Collecting Materials
@@ -131,10 +121,6 @@ A conceptual-vocabulary round in August and September 2026 swept the dissertatio
 A fifth body of searches focuses on art-and-quantum in April and May 2026
 
 Add more recent searches...
-
-:::pullquote
-**[STILL TO MONITOR. Round four is open: it ran on 24 August, 20 and 21 September, and 21 October 2026, and the 21 October searches are not yet in the list above. The round numbers and dates here follow the order of the work as reconstructed from the files, so any further searching needs adding to both the list and its round.]**
-:::
 
 ## 1. Design of the search
 
@@ -164,20 +150,7 @@ A Processing sketch driving Chrome through Selenium issued keyword queries direc
 
 Six rounds of searching used this instrument thus far, from May 2025 to October 2026.
 
-<style>\niframe.fig{width:100%;border:0;display:block;overflow:hidden}\n.figrow{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}\n.figtext{flex:1 1 380px;min-width:300px}\n.figviz{flex:0 1 340px;min-width:270px}\n.figcap{font-size:0.86em;color:#2B2B23;line-height:1.5;max-width:46em}\n@media (prefers-color-scheme: dark){.figcap{color:#E5E7EB}}\n</style>
-
-<iframe class="fig" src="./figures/calendar_months.html"\n        title="Keyword searches placed on the months they were run"\n        scrolling="no"></iframe>
-
-Figure 1. The 56 keyword queries of instrument one placed on the months they were run, May 2025 to October 2026. One bubble per query, area proportional to the records that query returned. 27,260 records across 56 queries; 9 of the 18 months carried searches and 9 carried none. Hover a bubble for its query and count. Counts are per query as issued, before deduplication, and a count of exactly 1,000 is Google Scholar's retrieval ceiling rather than a true total. The forward-citation sweeps of 16 and 17 May 2026 are not shown here. Colour marks the round, not a value. Source: search_results_all_rounds.csv, built from the sweep CSVs under K:\OneDrive\Processing\Web Scrapers. {: .figcap}
-
 ### Round one: 9 to 13 May 2025, with a coda on 21 August
-
-Round one: 9 to 13 May 2025, with a coda on 21 August
-
-:::figure processing=switchscenes
-:::
-
-<div class="figrow">\n<div class="figtext" markdown="1">
 
 This round featured theories/theorists and notions already present in my academic life before the PhD program, with a few new notions layered on top as old theorists and new began to congregate. Old and new abstractions also converse with new to me spaces like math education, the focus of my then concurrent adjunct position and research project exploring "math as art material."
 
@@ -189,27 +162,11 @@ As the code converses with the website and collects the citations page by page, 
 
 Round one ran on three days in May 2025 with a coda in August. Thirty-one queries returned 17,422 records. The calendar at the right carries every one of them in the order it was run.
 
-</div>\n<div class="figviz">\n<iframe class="fig" src="./figures/round_one_rail.html"\n        title="The thirty-one queries of round one in the order they were run"\n        scrolling="no"></iframe>\n</div>\n</div>
-
-Figure 2. The 31 queries of round one on a single spine, top to bottom in the order they were issued, 9 May to 21 August 2025. 17,422 records across 31 queries. Circle area is proportional to records returned; colour marks the day. Source: search_results_all_rounds.csv. {: .figcap}
-
-:::pullquote
-**[LINK ADDED 6 November 2026: [Search-term Bouquet](./Bouquet/). The 57 search terms (55 keyword, 2 forward-citation) and the snowball as balloons sized by their hits, the 168 pairs that share hits, and the 1,582 shared works behind them. Caption to write.]**
-:::
-
-### Round two: 1 September to 13 October 2025
-
-Round two: 1 September to 13 October 2025
-
 ### Graeme Sullivan, 1 September
 
 Graeme Sullivan, 1 September
 
 A single query on a single day. `graeme sullivan` returned 427 records. The titles are his ground rather than his name: practice as research, arts-based research, studio, visual arts.
-
-:::pullquote
-**[TO WRITE: what sent me to Sullivan on 1 September, and what Art Practice as Research opened that the spring round had not.]**
-:::
 
 ### Bourdieu and quantum, 2 September
 
@@ -217,47 +174,11 @@ Bourdieu and quantum, 2 September
 
 The day after Sullivan, two queries put Bourdieu directly against quantum. `bourdieu AND quantum AND field AND entanglement` returned 958 records and `bourdieu AND quantum` returned 127 across two runs, 1,085 together. What came back reads as the collision itself: quantum anthropology, habitus reconfigured through posthumanism, the entanglement of the social realm, Bourdieu from epistemology to ontology.
 
-:::pullquote
-**[TO WRITE: this is the question from round one asked directly. Whether Bourdieu showed up in posthumanism and quantum, and what the answer was.]**
-:::
-
 ### The examination sweeps, 24 September to 13 October
 
 The examination sweeps, 24 September to 13 October
 
-Eight queries returned 7,089 records across three consecutive days in September, with a coda in October.
-
-| Day | Queries | Records |
-
-|---|---|---|
-
-| 24 Sept 2025 | 4 | 4,017 |
-
-| 25 Sept 2025 | 2 | 1,526 |
-
-| 26 Sept 2025 | 1 | 1,011 |
-
-| 13 Oct 2025 | 1 | 535 |
-
-| **Total** | **8** | **7,089** |
-
-**24 Sept.** `Rosi Braidotti AND diffracti*` 1,134. `Barad AND diffracti*` 1,040. `Deleuze AND diffracti*` 983. `Jane Bennett vibrant matter` 860.
-
-**25 Sept.** `new materialism art education` 1,245. `new materialism makerspaces` 281.
-
-**26 Sept.** `new materialism art practice research` 1,011.
-
-**13 Oct.** `recode AND computer AND art` 535.
-
-The first three queries of 24 September share one wildcard, `diffracti*`, and differ only in the theorist attached to it. Four of the eight queries returned over a thousand records each.
-
-:::pullquote
-**[TO WRITE: the narrowing. Three exam questions becoming eight queries, and what the diffracti* wildcard was for.]**
-:::
-
 ### A fifth body of searches: 27 April and 15 May 2026, art and quantum
-
-A fifth body of searches: 27 April and 15 May 2026, art and quantum
 
 Five queries returned 2,709 records on two days after the examination was submitted.
 
