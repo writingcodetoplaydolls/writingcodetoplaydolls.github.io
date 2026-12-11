@@ -653,6 +653,10 @@ figure.window {
 }
 figure.window.win--left { float: inline-start; margin: .3rem 1.6rem .9rem 0; }
 figure.window + figure.window { clear: both; }
+/* An opening the windows tab holds empty. It claims one of the book’s
+   openings and is drawn nowhere: the hidden attribute says that already, and
+   this says it again where a display rule on the windows would undo it. */
+figure.window.win--hold { display: none; }
 figure.window.wide, figure.window.full { float: none; width: auto; margin: 2.5rem 0; }
 figure.window .fig-stage {
   width: 100%; height: var(--fig-height, auto);

@@ -52,6 +52,13 @@ const SLACK = 2            // px: sub-pixel layout noise, not a real overflow
  * the chapter's openings instead -- in the order the list was written. */
 const isListed = el => el.dataset?.listed === '1'
 
+/* A row of the list that asked for an opening with nothing in it. It is not
+ * drawn: it is here to claim the opening, so a figure the prose would have
+ * put there is moved on and the room is what the reader looks into. Once it
+ * has claimed one it is replaced by the room itself, which is the same thing
+ * the opening would have held had nobody asked. */
+const isHold = el => el.dataset?.hold === '1'
+
 const sideWanted = el => {
   const v = el?.dataset?.opening
   return v === 'left' ? 0 : v === 'right' ? 1 : null
@@ -327,18 +334,64 @@ export function createBook({ page, host, onTurn }) {
      * an opening by number takes that one; the rest take the free openings in
      * turn, and a row that asked for a side waits for an opening on it. What
      * the list does not reach stays the room, which is what an opening is for
-     * when nothing has been put in it. */
+     * when nothing has been put in it.
+     *
+     * A row that named an opening takes it even when the prose has already
+     * put a figure there. The list is the chapter's word on what stands in
+     * its openings -- that is what it is for -- and a Figure cell beside a
+     * paragraph is the older way of saying the same thing, from before there
+     * was a list. The figure that was standing there is moved to the nearest
+     * opening with nothing in it rather than thrown out of the chapter, so it
+     * stays within a turn or two of the writing that introduced it. */
     if (listed.length) {
       const openings = spreads
         .map(s => ({ s, l: windowLeaf(s) }))
         .filter(o => o.l)
       const free = o => !o.l.body.firstChild
+      // The openings the list speaks for by number. A figure moved out of one
+      // of them is not moved into another, or it would be moved again by the
+      // row that asked for that one, and the reader would find it wherever
+      // the cascade ran out.
+      const claimed = new Set(listed
+        .map(f => Number(f.dataset.nth))
+        .filter(n => Number.isFinite(n) && n >= 1))
+      /* Clear the opening at i for a row that named it, by moving whatever
+       * the prose left standing there to the nearest opening still free and
+       * unclaimed -- forward before back, because forward is the way the
+       * reader is going. A side the moved figure asked for is kept if
+       * anything free is on that side, and given up rather than leave it
+       * nowhere; so is the claim, in the last resort, because an opening with
+       * two figures in it is not a thing the page can draw.
+       *
+       * False when there is nothing to be done: the opening holds one of the
+       * list's own, put there by a row above this one, or every other opening
+       * is taken. Then the row gives way and takes a free opening in turn
+       * below, because a window in the wrong opening is a smaller wrong than
+       * a figure the reader never reaches. */
+      const clear = i => {
+        const sitting = openings[i].l.body.firstElementChild
+        if (!sitting) return true
+        if (isListed(sitting)) return false
+        const near = [], spare = []
+        for (let d = 1; d < openings.length; d++) {
+          for (const j of [i + d, i - d]) {
+            if (!openings[j] || !free(openings[j])) continue
+            ;(claimed.has(j + 1) ? spare : near).push(openings[j])
+          }
+        }
+        if (!near.length) near.push(...spare)
+        if (!near.length) return false
+        const want = sideWanted(sitting)
+        const to = (want != null && near.find(o => o.s.windowAt === want)) || near[0]
+        to.l.body.appendChild(sitting)
+        return true
+      }
       // first the ones that asked for an opening by number
       for (const fig of [...listed]) {
         const n = Number(fig.dataset.nth)
         if (!Number.isFinite(n) || n < 1) continue
         const o = openings[n - 1]
-        if (!o || !free(o)) continue
+        if (!o || !clear(n - 1)) continue
         o.l.body.appendChild(fig)
         listed.splice(listed.indexOf(fig), 1)
       }
@@ -354,7 +407,7 @@ export function createBook({ page, host, onTurn }) {
       // more in the list than the chapter had openings: a spread each at the
       // end, the same as a figure the prose could not place
       if (listed.length) {
-        pending.push(...listed)
+        pending.push(...listed.filter(f => !isHold(f)))
         listed.length = 0
         while (pending.length) {
           const before = pending.length
@@ -364,6 +417,13 @@ export function createBook({ page, host, onTurn }) {
       }
     }
 
+
+    // A row of the list that claimed an opening to keep it empty has done its
+    // work the moment the figures are dealt out: the hold comes away and the
+    // opening is left to the room, below, like any other that nothing was put
+    // in. One that never found an opening -- a list longer than its chapter --
+    // comes away too, because there is nothing for it to hold.
+    for (const el of [page, host].flatMap(r => [...r.querySelectorAll('figure[data-hold="1"]')])) el.remove()
 
     // Every opening nothing was put in shows the room, which is the whole
     // reason the page is an opening and not a margin.

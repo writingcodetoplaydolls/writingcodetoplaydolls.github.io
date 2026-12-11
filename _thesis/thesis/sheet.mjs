@@ -564,6 +564,12 @@ function windowsFrom(rows) {
         warn(`the windows tab: an empty opening carries no caption`
           + ` -- "${caption}", chapter ${chapter}`)
       }
+      // It goes down the list like any other row, as an opening claimed with
+      // nothing in it. The build gives it something to stand on in the page,
+      // because an opening the list says is empty has to be able to hold its
+      // own against a figure the prose would otherwise put there.
+      if (!by.has(chapter)) by.set(chapter, [])
+      by.get(chapter).push({ interactive: '', empty: true, caption: '', side: '', nth: String(nth) })
       continue
     }
     const side = pick(r, 'side').toLowerCase()

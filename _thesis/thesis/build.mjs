@@ -530,7 +530,15 @@ ${inner.join('\n')}
 let windowCount = 0
 function windowBlock(attrs, caption, chapter) {
   const id = attrs.id || `win-${++windowCount}`
-  {
+  // One of the windows tab's own, and which opening it asked for. A hold is
+  // the list saying an opening is to stay empty: it is not drawn anywhere,
+  // and in the book lib/book.js takes the opening it claims and leaves the
+  // room standing in it.
+  const hold = attrs.hold ? ' win--hold' : ''
+  const mine = (attrs.listed ? ' data-listed="1"' : '')
+    + (attrs.nth ? ` data-nth="${attr(attrs.nth)}"` : '')
+    + (attrs.hold ? ' data-hold="1" hidden aria-hidden="true"' : '')
+  if (!attrs.hold) {
     const at = addressOf(chapter?.slug ?? '')
     SLOTS.push({
       ...at, chapter: chapter?.number || chapter?.slug || '', kind: 'window', id,
@@ -551,12 +559,13 @@ function windowBlock(attrs, caption, chapter) {
     : attrs.aspect ? `--fig-aspect:${esc(attrs.aspect)}`
     : attrs.size ? `--win-size:${esc(attrs.size)}` : ''
   const side = attrs.side === 'left' ? ' win--left' : ''
+
   // Which side of the spine this opening asked for, in the book. Not `side`,
   // which is where it stands in the margin of the scrolling column: the two
   // are different questions and a reader may be looking at either layout.
   const opening = attrs.opening === 'left' || attrs.opening === 'right'
     ? ` data-opening="${attr(attrs.opening)}"` : ''
-  return `<figure id="${attr(id)}" class="window ${width}${side}" data-fig="window"${opening} data-title="${attr(attrs.title || 'a window')}">
+  return `<figure id="${attr(id)}" class="window ${width}${side}${hold}" data-fig="window"${opening}${mine} data-title="${attr(attrs.title || 'a window')}">
     <div class="fig-stage" style="${style}"></div>
 ${caption ? `    <figcaption>${inline(caption, null)}</figcaption>` : ''}
   </figure>`
@@ -581,6 +590,15 @@ function windowList(chapter) {
   const list = WINDOWS[key] ?? WINDOWS[chapter.slug] ?? WINDOWS[chapter.title] ?? []
   if (!list.length) return ''
   const blocks = list.map(w => {
+    // A row that asked for an opening with nothing in it. It is written as a
+    // :::window, which is that opening exactly, and marked as one of the
+    // list's so lib/book.js deals it out with the rest -- it claims the
+    // opening its number says, and the room is what shows through. In the
+    // scrolling column, which has no openings to claim, it is not drawn.
+    if (w.empty) {
+      return [':::window listed=yes hold=yes', w.nth ? `nth=${w.nth}` : '',
+        w.side ? `opening=${w.side}` : ''].filter(Boolean).join(' ') + String.fromCharCode(10) + ':::'
+    }
     const words = String(w.interactive ?? '').trim().split(' ').filter(Boolean)
     if (!words.length) return ''
     const [head, ...rest] = words
