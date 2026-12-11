@@ -7,7 +7,7 @@ title: The Ground
 
 ## Maximalist Assemblage
 
-### Update December 9, 2026 at 9:48AM
+### Update December 11, 2026 at 12:22PM
 
 “In a world that already feels overwhelmingly unfamiliar, making things stranger somehow allows me to inhabit that strangeness, as if it was mine” (Andersen, 2016, p. 47).
 
@@ -39,21 +39,9 @@ Entanglement. 2024
 
 ## Ontological commitments
 
+### The conditions for expansion
+
 Once the figure of Man and the figure of inert matter are both refused, what is left is not nothing “(while not being some thing), but it may in fact be the source of all that is, a womb that births existence” (Barad, 2012, p. 9). It is a world that has been there all along. The frames that obscured it have been set down.
-
-The Wild. The void. The absolute. Non-identity. A life. The primordial swerve. Zoe. The virtual. The plane of immanence. These terms do not collapse into one another; each carries the weight of the theoretical tradition from which it comes. They resonate as names for a ground that exists before and after any specific intra-action, outside any particular agential cut, beyond the reach of any apparatus that would make it measurable. It is the field of virtual potential from which phenomena emerge when conditions for their emergence are met, and into which they dissolve when the apparatus that held them in place is released (Bennett, 2010; Braidotti, 2013) (Deleuze, as cited in Cheah, 2010).
-
-In quantum physics, before measurement, before the agential cut that produces a phenomenon, there is superposition: not multiple things coexisting but a state of ontological indeterminacy in which the boundaries and properties of the thing have not yet been enacted. “At the heart of quantum physics is an inherent ontological indeterminacy” (Barad, 2012, p. 7). Barad reads physicist Niels Bohr as having advanced an ontic (ontological) interpretation against the epistemic interpretations: entities “do not determinately exist apart from the particular, physical measuring apparatuses that constitute them one way to the exclusion of others” (Gamble et al., 2019, p. 122).
-
-Barad’s apparatus does not reveal what was already there. It brings forth what was not yet determined. Between measurements, between intra-actions, what exists is this indeterminate field, the real-but-virtual, the condition from which specific configurations of time/space/matter emerge and into which they return (Barad, 2007). Bohr’s intervention, as Barad reads him, was to relocate the problem from uncertainty, understood as a limit on knowledge, to indeterminacy, understood as a feature of the phenomenon itself (Barad, in Dolphijn & van der Tuin, 2012, p. 63). “Space, time, and matter do not exist prior to the intra-actions that reconstitute the entanglements” (Barad, 2007, p. 74). Phenomena, Barad’s primary unit of analysis, “do not merely mark the epistemological inseparability of ‘observer’ and ‘observed’; rather phenomena are the ontological inseparability of intra-acting ‘agencies.’ That is, phenomena are ontological entanglements” (Barad, 2007, p. 333).
-
-Other theorists name this ground from their own location. Deleuze, as Cheah (Cheah, 2010) reports, calls it the transcendental field and the plane of immanence: “the real ‘condition of possibility’ of the actual,” and “made up of pre-individual and impersonal singularities” (pp. 84– 85). Matter on this account is “the unformed, unorganized, nonstratified, or destratified body and all its flows: subatomic and submolecular particles, pure intensities, prevital and prephysical free singularities” (p. 87). The virtual is real: “every real object has a virtual content . . . The virtual must be defined as strictly a part of the real object” (p. 85). Actualization does not unfold a preformed possibility. It determines a virtual field that is already real.
-
-Braidotti calls the force that moves through this ground Zoe: life as a cosmic force that precedes and exceeds any individual subject, any bounded organism, any particular moment of consciousness. The subject is a temporary intensification of this force, not its owner. “This nonanthropocentric view expresses both a profound love for Life as a cosmic force and the desire to depersonalize subjective life-and-death. This is just one life, not my life. The life in ‘me’ does not answer to my name: ‘I’ is just passing” (Braidotti, 2010, p. 210).
-
-Haudenosaunee and Anishinaabe scholar Vanessa Watts names the same ground through Place-Thought: “the non-distinctive space where place and thought were never separated because they never could or can be separated. Place-Thought is based upon the premise that land is alive and thinking and that humans and non-humans derive agency through the extensions of these thoughts” (Watts, cited in Anderson, 2020, p. 211). Zoe Todd argues that Indigenous thinkers deserve recognition for “their millennia of engagement with sentient environments, with cosmologies that enmesh people into complex relationships between themselves and all relations, and with climates and atmospheres as important points of organization and action” (Todd, cited in Anderson, 2020, p. 210). Anderson, following Braidotti, argues that placing different orders of knowledge in dialogue “does not mean creating false equivalences” but instead “aims at amplifying possible resonances between them” (Braidotti, cited in Anderson, 2020, p. 205). Indigenous frameworks and new materialist ontology resonate at important points, and Anderson (Anderson, 2020) reports that Indigenous scholarship has been omitted from standard origin stories of new materialism.
-
-Trinh T. Minh-ha articulated the same ground in her 1989 text, Woman, Native, Other: Writing Postcoloniality and Feminism. Writing from Taoist, Zen, and Vietnamese frames against the Western mirror ontology, in the book section titled “The infinite play of empty mirrors,” she writes that “reality is not reconstituted, it is put into pieces so as to allow another world to rebuild (keep on unbuilding and rebuilding) itself with its debris” (Minh-ha, 1989, p. 23). The mirror is not the symbol of a pre-given vision but, in the Asian traditions she draws on, “the ‘symbol of the very void of symbols’”; “the perfect man’s mind is like a mirror,” Chuang Tzu observed, “it reflects things but does not retain them” (Minh-ha, 1989, p. 23) (citing Chuang Tzu). Trinh’s formulation, written from within artistic practice rather than from the philosophy of matter, is contemporaneous with Haraway’s 1988 “Situated Knowledges” and predates by more than a decade the posthumanist/new materialist vocabulary that would name what she was already articulating. Like Watts’s Place-Thought and Todd’s account of Indigenous engagement with sentient environments, Trinh’s relational ontology is part of the genealogy the standard origin story has tended to omit.
 
 ### Quantum Theory
 
@@ -84,6 +72,20 @@ Imagine the rocking body as an oscillating system. Stimming is self-produced rhy
 Two oscillating systems. Two struggles for coherence. Whether they are the same kind of thing is a question about which categories we find useful to hold.
 
 I am not saying autistics stim and rock with the sway and breathing of the quantum field,  but I am not saying they don't either
+
+The Wild. The void. The absolute. Non-identity. A life. The primordial swerve. Zoe. The virtual. The plane of immanence. These terms do not collapse into one another; each carries the weight of the theoretical tradition from which it comes. They resonate as names for a ground that exists before and after any specific intra-action, outside any particular agential cut, beyond the reach of any apparatus that would make it measurable. It is the field of virtual potential from which phenomena emerge when conditions for their emergence are met, and into which they dissolve when the apparatus that held them in place is released (Bennett, 2010; Braidotti, 2013) (Deleuze, as cited in Cheah, 2010).
+
+In quantum physics, before measurement, before the agential cut that produces a phenomenon, there is superposition: not multiple things coexisting but a state of ontological indeterminacy in which the boundaries and properties of the thing have not yet been enacted. “At the heart of quantum physics is an inherent ontological indeterminacy” (Barad, 2012, p. 7). Barad reads physicist Niels Bohr as having advanced an ontic (ontological) interpretation against the epistemic interpretations: entities “do not determinately exist apart from the particular, physical measuring apparatuses that constitute them one way to the exclusion of others” (Gamble et al., 2019, p. 122).
+
+Barad’s apparatus does not reveal what was already there. It brings forth what was not yet determined. Between measurements, between intra-actions, what exists is this indeterminate field, the real-but-virtual, the condition from which specific configurations of time/space/matter emerge and into which they return (Barad, 2007). Bohr’s intervention, as Barad reads him, was to relocate the problem from uncertainty, understood as a limit on knowledge, to indeterminacy, understood as a feature of the phenomenon itself (Barad, in Dolphijn & van der Tuin, 2012, p. 63). “Space, time, and matter do not exist prior to the intra-actions that reconstitute the entanglements” (Barad, 2007, p. 74). Phenomena, Barad’s primary unit of analysis, “do not merely mark the epistemological inseparability of ‘observer’ and ‘observed’; rather phenomena are the ontological inseparability of intra-acting ‘agencies.’ That is, phenomena are ontological entanglements” (Barad, 2007, p. 333).
+
+Other theorists name this ground from their own location. Deleuze, as Cheah (Cheah, 2010) reports, calls it the transcendental field and the plane of immanence: “the real ‘condition of possibility’ of the actual,” and “made up of pre-individual and impersonal singularities” (pp. 84– 85). Matter on this account is “the unformed, unorganized, nonstratified, or destratified body and all its flows: subatomic and submolecular particles, pure intensities, prevital and prephysical free singularities” (p. 87). The virtual is real: “every real object has a virtual content . . . The virtual must be defined as strictly a part of the real object” (p. 85). Actualization does not unfold a preformed possibility. It determines a virtual field that is already real.
+
+Braidotti calls the force that moves through this ground Zoe: life as a cosmic force that precedes and exceeds any individual subject, any bounded organism, any particular moment of consciousness. The subject is a temporary intensification of this force, not its owner. “This nonanthropocentric view expresses both a profound love for Life as a cosmic force and the desire to depersonalize subjective life-and-death. This is just one life, not my life. The life in ‘me’ does not answer to my name: ‘I’ is just passing” (Braidotti, 2010, p. 210).
+
+Haudenosaunee and Anishinaabe scholar Vanessa Watts names the same ground through Place-Thought: “the non-distinctive space where place and thought were never separated because they never could or can be separated. Place-Thought is based upon the premise that land is alive and thinking and that humans and non-humans derive agency through the extensions of these thoughts” (Watts, cited in Anderson, 2020, p. 211). Zoe Todd argues that Indigenous thinkers deserve recognition for “their millennia of engagement with sentient environments, with cosmologies that enmesh people into complex relationships between themselves and all relations, and with climates and atmospheres as important points of organization and action” (Todd, cited in Anderson, 2020, p. 210). Anderson, following Braidotti, argues that placing different orders of knowledge in dialogue “does not mean creating false equivalences” but instead “aims at amplifying possible resonances between them” (Braidotti, cited in Anderson, 2020, p. 205). Indigenous frameworks and new materialist ontology resonate at important points, and Anderson (Anderson, 2020) reports that Indigenous scholarship has been omitted from standard origin stories of new materialism.
+
+Trinh T. Minh-ha articulated the same ground in her 1989 text, Woman, Native, Other: Writing Postcoloniality and Feminism. Writing from Taoist, Zen, and Vietnamese frames against the Western mirror ontology, in the book section titled “The infinite play of empty mirrors,” she writes that “reality is not reconstituted, it is put into pieces so as to allow another world to rebuild (keep on unbuilding and rebuilding) itself with its debris” (Minh-ha, 1989, p. 23). The mirror is not the symbol of a pre-given vision but, in the Asian traditions she draws on, “the ‘symbol of the very void of symbols’”; “the perfect man’s mind is like a mirror,” Chuang Tzu observed, “it reflects things but does not retain them” (Minh-ha, 1989, p. 23) (citing Chuang Tzu). Trinh’s formulation, written from within artistic practice rather than from the philosophy of matter, is contemporaneous with Haraway’s 1988 “Situated Knowledges” and predates by more than a decade the posthumanist/new materialist vocabulary that would name what she was already articulating. Like Watts’s Place-Thought and Todd’s account of Indigenous engagement with sentient environments, Trinh’s relational ontology is part of the genealogy the standard origin story has tended to omit.
 
 ### The arbitrarily chosen frame (Hayles, p. 46)
 
@@ -122,48 +124,7 @@ Rosi Braidotti’s neo-materialism, grounded in both posthumanism and new materi
 
 Art practice as research is one of the sites in which posthuman and new materialist methodological commitments were enacted. Kontturi and Tiainen argue that contributions from art practice are frequently ignored in the most visible literature, specifically noting Barad’s accounts, when art practice was not simply a later application of new materialist thought but “one of the very milieus in which the call to rethink the involvement of matter in human practices and in the more-than-human world arose” (Kontturi & Tiainen, 2024, p. 259).
 
-## Research questions
-
-How have/do the various nodes of the/my nomadic subjectivities show up in my art practice as research?
-
-How has theory/abstraction always been part of my art practice as research?
-
-How does theory/abstraction/my nomadic subjectivities create with/through an explicit/specific apparatus to negotiate/pinpoint (put a pin in it)/isolate/frame/bound a singular time/space/phenomenon on a continuous trajectory of becoming?
-
-Through/with the paradigm of art practice as research,
-
-through the creation/manifestation with/through
-
-virtual spaces/the virtual (in the digital/computer sense and in the Deleuzian sense)
-
-and
-
-the real (physical tangible sensible space and Deleuzian real)
-
-With the support of interwoven/kaleidoscopic methods:
-
-cartography
-
-making strange
-
-:::figure sketch=asanas params='{"standing":true}'
-:::
-
-speaking nearby and refusing exhaustive capture
-
-phenomenology-ish (thick description/experiential)
-
-utilizing patterns of diffraction to reveal/achieve/transpose the transpositions
-
-autism as method-stimming, perseveration, proprioceptive attunement
-
-With the realization of transcorporeality, while situated in the ethico-onto-epistemological web/womb/magnetic field/structure created by the diffraction patterns/transpositions of Braidotti/Trinh Minh Ha/Bennett/Barad/Alaimo/Deleuze via multiple transpositive voices/Leibniz via Merleau-Ponty.
-
 ## Significance: why this belongs in LLSS
-
-what it doesn't address as explicitly is my role as an educator, because frankly, I believe education is a demonstration of becoming, a role model of striving, a presence/witness to walk alongside the student. My pedagogy is one of facilitated becoming, and because every person who arrives is unique, preplanning is cultivating an openness to show up for each student. Even when teaching explicit content, I teach in an explicitly personal way, to show them my path. Because in the end I teach as if every student were me, and I learn from thick description, from lived experience, from sensory input, entanglement, movement, engorgement, enrichment, diving into the wreck. Every student were me, because I feel like I was a student the usual pedagogy does not prepare for, and if we assume that the usual pedagogy doesn't prepare us for many students, then teaching as if every student were me, is teaching as if every student was not going to respond or understand a preplanned construct designed for an imaginary student body that may or may not exist. I needed something different. I teach as if all students need something different. Specifically/especially for students who learn by demonstration/doing/experiencing/watching others be their authentic selves.
-
-**\[Note\]** Join to write: facilitated becoming is affirmative ethics in the classroom. Braidotti’s transformative ethics has “a critical or reactive and an affirmative or active phase” (2006, p. 5) and “combines critique with the creation of alternatives” (2024, p. xiii); she defines affirmative ethics as “the establishment of mutually empowering relations” that aims “at increasing each entity’s capacity” (2022, p. 97).   pedagogy spends its primary energy in the affirmative phase: rather than critiquing the imaginary student body, it creates conditions in which each student’s capacity grows, toward futures that don’t exist yet. Bennett names the teacher’s side of this: the ethical task is cultivating “the ability to discern nonhuman vitality” and becoming “perceptually open to it” (2010, p. xiv), which is what preparation as openness to whoever arrives asks of  . All four quotations appear in §4.4 below.   own v35 wording, pasted in 3.7, already makes the move: affirmative ethics as “the refusal to let critique be the final word — the insistence that diagnosis must be followed by construction, that naming what is wrong must open toward imagining what could be otherwise.”
 
 ### Literacy as the LLSS bridge
 

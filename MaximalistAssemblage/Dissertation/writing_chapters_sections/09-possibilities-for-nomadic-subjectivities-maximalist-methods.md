@@ -17,24 +17,6 @@ When I imagine citations, I don't really care about particularities because I'm 
 
 When you think of theory of mind [heard as "theory of mine"], when you think of the intentions of others, when you think of your audience, did you ever imagine me? Did you ever write for me?
 
-09:13:28 (46 s)
-
-Art doesn't tell, it doesn't define. It creates a possibility space for the reader to inhabit, an experience with. Art collaborates with material, with time, with space and place, to manifest, to hold open an apparatus for the reader to inhabit.
-
-.
-
-09:15:09 (11 s)
-
-I am here, you are there. In between us is possibility space.
-
-09:16:00 (40 s)
-
-The text includes the viewpoint from philosophy, the location of philosophy, looking with [or "at"] reality. The text includes the viewport, viewpoint, location of science, looking at reality. My thesis provides a third viewport, but not through text.
-
-09:17:24 (12 s)
-
-A living concept. A quote, Massumi and Deleuze [heard as "must sue me and deluge"]: "a concept not lived is..." I don't remember
-
 :::figure processing=sphereharmonics
 :::
 
