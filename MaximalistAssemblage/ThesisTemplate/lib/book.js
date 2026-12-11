@@ -70,6 +70,13 @@ const sideWanted = el => {
 // a figure sets in the column it is written in.
 const roomless = () => document.body.classList.contains('no-world')
 
+/* A chapter set bare -- the threshold. Its spreads are two pages of writing
+ * and nothing else: no opening is dealt on them, and a figure written into it
+ * sets in the column. The same hand as roomless above, by her choice rather
+ * than the browser's, so the two are asked together. */
+const openingless = () => document.body.classList.contains('bare')
+const plain = () => roomless() || openingless()
+
 // How long the opening stays on one page: at least three turns, at most five.
 // Short of three, a change of side is the twitch the content rule is there to
 // stop -- she is thrown across the screen before the reader has settled on the
@@ -140,7 +147,7 @@ export function createBook({ page, host, onTurn }) {
     // off the spread's number, because the writing can now ask for a side and
     // a counted rule would go on alternating from a number that no longer says
     // where the last window was.
-    const windowAt = roomless() || spreads.length === 0 ? null
+    const windowAt = plain() || spreads.length === 0 ? null
       : want != null ? want
       : lastSide === 0 ? 1 : 0
     if (windowAt !== null) {
@@ -245,7 +252,7 @@ export function createBook({ page, host, onTurn }) {
       if (isFigure(block) && isHers(block)) continue
       // the chapter's listed windows: held back, because the list says where
       // they go and the prose does not
-      if (isFigure(block) && isListed(block) && !roomless()) { listed.push(block); continue }
+      if (isFigure(block) && isListed(block) && !plain()) { listed.push(block); continue }
       // a page break asked for in the writing: start the next page here, and
       // put nothing on this one. An empty page is not left behind, because a
       // break at the top of a page it has not written on yet does nothing.
@@ -287,7 +294,7 @@ export function createBook({ page, host, onTurn }) {
       // spread's if it is still free -- so the figure faces the writing that
       // introduces it -- and otherwise the next one's, which is one turn of
       // the page away.
-      if (isFigure(block) && !roomless()) {
+      if (isFigure(block) && !plain()) {
         if (!placeFigure(spread, block)) pending.push(block)
         continue
       }
