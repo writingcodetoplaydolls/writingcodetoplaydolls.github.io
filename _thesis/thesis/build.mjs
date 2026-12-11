@@ -1006,6 +1006,32 @@ const foot = `<script type="module">
  * a hole each time the reader turns. */
 const bare = chapter => String(chapter?.number ?? '').trim() === '0'
 
+/* What a page holds, as against what is built around it. The threshold is one
+ * of the chapters and a page of its own at the same time, and a reader meets
+ * the same words either way, so both are written from here: the head, her
+ * window, and the writing. They cannot drift apart because there is only one
+ * of them.
+ *
+ * A bare chapter is set the way the page outside the document was set. No
+ * "Chapter 0" over the title, because the threshold is not numbered where a
+ * reader arrives at it, and her window after the writing rather than before
+ * it. */
+function pageInside(chapter, her = HER_SHAPES[0]) {
+  const kicker = bare(chapter)
+    ? chapter.kicker
+    : chapter.number ? `Chapter ${chapter.number}` : chapter.kicker
+  const top = `  <div class="chapter-head">
+    ${kicker ? `<div class="kicker">${esc(kicker)}</div>` : ''}
+    <h1>${esc(chapter.title)}</h1>
+    ${chapter.subtitle ? `<p class="subtitle">${esc(chapter.subtitle)}</p>` : ''}
+    ${chapter.abstract ? `<p class="abstract">${inline(chapter.abstract, null)}</p>` : ''}
+  </div>`
+  const win = standingWindow(her)
+  return bare(chapter)
+    ? [top, chapter.html, win].join('\n')
+    : [top, win, chapter.html].join('\n')
+}
+
 function chapterPage(chapter, chapters, i) {
   const prev = chapters[i - 1], next = chapters[i + 1]
   const nav = `<nav class="chapter-nav">
@@ -1020,13 +1046,7 @@ ${railHtml(chapters, chapter.slug)}
 <main class="sheetbox">
   <div class="sheet"></div>
   <div class="page">
-  <div class="chapter-head">
-    ${chapter.number ? `<div class="kicker">Chapter ${esc(chapter.number)}</div>` : chapter.kicker ? `<div class="kicker">${esc(chapter.kicker)}</div>` : ''}
-    <h1>${esc(chapter.title)}</h1>
-    ${chapter.abstract ? `<p class="abstract">${inline(chapter.abstract, null)}</p>` : ''}
-  </div>
-${standingWindow(her)}
-${chapter.html}
+${pageInside(chapter, her)}
 ${nav}
   </div>
 </main>
@@ -1053,26 +1073,20 @@ ${foot}`
  * nothing else. Written by every version build and the same each time, which
  * is what makes writing it more than once safe.
  */
-function thresholdPage(meta, html) {
-  const title = meta.title || 'A Threshold'
+function thresholdPage(chapter, her = HER_SHAPES[0]) {
+  const title = chapter.title || 'A Threshold'
   return `${head(`${title} — ${doc.title}`, {
-    description: meta.abstract || '',
+    description: chapter.abstract || '',
     base: SITE.threshold,
     places: [],                  // it is the way in, and in no reading order
+    her,
   })}
-<body class="threshold" data-mode="${SITE_MODE ? 'site' : 'dev'}">
+<body class="threshold bare" data-mode="${SITE_MODE ? 'site' : 'dev'}">
 ${topbar(title, '', { rail: false, mode: false, print: false, bar: false, room: false, tune: false })}
 <main class="sheetbox">
   <div class="sheet"></div>
   <div class="page">
-  <div class="chapter-head">
-    ${meta.kicker ? `<div class="kicker">${esc(meta.kicker)}</div>` : ''}
-    <h1>${esc(title)}</h1>
-    ${meta.subtitle ? `<p class="subtitle">${esc(meta.subtitle)}</p>` : ''}
-    ${meta.abstract ? `<p class="abstract">${inline(meta.abstract, null)}</p>` : ''}
-  </div>
-${html}
-${standingWindow()}
+${pageInside(chapter, her)}
   <nav class="chapter-nav">
     <a class="next" href="${BASE}"><span>next</span>${esc(doc.title)}</a>
   </nav>
@@ -1161,18 +1175,33 @@ for (const [i, chapter] of chapters.entries()) {
 }
 fs.writeFileSync(path.join(OUT, 'index.html'), indexPage(chapters))
 
-// the threshold, if there is one to build
+/* The threshold page is chapter 0 over again: the same words at a URL of its
+ * own, so that a reader arrives there before the contents and the spread
+ * rather than through them. Where there is no chapter 0, the file this page
+ * used to be written from still serves, so taking the row out of the sheet
+ * does not take the way in with it. */
+const zeroAt = chapters.findIndex(c => bare(c))
 const THRESHOLD_SRC = path.join(THESIS, 'threshold.md')
-if (fs.existsSync(THRESHOLD_SRC)) {
+let door = null
+if (zeroAt >= 0) {
+  door = { chapter: chapters[zeroAt], her: herShape(zeroAt), from: `chapter 0, ${chapters[zeroAt].slug}.html` }
+} else if (fs.existsSync(THRESHOLD_SRC)) {
   const { meta, body } = frontMatter(fs.readFileSync(THRESHOLD_SRC, 'utf8'))
   const page = { slug: 'threshold', sections: [], figures: 0, ids: new Set() }
   heading = null
   slotNo = new Map()
   const html = render(body, page)
+  door = {
+    chapter: { ...meta, number: '0', title: meta.title || 'A Threshold', html },
+    her: HER_SHAPES[0],
+    from: 'thesis/threshold.md',
+  }
+}
+if (door) {
   fs.mkdirSync(path.dirname(OUT_THRESHOLD), { recursive: true })
-  fs.writeFileSync(OUT_THRESHOLD, thresholdPage(meta, html))
-  console.log(`  ${path.relative(ROOT, OUT_THRESHOLD).split(path.sep).join('/')}  ${meta.title || 'A Threshold'}`
-    + `  ${page.figures} figure(s), ${page.sections.length} section(s)`)
+  fs.writeFileSync(OUT_THRESHOLD, thresholdPage(door.chapter, door.her))
+  console.log(`  ${path.relative(ROOT, OUT_THRESHOLD).split(path.sep).join('/')}  ${door.chapter.title}`
+    + `  from ${door.from}`)
 }
 
 // the engine
