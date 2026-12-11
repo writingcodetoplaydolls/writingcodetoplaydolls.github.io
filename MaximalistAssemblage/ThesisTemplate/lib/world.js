@@ -297,6 +297,28 @@ export function createWorld(config = {}) {
     renderer.setSize(innerWidth, innerHeight, false)
   }
 
+  /* Her feet on the floor, every frame she is redrawn.
+   *
+   * The rig's own y is the floor: the shadow is drawn there and the window is
+   * aimed from there, at a figure standing between 0 and her height. The body
+   * inside it was brought down to the floor once, when it was loaded, by
+   * measuring whatever it happened to be doing at the time -- which is right
+   * for exactly one pose. The floating skin's asanas are exported with the
+   * root translation dropped, so one of them sits the better part of a metre
+   * below another; grounded once, she spent the rest of the cycle under the
+   * floor on one page and in the air on the next, with the window looking at
+   * the empty space where the measurement said she would be.
+   *
+   * So the body says where the bottom of it is as it moves, and this puts
+   * that at zero. A body that does not say stays where the one measurement
+   * left it. */
+  let grounded = null
+  function ground() {
+    if (!grounded) return
+    const low = body?.floorY
+    if (Number.isFinite(low)) grounded.position.y = -low
+  }
+
   /** Whichever body is configured, put it in the room and start her off. */
   async function load() {
     body = bodyModule ? await loadModule() : await loadFigure()
@@ -318,6 +340,11 @@ export function createWorld(config = {}) {
     const measured = box.getSize(tmp).y
     body.height = body.height ?? (Number.isFinite(measured) && measured > 0.1 ? measured : 1.7)
     if (!offset && Number.isFinite(box.min.y)) inner.position.y -= box.min.y
+    // A body that moves through poses which do not share a floor says where
+    // its own floor is, and ground() keeps her on it from here on. This first
+    // measurement is what a body that says nothing gets, and all it gets.
+    grounded = offset ? null : inner
+    ground()
 
     // her tuning as the thesis has it, over whatever the module shipped with
     if (bodyParams && body.set) {
@@ -696,6 +723,7 @@ export function createWorld(config = {}) {
     const step = carry
     carry = 0
     if (body && rig) body.update?.(step, bodyInfo())
+    ground()
     behave(now, step)
     updateShade()
     renderer.render(scene, camera)
