@@ -102,6 +102,17 @@ body.book.rail-open::after { content: ""; position: fixed; inset: 0; background:
   .leaf--recto { padding-left: 2.75rem; }
 }
 body.book .leaf-body p { margin: 0; }
+/* One paragraph is told from the next by an indent and no gap, which is how
+   a book is set and what every "something + p { text-indent: 0 }" below is
+   written against: the first line after a heading, a quotation or a figure
+   does not restart, because nothing ran on into it. Lost when the justifying
+   and hyphenation moved out to the variants, and with it every paragraph
+   break in the book view -- invisible wherever a paragraph filled a column
+   on its own, plain on a page of short ones. */
+body.book .leaf-body p + p { text-indent: 1.2em; }
+/* The foot of a paragraph that was too tall for its page, carried on to the
+   next one: the same paragraph, so it does not restart. */
+body.book .leaf-body p.runs-on { text-indent: 0; }
 
 body.book .leaf-body h2 + p,
 body.book .leaf-body h3 + p,
@@ -268,6 +279,7 @@ body.book .leaf--window .leaf-body figcaption {
   }
   .spine, .leaf-head, .leaf-foot, .turn, .book-foot, .sheet, canvas.world { display: none; }
   body.book .leaf-body p { text-align: left; hyphens: manual; margin: 0 0 1.1rem; text-indent: 0; }
+  body.book .leaf-body p.splits { margin-bottom: 0; }
   /* a plate page is a flex column on screen; on paper it is an ordinary block,
      and the stage takes its height from the poster inside it */
   .leaf--plate .leaf-body, .leaf--plate figure, .spread--plate figure { display: block; }

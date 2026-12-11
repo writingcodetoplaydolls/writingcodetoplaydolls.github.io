@@ -122,9 +122,16 @@ export function createBook({ page, host, onTurn }) {
   // overflow on .leaf-body, and the body is simply shorter. It is empty, and
   // drawn as nothing, until something is put in it; the right-hand page is the
   // one offered, so a quotation falls on the recto or not at all.
-  const leafHtml = kind => `<div class="sheet"></div><div class="leaf-head"></div>` +
+  // The running head and the folio are written after the pour -- a page's head
+  // is whatever heading it turned out to sit under, and its number is what it
+  // turned out to be -- but they take up room on the page from the start, or
+  // the writing would be measured against a page taller than the one it ends
+  // up on and its last line would be cut off. So each stands a blank line
+  // high while the pouring is done, and the words arrive into the room kept
+  // for them.
+  const leafHtml = kind => `<div class="sheet"></div><div class="leaf-head"> </div>` +
     `<div class="leaf-slot" data-slot="${kind}"></div>` +
-    `<div class="leaf-body"></div><div class="leaf-foot"><span class="folio"></span></div>`
+    `<div class="leaf-body"></div><div class="leaf-foot"><span class="folio"> </span></div>`
 
   function makeSpread(want = null) {
     const el = document.createElement('div')
@@ -211,8 +218,95 @@ export function createBook({ page, host, onTurn }) {
     return body.scrollWidth > body.clientWidth + SLACK || body.scrollHeight > body.clientHeight + SLACK
   }
 
+  /* ---- a paragraph taller than a page --------------------------------------
+   *
+   * A page is its own fragmentainer: the browser breaks a paragraph across
+   * the columns of one page, and will not carry it on to the next, because
+   * the next page is a different box. So a paragraph longer than a page used
+   * to have its foot cut off -- silently, in the reader's face, with the
+   * warning only in the console. In a dissertation of paragraphs this long
+   * that is most pages of most chapters.
+   *
+   * It is cut here instead, at the last word still on the page, and the rest
+   * is set on the next one as a block of its own. Nothing of her writing is
+   * the book's to lose.
+   *
+   * The cut is found by asking where each word landed, not by trying a split
+   * and measuring: a range around one character reports whether it is still
+   * in the page's box or in the overflow beside it, so a binary search over
+   * the words finds the last one on the page in about nine measurements.
+   *
+   * The paragraph is the one she wrote, not a copy, so the cut is undone
+   * before every repagination and before the book is turned off -- the
+   * scrolling column gets her paragraph back whole, as one block. */
+  const splits = []                    // { head, tail }, in the order they were made
+  const CAN_SPLIT = new Set(['P'])
+
+  /** Where every word in this block begins. */
+  function wordStops(el) {
+    const out = []
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const t = n.data
+      for (let i = 0; i < t.length; i++) {
+        const starts = /\S/.test(t[i]) && (i === 0 ? true : /\s/.test(t[i - 1]))
+        if (starts) out.push({ node: n, offset: i })
+      }
+    }
+    return out
+  }
+
+  /** Cut a block that overflows the page it is on, and give back the rest. */
+  function splitToFit(block, body) {
+    if (!CAN_SPLIT.has(block.tagName)) return null
+    const stops = wordStops(block)
+    if (stops.length < 2) return null
+    const box = body.getBoundingClientRect()
+    const range = document.createRange()
+    const onPage = i => {
+      const { node, offset } = stops[i]
+      range.setStart(node, offset)
+      range.setEnd(node, Math.min(node.length, offset + 1))
+      const r = range.getBoundingClientRect()
+      return r.bottom <= box.bottom + 1 && r.right <= box.right + 1
+    }
+    let lo = 0, hi = stops.length - 1, last = -1
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1
+      if (onPage(mid)) { last = mid; lo = mid + 1 } else hi = mid - 1
+    }
+    // the first word that is not on the page is where it is cut; a page that
+    // cannot hold even one word of it is left alone rather than cut to nothing
+    const at = stops[last + 1]
+    if (last < 0 || !at) return null
+    range.setStart(at.node, at.offset)
+    range.setEnd(block, block.childNodes.length)
+    const tail = document.createElement(block.tagName)
+    tail.className = block.className
+    tail.classList.add('runs-on')      // it is the same paragraph: no new indent
+    tail.appendChild(range.extractContents())
+    if (!tail.textContent.trim()) return null
+    block.classList.add('splits')      // and no gap under it where the two meet
+    splits.push({ head: block, tail })
+    return tail
+  }
+
+  /** Put every paragraph that was cut back together. */
+  function unsplit() {
+    while (splits.length) {
+      const { head, tail } = splits.pop()
+      while (tail.firstChild) head.appendChild(tail.firstChild)
+      tail.remove()
+      const i = blocks.indexOf(tail)
+      if (i >= 0) blocks.splice(i, 1)
+      head.classList.remove('splits')
+      head.normalize()
+    }
+  }
+
   function paginate() {
     if (!on) return                 // a repagination queued before the book was turned off
+    unsplit()                       // her paragraphs whole again, to be cut where this size wants
     host.classList.add('book--setting')
     track.textContent = ''
     spreads = []
@@ -320,7 +414,12 @@ export function createBook({ page, host, onTurn }) {
       if (orphan) body().appendChild(orphan)
       body().appendChild(block)
       if (overflows(body())) {
-        console.warn('[book] this block is taller than a page, so its foot is cut off — split it:', block)
+        // Taller than a page even with the page to itself. Cut it, and let
+        // the loop carry the rest on to the next page -- which may cut it
+        // again, for a paragraph longer than two pages.
+        const rest = splitToFit(block, body())
+        if (rest) blocks.splice(blocks.indexOf(block) + 1, 0, rest)
+        else console.warn('[book] this block is taller than a page and cannot be cut:', block)
       }
     }
     dropIfEmpty()
@@ -508,7 +607,7 @@ export function createBook({ page, host, onTurn }) {
       if (s.plate) { s.el.dataset.folio = `${folio}–${folio + 1}`; folio += 2; continue }
       for (const l of s.leaves) {
         l.folio.textContent = folio++
-        l.head.textContent = headingFor(l.body) ?? ''
+        l.head.textContent = headingFor(l.body) || ' '
       }
     }
     host.classList.remove('book--setting')
@@ -654,6 +753,7 @@ export function createBook({ page, host, onTurn }) {
     clearTimeout(resizeTimer)                          // or it would pour the blocks back out again
     clearTimeout(settleTimer)
     resizeTimer = settleTimer = null
+    unsplit()                                          // her paragraphs whole again
     for (const b of blocks) page.appendChild(b)        // back into the scrolling column, in order
     track.textContent = ''
     spreads = []
