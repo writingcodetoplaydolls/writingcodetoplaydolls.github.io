@@ -190,6 +190,29 @@ const read = r => ({
   window: pick(r, 'window'),
 })
 
+/* ---- a row that is a note and not writing --------------------------------
+ * A blank Chapter means "the same chapter as the row above", so a blank cell
+ * cannot also mean "leave this row out" -- it would be filed under whichever
+ * chapter it fell in. Nor can a number: every number is a chapter, 99 as much
+ * as 1, and a note filed as chapter 99 is a chapter at the end of the
+ * contents with the note printed in it. So the mark is a letter, written in
+ * the Chapter column: n.
+ *
+ * The Chapter column is read before anything else about a row is, which is
+ * what makes this reliable rather than a convention to remember. A marked row
+ * is passed over wherever rows are read -- the writing, the settings at the
+ * top, the windows tab -- and nothing of it carries: the chapter, the section
+ * heading, the subheading and the page the writing was on are all still what
+ * they were on the row above, so a note dropped between two paragraphs leaves
+ * no seam in what is built.
+ *
+ * The one thing that still reads them is the update line the title page
+ * carries, so the stamp can live on a note row rather than as a heading in
+ * the first chapter.
+ */
+const NOTES = new Set(['n', 'no', 'note', 'notes', 'x', 'skip', '-', '--', '\u2014'])
+const noted = v => NOTES.has(String(v ?? '').trim().toLowerCase())
+
 // What a line of a cell is, for deciding whether the line under it belongs to
 // the same thing. Empty means plain prose, which is a paragraph of its own.
 const kindOf = line =>
@@ -230,10 +253,33 @@ const SWITCH = {
   off: false, no: false, false: false, 0: false,
 }
 
+/* ---- when she last pinned it ---------------------------------------------
+ * The first rows of the sheet carry the line that says when the writing was
+ * brought up to date: "Update December 11, 2026 at 12:22PM". The title page
+ * said a month instead, typed into thesis.json once and true for as long as
+ * nobody looked, so a reader was told the age of what they were holding by a
+ * number that had stopped moving. This is the number that moves.
+ *
+ * It is taken exactly as she wrote it. The word in front of it is the page's
+ * business and not the sheet's, so whatever introduces it here -- update,
+ * updated, pinned, as of -- is dropped and only the stamp itself is kept. */
+const STAMP = /^\s*(?:updated?|pinned|as of)\b[\s:.,\u2014-]*(.+?)\s*$/i
+function stampFrom(rows) {
+  for (const raw of rows.slice(0, 12)) {
+    const r = read(raw)
+    for (const cell of [r.subheading, r.heading]) {
+      const m = cell && STAMP.exec(cell)
+      if (m && /\d/.test(m[1])) return m[1]
+    }
+  }
+  return ''
+}
+
 function settingsFrom(rows) {
   const out = {}
   for (const raw of rows) {
     const r = read(raw)
+    if (noted(r.chapter)) continue       // a note to herself, not a setting
     if (r.chapter) break                 // the writing has started
     if (!r.heading) continue             // a blank row, or a note to herself
     const name = r.heading.toLowerCase()
@@ -272,10 +318,14 @@ function chaptersFrom(rows) {
   let chapter = null, heading = null, subheading = null
   let pageNo = null, seenPages = new Set()
   let placed = 0, orphaned = 0, breaks = 0, figures = 0, inlined = 0, quotes = 0, customs = 0
-  let windows = 0, pinned = 0
+  let windows = 0, pinned = 0, notes = 0
 
   for (const raw of rows) {
     const r = read(raw)
+
+    // A note to herself. Nothing of it is carried: the chapter, the heading,
+    // the subheading and the page are still what the row above left them.
+    if (noted(r.chapter)) { notes++; continue }
 
     if (r.chapter && r.chapter !== chapter?.number) {
       chapter = chapters.get(r.chapter) ?? { number: r.chapter, title: '', titles: new Set(), sections: new Map() }
@@ -438,7 +488,8 @@ function chaptersFrom(rows) {
     + (customs ? `, ${customs} page(s) set by hand` : '')
     + (quotes ? `, ${quotes} inset quote(s)` : '')
     + (breaks ? `, ${breaks} page(s)` : '')
-    + (inlined ? `, ${inlined} row(s) run on` : ''))
+    + (inlined ? `, ${inlined} row(s) run on` : '')
+    + (notes ? `, ${notes} row(s) kept as notes` : ''))
 
   // The Chapter column decides the order of the chapters, so that moving one
   // is a change to a column rather than to four hundred rows. Row order still
@@ -535,7 +586,7 @@ function windowsFrom(rows) {
   const counts = new Set()
   for (const r of rows) {
     const chapter = pick(r, 'chapter')
-    if (chapter && isHold(r)) counts.add(chapter)
+    if (chapter && !noted(chapter) && isHold(r)) counts.add(chapter)
   }
   // Where each chapter's list has got to, counting the empty rows.
   const place = new Map()
@@ -543,6 +594,7 @@ function windowsFrom(rows) {
   for (const r of rows) {
     const chapter = pick(r, 'chapter')
     const interactive = pick(r, 'interactive') || pick(r, 'figure')
+    if (noted(chapter)) continue         // a note to herself, not a window
     if (!chapter || !interactive) {
       if (chapter || interactive) {
         warn(`the windows tab has a row with ${chapter ? 'nothing to put in it' : 'no chapter'}`
@@ -608,6 +660,7 @@ if (IF_CHANGED && bothOld && fs.existsSync(path.join(OUT, "chapters.json"))) {
 }
 const rows = parseCsv(blocksCsv)
 const settings = settingsFrom(rows)
+const stamp = stampFrom(rows)
 const chapters = chaptersFrom(rows)
 
 // Written beside the real folder and moved into place at the end. The dev
@@ -626,7 +679,8 @@ const manifest = chapters.map((c, i) => {
 })
 
 fs.writeFileSync(path.join(TMP, 'chapters.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
-fs.writeFileSync(path.join(TMP, 'settings.json'), JSON.stringify(settings, null, 2) + '\n', 'utf8')
+fs.writeFileSync(path.join(TMP, 'settings.json'),
+  JSON.stringify(stamp ? { ...settings, stamp } : settings, null, 2) + '\n', 'utf8')
 const win = windowsCsv ? windowsFrom(parseCsv(windowsCsv)) : { list: {}, n: 0, held: 0 }
 fs.writeFileSync(path.join(TMP, 'windows.json'), JSON.stringify(win.list, null, 2) + String.fromCharCode(10), 'utf8')
 
@@ -643,6 +697,9 @@ if (sheet.tabs.windows) {
   console.log('  no windows tab named in thesis.json — the openings take what the prose hands them')
 }
 for (const [k, v] of Object.entries(settings)) console.log(`  ${k}: ${v ? 'on' : 'off'}  (${SETTINGS[k]})`)
+console.log(stamp
+  ? `  pinned: ${stamp}  (the title page says this)`
+  : '  no update line in the first rows of the sheet — the title page carries no date')
 for (const c of manifest) {
   const words = fs.readFileSync(path.join(OUT, c.file), 'utf8').split(/\s+/).length
   console.log(`  ${c.file.padEnd(34)} ${String(words).padStart(6)} words`)

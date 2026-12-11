@@ -179,6 +179,16 @@ const SHEET_SETTINGS = (() => {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return {} }
 })()
 const TUNE_MODE = TUNE_FLAG || (!NO_TUNE && SHEET_SETTINGS.tune !== false)
+
+/* What the title page says under the byline. The sheet's own update line is
+ * the date of record -- it moves when she writes, which a month typed into
+ * thesis.json does not -- and "Pinned" is this page saying what that date
+ * means: the writing as she left it at that moment, not a draft of something
+ * else. thesis.json's date is what is left if the sheet says nothing. */
+const PINNED = (() => {
+  const stamp = typeof SHEET_SETTINGS.stamp === 'string' ? SHEET_SETTINGS.stamp.trim() : ''
+  return stamp ? `Pinned ${stamp}` : (doc.date || '')
+})()
 // Everything in public/ is served at the root by Vite and copied to
 // site/assets/<folder> by tools/export_site.mjs, so a path into it differs
 // between the two modes. Anything the world is given — the models, and the
@@ -1113,7 +1123,7 @@ ${railHtml(chapters, 'index')}
     <div class="kicker">${esc(doc.kicker || '')}</div>
     <h1>${esc(doc.title)}</h1>
     ${doc.subtitle ? `<p class="subtitle">${esc(doc.subtitle)}</p>` : ''}
-    <p class="byline">${esc(doc.author)}${doc.affiliation ? `<br>${esc(doc.affiliation)}` : ''}${doc.date ? `<br>${esc(doc.date)}` : ''}</p>
+    <p class="byline">${esc(doc.author)}${doc.affiliation ? `<br>${esc(doc.affiliation)}` : ''}${PINNED ? `<br>${esc(PINNED)}` : ''}</p>
   </div>
 ${standingWindow()}
   ${doc.abstract ? `<p class="lead">${inline(doc.abstract, null)}</p>` : ''}
@@ -1321,7 +1331,7 @@ if (SITE_MODE && (doc.versions?.length ?? 0) > 1) {
     <div class="chapter-head">
       <p class="kicker">${esc(doc.shortTitle || doc.title)}</p>
       <h1>${esc(doc.title)}</h1>
-      <p class="abstract">${esc(doc.author)} · ${esc(doc.affiliation)}<br>${esc(doc.date)}</p>
+      <p class="abstract">${esc(doc.author)} · ${esc(doc.affiliation)}<br>${esc(PINNED)}</p>
     </div>
     <h2 id="versions">Versions</h2>
     <p>The same text, set two ways. Each opens at its own contents.</p>
