@@ -89,18 +89,27 @@ export async function createBody({ THREE, assets, quiet = false, payload = 'skin
       M[b+7]=G[b+4]*-jx+G[b+5]*-jy+G[b+6]*-jz+G[b+7];
       M[b+11]=G[b+8]*-jx+G[b+9]*-jy+G[b+10]*-jz+G[b+11]; }
   }
+  // Her lowest point this frame, in her own space. The clips are exported
+  // with the root translation dropped, so each asana sits at its own height
+  // about the pelvis -- one is 0.9 m lower than another -- and there is no
+  // single offset that stands them all on the floor. Taken here because this
+  // is the loop that has every vertex in its hand already.
+  let lowY = 0;
   function skinVerts(upTo) {
     const n = upTo || nV;
+    let lo = Infinity;
     for (let v=0; v<n; v++){
       let m0=0,m1=0,m2=0,m3=0,m4=0,m5=0,m6=0,m7=0,m8=0,m9=0,m10=0,m11=0;
       for (let kk=0;kk<vk;kk++){ const w=vtw[v*vk+kk]; if(w===0) continue; const b=vtj[v*vk+kk]*16;
         m0+=w*M[b];m1+=w*M[b+1];m2+=w*M[b+2];m3+=w*M[b+3];m4+=w*M[b+4];m5+=w*M[b+5];m6+=w*M[b+6];m7+=w*M[b+7];m8+=w*M[b+8];m9+=w*M[b+9];m10+=w*M[b+10];m11+=w*M[b+11]; }
       const x=V[3*v],y=V[3*v+1],z=V[3*v+2];
       Vp[3*v]=m0*x+m1*y+m2*z+m3; Vp[3*v+1]=m4*x+m5*y+m6*z+m7; Vp[3*v+2]=m8*x+m9*y+m10*z+m11;
+      if (Vp[3*v+1] < lo) lo = Vp[3*v+1];
       if (Np){ const nx=N[3*v],ny=N[3*v+1],nz=N[3*v+2];
         let a=m0*nx+m1*ny+m2*nz, b=m4*nx+m5*ny+m6*nz, c=m8*nx+m9*ny+m10*nz; const il=1/(Math.hypot(a,b,c)||1);
         Np[3*v]=a*il; Np[3*v+1]=b*il; Np[3*v+2]=c*il; }
     }
+    if (n === nV && lo < Infinity) lowY = lo;      // a whole pass, so a whole body
   }
 
   // =====================================================================
@@ -345,6 +354,11 @@ export async function createBody({ THREE, assets, quiet = false, payload = 'skin
   return {
     object,
     height,
+    /** Where the bottom of her is, in her own space, as she stands this frame.
+     *  A room that wants her feet on the ground reads this every frame rather
+     *  than measuring her once: see the note above skinVerts for why once is
+     *  not enough. */
+    get floorY() { return lowY },
     /** Hold her back from full strength without touching the panel's opacity.
      *  1 is as she is set; 0 is not drawn at all. */
     setVeil(v) { veil = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; paint(); },
