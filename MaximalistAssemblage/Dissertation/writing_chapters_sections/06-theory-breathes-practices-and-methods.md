@@ -7,7 +7,7 @@ title: Theory Breathes Practices and Methods
 
 ### Thread to recover: Whitehead, quantum physics, New York around 1920
 
-**Missing:** a documented link from Whitehead to Boas, Locke, or Harlem. If   find the old chat, paste it here and the thread can be rebuilt from it.
+**Missing:** a documented link from Whitehead to Boas, Locke, or Harlem.
 
 ## Methodology: diffraction, transposition, making strange
 
