@@ -13,9 +13,19 @@ I began my PhD in computer science in 2021, though I quickly moved to Language, 
 
 My time in LLSS has given me access to texts, theories, and uses of language that had long eluded me. This dissertation is a circling back, a reading through feminist, posthumanist, and embodied theories. Past, present, and future are in a process of always becoming, continuously folding into one another. The old work and the new work, old thoughts and new thoughts, collapse, engulf, and swarm together here, creating something anew with every agential cut of the participating reader.
 
-In this work, which I variously call an interactive, an experiential, an assemblage, an agencement, a field, or a swarm, the text provides viewpoints, viewports, and transpositions from the situated experiences of philosophy, science, art, motherhood, embodiment, and autism, through which to look with reality. The text is only one layer of a multimodal, breathing system, a body without organs. All the layers, all the modes, participate in a triangulation that creates a provisional boundary of coherence around fluctuations in the possibility space.
+In this work, which I variously call an interactive, an experiential, an assemblage, an agencement, a field, or a swarm, the text provides viewpoints, viewports, and transpositions from the situated experiences of philosophy, science, art, motherhood, embodiment, and autism, through which to look with reality.
+
+The text is only one layer of a multimodal, breathing system, a body without organs. All the layers, all the modes, participate in a triangulation that creates a provisional boundary of coherence around fluctuations in the possibility space.
 
 It is an attempt to live a concept in the Deleuzian sense: the posthuman, the feminist location of the body, the always becoming. A concept living, swarming here.
+
+## What this work is becoming
+
+Maximalist Assemblage is becoming an interactive, experiential, generative dissertation constituted through text, code, sound, image, movement, and material encounters. The website, my past and emerging artistic works, and the computational instruments I have developed throughout my research are constituents of this assemblage.
+
+### Sensing and embodying
+
+My engagement with autistic experience, including my own, and my readings of Yergeau have increasingly led me to question the primacy afforded to language, reading, and writing in our understandings of knowing and communicating. I am interested in sensing, attuning, moving, embodying, and becoming with the world, and in what might become possible through an expansion of our understanding of literacy.
 
 ## Navigation
 
@@ -87,6 +97,6 @@ In many ways, I teach as if every student were me. I learn through thick descrip
 
 My pedagogy is present throughout this work in the conditions I seek to cultivate for the reader's encounter with it. I cannot anticipate who will arrive, what they will bring, what will draw their attention, or what might emerge through their engagement. I can offer my own becoming as something to encounter while cultivating possibilities for other becomings.
 
-### Trust and the refusal to predetermine encounters
+## A definitive pause
 
-To predetermine the reader's encounters would be to risk reproducing the very pedagogical conditions under which I struggled as a student.
+This research is already in medias res. The dissertation will constitute a definitive pause within an ongoing process of becoming. At the point of submission, I propose to preserve a configuration of the assemblage, including its textual, visual, auditory, material, and computational constituents. The assemblage itself constitutes the research, its documentation, and its presentation for examination.
