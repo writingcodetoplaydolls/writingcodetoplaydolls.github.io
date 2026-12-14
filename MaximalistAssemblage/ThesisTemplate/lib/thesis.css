@@ -890,7 +890,10 @@ body.turning .sheetbox, body.turning .book-shell { opacity: .4; transition: opac
 /* ---- chapter navigation -------------------------------------------------- */
 .chapter-nav {
   display: flex; gap: 1rem; justify-content: space-between;
-  margin: 4rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--rule);
+  /* --nav-clear is how far the links have to come up to be out from under the
+     tuning panel, which is fixed in the corner this nav ends in. lib/windows.js
+     measures it; with no panel open it is nothing. */
+  margin: 4rem 0 var(--nav-clear, 0); padding-top: 1.2rem; border-top: 1px solid var(--rule);
   font: .9rem/1.4 var(--sans);
 }
 .chapter-nav a { display: block; max-width: 48%; text-decoration: none; color: var(--ink); }
