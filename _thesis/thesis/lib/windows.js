@@ -43,9 +43,12 @@ const COVERED = 0.25
 const INSIGHT = 0.6
 const inView = r => shared(r, { left: 0, top: 0, right: innerWidth, bottom: innerHeight }) >= area(r) * INSIGHT
 const onScreen = r => r.width > 0 && r.height > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight
+// Daylight between the foot of the chapter nav and the panel standing over it.
+const NAV_GAP = 12
 
 export function createWindows({ world = null } = {}) {
   let queued = false
+  let navClear = 0                 // what the last refresh added under the nav
 
   /** Recompute every hole and tell the world where its windows are. */
   function refresh() {
@@ -85,6 +88,37 @@ export function createWindows({ world = null } = {}) {
       const cap = Math.round(sr.height / 3)
       standing.style.setProperty('--tools-lift', `${Math.min(over, cap)}px`)
       standing.classList.toggle('her--covered', over > cap)
+    }
+
+    // The links out of a chapter are the last thing in the page, in the corner
+    // the panel is fixed to: scrolled to the end, an open panel lies over them.
+    // The panel does not move. It is the instrument, it is where the reader put
+    // it, and what it is open for is watching her change while they change her.
+    // So the page makes the room instead: the foot of the chapter grows by as
+    // much of the panel as hangs below the nav, and the links come up clear.
+    // What that costs is blank space under the last line, which is the one
+    // place on a page where blank space is nothing.
+    //
+    // Measured from where the panel's top edge is, and not from the overlap
+    // there happens to be right now. The overlap changes as the reader scrolls;
+    // a clearance read off it would move the nav, find a new overlap, and grow
+    // again at every frame. The panel is fixed, so its top is the same number
+    // at every scroll position, and so is the answer -- which is why this
+    // subtracts the clearance it gave last time before working out the next.
+    //
+    // Not in the book, where the nav is set into a leaf like everything else
+    // and the margin under it would come out of the page it is on.
+    const nav = document.querySelector('.chapter-nav')
+    if (nav) {
+      const nr = nav.getBoundingClientRect()
+      const meets = pr && pr.left < nr.right && pr.right > nr.left &&
+        !document.body.classList.contains('book')
+      const below = document.documentElement.scrollHeight - (scrollY + nr.bottom) - navClear
+      const want = meets ? Math.max(0, Math.round(innerHeight - pr.top + NAV_GAP - below)) : 0
+      if (want !== navClear) {
+        navClear = want
+        nav.style.setProperty('--nav-clear', want + 'px')
+      }
     }
 
     const stages = [...document.querySelectorAll('.fig-stage')].filter(el => !el.closest('.her--busy'))
