@@ -67,15 +67,15 @@ Through the paradigm of art practice as research, I engage in acts of creation a
 
 ### Interwoven methods
 
-This practice is supported by a kaleidoscopic assemblage of interwoven methods: cartography, making strange, speaking nearby, refusing exhaustive capture, and phenomenologically informed practices of experiential and thick description.
+This practice is supported by a kaleidoscopic assemblage of interwoven methods: cartography, making strange, speaking nearby, refusing exhaustive capture, phenomenologically informed practices of experiential and thick description. Not an exhaustive list, methods emerge and are developed in situ.
 
 ### Autism as method
 
-Through diffractive practices, I trace and generate transpositions across the embodied practices of autism as method: stimming, perseveration, and proprioceptive attunement. These practices become modes of inquiry through which transcorporeal relations might be sensed, experienced, and articulated.
+Through diffractive practices, I trace and generate transpositions across the embodied practices of autism as method: stimming, perseveration, echolalia, proprioceptive attunement. These practices become modes of inquiry through which transcorporeal relations might be sensed, experienced, and articulated.
 
 ### Ethico-onto-epistemological situatedness
 
-These interwoven practices are situated within an ethico-onto-epistemological field continually constituted through diffractive readings and transpositions of Braidotti, Trinh T. Minh-ha, Bennett, Barad, Alaimo, Deleuze, Manning, and Yergeau, encountered through multiple transpositive voices.
+These interwoven practices are situated within an ethico-onto-epistemological field, which drives a purpose towards creation rather than criticality alone, continually constituted through diffractive readings and transpositions of Braidotti, Trinh T. Minh-ha, Bennett, Barad, Alaimo, Deleuze, Manning, Yergeau.
 
 ## Situatedness as an educator
 
@@ -85,11 +85,11 @@ Although my role as an educator is less explicitly addressed as a subject of inq
 
 ### Preparation as cultivating openness
 
-Mine is a pedagogy of facilitated becoming. Because every student arrives differently constituted, preparation involves cultivating an openness to who arrives and what might emerge through our encounters. Even when teaching explicit content, I teach in an explicitly personal way, sharing the paths through which I have come to know and continue to learn.
+Mine is a pedagogy of facilitated becoming. Because every student arrives differently constituted, preparation involves cultivating an openness to who arrives and what might emerge through our encounters. Even when teaching explicit content, learning is still situated in the relationship, sharing the paths through which we each (students and teacher) have come to know and continue to learn.
 
 ### Lived experience as pedagogical orientation
 
-In many ways, I teach as if every student were me. I learn through thick description, lived experience, sensory engagement, entanglement, movement, engorgement, enrichment, and diving into the wreck. I was a student for whom conventional pedagogy was ill-prepared. As an educator and administrator, I continued to encounter the same pedagogical structures against which I had struggled as a child. Here, I distinguish these entrenched practices from the work of educators who continually strive to connect with and respond to their students.
+In many ways, I teach as if every student were me, offering thick description, lived experience, sensory engagement, entanglement, movement, engrossment, enrichment, diving into the wreck. I was a student for whom conventional pedagogy was ill-prepared. As an educator and administrator, I continued to encounter the same pedagogical structures with which I wrestled as a child. As I believe all good educators do, we struggle against these entrenchments.
 
 ## Conditions of encounter
 
