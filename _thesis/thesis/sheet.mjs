@@ -264,13 +264,33 @@ const SWITCH = {
  * business and not the sheet's, so whatever introduces it here -- update,
  * updated, pinned, as of -- is dropped and only the stamp itself is kept. */
 const STAMP = /^\s*(?:updated?|pinned|as of)\b[\s:.,\u2014-]*(.+?)\s*$/i
+const stampIn = cells => {
+  for (const cell of cells) {
+    const m = cell && STAMP.exec(cell)
+    if (m && /\d/.test(m[1])) return m[1]
+  }
+  return ''
+}
 function stampFrom(rows) {
+  // A row marked n is hers to put wherever the line it carries belongs, and
+  // is printed nowhere, so that is where a date she keeps moving wants to
+  // live -- beside the writing it is about rather than above all of it. Any
+  // cell of such a row will do, since nothing on it is read for anything
+  // else, and the last one in the sheet is the one she wrote last.
+  let noteStamp = ''
+  for (const raw of rows) {
+    const r = read(raw)
+    if (!noted(r.chapter)) continue
+    noteStamp = stampIn([r.subheading, r.heading, r.text, r.notes]) || noteStamp
+  }
+  if (noteStamp) return noteStamp
+
+  // Nothing marked: the first rows of the sheet, where the stamp sat when it
+  // was a heading above the writing rather than a note beside it.
   for (const raw of rows.slice(0, 12)) {
     const r = read(raw)
-    for (const cell of [r.subheading, r.heading]) {
-      const m = cell && STAMP.exec(cell)
-      if (m && /\d/.test(m[1])) return m[1]
-    }
+    const found = stampIn([r.subheading, r.heading])
+    if (found) return found
   }
   return ''
 }
@@ -699,7 +719,7 @@ if (sheet.tabs.windows) {
 for (const [k, v] of Object.entries(settings)) console.log(`  ${k}: ${v ? 'on' : 'off'}  (${SETTINGS[k]})`)
 console.log(stamp
   ? `  pinned: ${stamp}  (the title page says this)`
-  : '  no update line in the first rows of the sheet — the title page carries no date')
+  : '  no update line on a row marked n, or in the first rows of the sheet — the title page carries no date')
 for (const c of manifest) {
   const words = fs.readFileSync(path.join(OUT, c.file), 'utf8').split(/\s+/).length
   console.log(`  ${c.file.padEnd(34)} ${String(words).padStart(6)} words`)

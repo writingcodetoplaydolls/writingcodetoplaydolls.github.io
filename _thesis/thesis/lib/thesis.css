@@ -742,6 +742,39 @@ body.no-world figure.window.her, body.book figure.window.her { display: none; }
    a short window; she is framed from the opening's real rectangle, so a window
    the cap has shortened simply frames less of the room. */
 figure.window.her .fig-stage { max-height: calc(100vh - 9rem); }
+/* The standing cycle is a figure on her feet, and world.js keeps those feet on
+   the floor now rather than sinking her to meet the opening -- see placeAt
+   there for why an opening low on the screen asks her to sink. So the opening
+   has to be tall enough to hold a standing figure, and how tall that is comes
+   off the screen and not off the paper: where the floor falls on the screen is
+   the camera's business, and her head is above the horizon while she is on it.
+   The opening has to reach from under the floor to over her head, and 60 by
+   90 mm does not.
+
+   Each height is the one that leaves as much room over her head as under her
+   feet, worked out from how tall the cycle measures -- 2.05 m standing and
+   1.01 m seated -- the camera's 1.5 m, and the fill the panel starts at. Both
+   were then read off the page rather than trusted: standing she arrives 12 cm
+   under the floor and the clamp takes it, seated she stands in a 330 px
+   opening with 75 px of room at each end. The width is the one every opening
+   has, and the cap above still keeps a tall one clear of the running head.
+
+   What it costs is the square. The seated opening was as wide as it was tall
+   because the seated asanas are, and a square that size in the bottom corner
+   cannot hold her with her feet down: her head came out of the top of it. */
+figure.window.her.her--standing .fig-stage { aspect-ratio: auto; height: 70vh; }
+figure.window.her.her--seated   .fig-stage { aspect-ratio: auto; height: 43vh; }
+/* Below the gutter breakpoint the opening is a block in the measure with the
+   writing above and below it, and a screenful of it would be a hole in the
+   chapter rather than a window onto the room. So it goes back to its paper
+   shape -- after the rule above and not before it, because the two selectors
+   are the same and order is all that decides between them. */
+@media (max-width: 62rem) {
+  figure.window.her.her--standing .fig-stage,
+  figure.window.her.her--seated .fig-stage {
+    aspect-ratio: var(--fig-aspect, 1 / 1); height: var(--fig-height, auto);
+  }
+}
 
 /* Something in the margin has reached it: lib/windows.js says so, and the
    writing has the place. Hidden and not removed, so it knows where to come

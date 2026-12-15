@@ -1069,15 +1069,30 @@ ${foot}`
  * who follows the Maximalist Assemblage link arrives here, and goes on to the
  * dissertation from this page.
  *
- * Outside the book, deliberately. No rail, because it has no contents to
- * offer; no book shell and no `chapter` on the body, which is what
- * lib/reader.js reads before it makes a spread at all, so this is one page
- * and stays one page; no spread toggle, no progress bar, no print button.
- * The room's controls go too, and so does the tuning panel, whose collapsed
- * state is the chip in the corner: the bar carries the page's name and
- * nothing else. The room itself stays -- it runs behind this page as it
- * does behind every other, and the standing window is cut in it -- but a
- * reader meets it here rather than tunes it.
+ * Outside the document, not outside the book. No rail, because it has no
+ * contents to offer; no progress bar, because it is no fraction of a
+ * reading; no print button; no room controls, and no tuning panel, whose
+ * collapsed state is the chip in the corner. The room itself stays -- it
+ * runs behind this page as it does behind every other, and the standing
+ * window is cut in it -- but a reader meets it here rather than tunes it.
+ *
+ * It opens as a spread, though, like everything else she wrote: the body
+ * carries `chapter`, which is what lib/reader.js reads before it makes one
+ * at all, and the shell it fills is at the foot of the page. The toggle
+ * comes back with it, because a reader whose last choice was the scroll
+ * would otherwise have no way back to the spread from a page that has no
+ * rail to offer them one.
+ *
+ * Not `bare` on the body, which is the one thing here that is not about
+ * what the page lacks: openingless() in lib/book.js reads it, and a spread
+ * that is openingless deals no window on its pages and drops the standing
+ * one the column was carrying, because in a book she is the opening. Bare
+ * would leave this page two columns of writing and nowhere to look into --
+ * the room would be running behind a reader who never sees it. So the
+ * spread here is dealt as a chapter's is, and she is on every turn of it.
+ * The page is still built from a bare chapter: no "Chapter 0" over the
+ * title, and the window after the writing rather than before it, which is
+ * where the scroll wants it and what the spread ignores anyway.
  *
  * Its words are hers and live in thesis/threshold.md, which this renders and
  * nothing else. Written by every version build and the same each time, which
@@ -1091,8 +1106,8 @@ function thresholdPage(chapter, her = HER_SHAPES[0]) {
     places: [],                  // it is the way in, and in no reading order
     her,
   })}
-<body class="threshold bare" data-mode="${SITE_MODE ? 'site' : 'dev'}">
-${topbar(title, '', { rail: false, mode: false, print: false, bar: false, room: false, tune: false })}
+<body class="threshold chapter" data-mode="${SITE_MODE ? 'site' : 'dev'}">
+${topbar(title, '', { rail: false, print: false, bar: false, room: false, tune: false })}
 <main class="sheetbox">
   <div class="sheet"></div>
   <div class="page">
@@ -1102,6 +1117,7 @@ ${pageInside(chapter, her)}
   </nav>
   </div>
 </main>
+<div class="book-shell" aria-label="the threshold as a two-page spread"></div>
 ${foot}`
 }
 
@@ -1191,10 +1207,16 @@ fs.writeFileSync(path.join(OUT, 'index.html'), indexPage(chapters))
  * used to be written from still serves, so taking the row out of the sheet
  * does not take the way in with it. */
 const zeroAt = chapters.findIndex(c => bare(c))
+// She stands on the threshold. The shapes alternate down the chapters so that
+// no two openings in a row are cut alike, but this page is not in that run --
+// it is one page a reader meets before the document, with one opening in it,
+// and which shape it got depended on where chapter 0 happened to fall in the
+// list. Standing, then, and the same every build.
+const DOORWAY = HER_SHAPES.find(s => s.name === 'standing') || HER_SHAPES[0]
 const THRESHOLD_SRC = path.join(THESIS, 'threshold.md')
 let door = null
 if (zeroAt >= 0) {
-  door = { chapter: chapters[zeroAt], her: herShape(zeroAt), from: `chapter 0, ${chapters[zeroAt].slug}.html` }
+  door = { chapter: chapters[zeroAt], her: DOORWAY, from: `chapter 0, ${chapters[zeroAt].slug}.html` }
 } else if (fs.existsSync(THRESHOLD_SRC)) {
   const { meta, body } = frontMatter(fs.readFileSync(THRESHOLD_SRC, 'utf8'))
   const page = { slug: 'threshold', sections: [], figures: 0, ids: new Set() }
@@ -1203,7 +1225,7 @@ if (zeroAt >= 0) {
   const html = render(body, page)
   door = {
     chapter: { ...meta, number: '0', title: meta.title || 'A Threshold', html },
-    her: HER_SHAPES[0],
+    her: DOORWAY,
     from: 'thesis/threshold.md',
   }
 }
