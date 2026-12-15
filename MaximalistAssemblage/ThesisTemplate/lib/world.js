@@ -470,6 +470,31 @@ export function createWorld(config = {}) {
       .multiplyScalar(Math.min(24, Math.max(1.2, depth)))      // never inside the reader's face
       .add(camera.position)
     out.y -= centre          // the anchor is her feet; the screen point is the crop's middle
+
+    // And she stands on the floor. Every placing of her comes through here --
+    // a window she is asked to, the one place she stands when nothing is open
+    // to her, and wherever she wanders to in between -- so this is where the
+    // floor belongs rather than in any one of them.
+    //
+    // The line above aims the middle of her crop at a point on the screen, and
+    // a point low on the screen asks for that middle to be under the floor.
+    // The camera is 1.5 m up and level, so the horizon lies across the middle
+    // of the screen and the floor is everything below it; a figure two metres
+    // tall standing on that floor has her head above the horizon, which is to
+    // say above the middle of the screen. An opening wholly under the middle
+    // therefore cannot hold her standing, at any depth: to bring her crop's
+    // middle down to an opening in the bottom corner she would have to come to
+    // two and a half metres away, where she is four times too big for it.
+    //
+    // She was going under the floor instead -- 1.44 m under it at the standing
+    // window of a chapter -- and in a room with a floor to draw, the floor is
+    // opaque and she was not there at all. So the floor wins and the aim gives
+    // way. What makes that cost almost nothing is the opening being tall
+    // enough to hold her: see her--standing and her--seated in lib/thesis.css,
+    // whose heights are taken off the screen rather than off the paper for
+    // this reason. At the standing one she arrives 12 cm under the floor, and
+    // this is the 12 cm.
+    out.y = Math.max(0, out.y)
     return out
   }
 

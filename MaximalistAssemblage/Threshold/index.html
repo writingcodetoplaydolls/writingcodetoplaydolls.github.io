@@ -22,13 +22,13 @@
     try { var a = localStorage.getItem('thesis-page-alpha'); if (a) document.documentElement.style.setProperty('--page-alpha', a) } catch (e) {}
   </script>
 </head>
-<body class="threshold bare" data-mode="site">
+<body class="threshold chapter" data-mode="site">
 <header class="topbar">
   
   <div class="where"><b>The Threshold</b> <span class="section"></span></div>
   <span class="spacer"></span>
   
-  
+  <button data-mode-toggle>book</button>
   
   
   
@@ -101,6 +101,7 @@
   </nav>
   </div>
 </main>
+<div class="book-shell" aria-label="the threshold as a two-page spread"></div>
 <script type="module">
   import { startReader } from '/MaximalistAssemblage/ThesisTemplate/lib/reader.js'
   startReader()
