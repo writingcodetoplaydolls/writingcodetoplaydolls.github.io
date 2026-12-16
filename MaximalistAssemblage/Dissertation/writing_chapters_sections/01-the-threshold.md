@@ -7,17 +7,17 @@ I am here, you are there. In between us is possibility space.
 
 From my experience as an artist, I believe art does not tell or define. It creates a possibility space for the reader to inhabit, an experience with. Art collaborates with material, time, space, and place to manifest and hold open an apparatus for the reader to inhabit.
 
-When I finished my MFA thesis in 2020, I did not have the words I needed to communicate my intentions and ideations of the work in the written text of my catalogue. I was incredibly frustrated when the work was misconstrued and oversimplified as being about empathy. The work concerned the experiential confluence of science and magical thinking that moved through the material of my journey with secondary infertility, a journey experienced and shared with the women with whom I inhabited that time and place.
+When I finished my MFA thesis in 2020, I did not have the words I needed to communicate my intentions and ideations of the work in the written text of my catalogue. I was incredibly frustrated when the work was misconstrued and oversimplified as being about empathy, when it concerned the experiential confluence of science and magical thinking that moved through the material of my journey with secondary infertility, a shared journey with the women with whom I inhabited that time and place.
 
 :::newpage
 
-I began my PhD in computer science in 2021, though I quickly moved to Language, Literacy, and Sociocultural Studies (LLSS), a more appropriate home for my transdisciplinary movements. In the human-computer interaction lab, I learned to communicate with machines and materials through writing code. I could feel myself, feel my body inhabit the movements and sounds of the machine and the textures of clay. These experiences created a new platform from which I also began to move through theory.
+I began my PhD in computer science in 2021, though I quickly moved to Language, Literacy, and Sociocultural Studies (LLSS), a more appropriate home for my transdisciplinary interests. In the human-computer interaction lab, I learned to communicate with machines and materials through writing code, inhabiting the movements and sounds of the machine and the textures of clay. These experiences created a new platform from which I also began to move through theory.
 
 My time in LLSS has given me access to texts, theories, and uses of language that had long eluded me. This dissertation is a circling back, a reading through feminist, posthumanist, and embodied theories. Past, present, and future are in a process of always becoming, continuously folding into one another. The old work and the new work, old thoughts and new thoughts, collapse, engulf, and swarm together here, creating something anew with every agential cut of the participating reader.
 
 :::newpage
 
-In this work, which I variously call an interactive, an experiential, an assemblage, an agencement, a field, or a swarm, the text provides viewpoints, viewports, and transpositions from the situated experiences of philosophy, science, art, motherhood, embodiment, and autism, through which to look with reality.
+In this work, which I variously call an interactive, an experiential, an assemblage, an agencement, a field, or a swarm, the text provides viewpoints, viewports, transpositions from the situated experiences of philosophy, science, art, motherhood, embodiment, autism, through which to look with reality.
 
 The text is only one layer of a multimodal, breathing system, a body without organs. All the layers, all the modes, participate in a triangulation that creates a provisional boundary of coherence around fluctuations in the possibility space.
 
