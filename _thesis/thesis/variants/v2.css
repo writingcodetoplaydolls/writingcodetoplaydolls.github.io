@@ -15,6 +15,37 @@ body.book { font-size: 1.05rem; line-height: 1.7; }
 @media (max-width: 90rem) { body.book { font-size: 1rem; line-height: 1.6; } }
 body.book .leaf-body p { text-align: left; hyphens: auto; }
 
+/* ---- air on the threshold -------------------------------------------------
+ * On the threshold only, which is what `bare` marks -- the page a reader
+ * arrives on and chapter 0 of the document, the same words twice. It is a few
+ * hundred words set a section to a spread, with room on every page; the
+ * chapters are not, and a line between every paragraph of them costs pages
+ * by the dozen. So this is the threshold's setting, not the version's, until
+ * she says otherwise.
+ *
+ * One paragraph is told from the next here by a line of space rather than an
+ * indent. book.css sets the other way -- an indent and no gap, which is how a
+ * book is set -- and that still holds everywhere else. Where the gap is, the
+ * indent goes: the two together mark the same break twice, and the indent
+ * then reads as a second kind of beginning.
+ *
+ * The line is measured in lines: the leading changes at the breakpoint above,
+ * and 1lh is a line of whatever leading the page is set in. The em value in
+ * front of it is for a browser that does not know lh, where it is a line at
+ * the wider size and a little over one at the narrower.
+ *
+ * Not between the two halves of a paragraph the book had to cut: the whole
+ * point of the cut is that it does not show. See splitToFit in lib/book.js. */
+body.book.bare .leaf-body p { margin-bottom: 1.7em; margin-bottom: 1lh; }
+body.book.bare .leaf-body p + p { text-indent: 0; }
+body.book.bare .leaf-body p.splits { margin-bottom: 0; }
+
+/* And the writing starts further down the page than the running head leaves
+   it. The head is a line of small capitals with a rule under it; set close,
+   the first line of writing reads as though it belongs to that rule rather
+   than to the page. */
+body.book.bare .leaf-head { margin-bottom: 2.4rem; }
+
 /* ---- where an inset quotation stands -------------------------------------
  * A page reserves nothing until something is put on it. An empty box is not
  * drawn and takes up no room; a filled one is a row in the page's flex column

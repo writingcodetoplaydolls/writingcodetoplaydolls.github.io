@@ -489,7 +489,22 @@ function chaptersFrom(rows) {
         + ` it starts one of its own — "${r.text.slice(0, 48)}${r.text.length > 48 ? '…' : ''}"`)
     }
 
-    for (const para of paras) list.push(para)
+    /* A run of the same marker holds across rows as well as across the lines
+     * of one cell. The questions under a subheading are a row each, because a
+     * row is what carries a page; written as list items they would otherwise
+     * come out as five lists of one item -- five bullets with the spacing of
+     * five lists between them and, to a screen reader, five lists. So a block
+     * beginning with the same marker the block above it ended with is joined
+     * to it by a single newline, and markdown reads the two as one list, one
+     * quotation, one table. Plain prose is not joined: two paragraphs are two
+     * paragraphs, which is what the Notes column's "inline" is for. */
+    for (const para of paras) {
+      const prev = list.length ? list[list.length - 1] : ''
+      const k = kindOf(para.split('\n')[0])
+      if (k && k === kindOf(prev.split('\n').pop()))
+        list[list.length - 1] = `${prev}\n${para}`
+      else list.push(para)
+    }
     placed += paras.length
   }
 
