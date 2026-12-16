@@ -258,9 +258,24 @@ body.book .leaf--window .leaf-body figcaption {
   grid-area: 2 / 1 / 3 / 4;
   display: flex; justify-content: center; gap: 1rem; align-items: center;
   height: 2rem; padding: 0 1rem;
-  font: .72rem/1 var(--sans); color: var(--ink-faint);
+  font: .72rem/1 var(--sans); color: var(--ink-soft);   /* not --ink-faint: over the room's
+     own background that is 3.5:1, and the bar is text a reader is meant to read */
 }
 .book-foot .folios { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* The threshold's way on, standing in the foot rather than at the end of the
+   writing -- see doorway() in lib/book.js. Taken out of the flex row and set
+   against the right edge, because the bar's height is fixed and the pages are
+   measured against what it leaves: a third item in the row would shift the
+   page numbers off centre, and a two-line link would push the foot of every
+   page out of sight. One line, then, with the word that introduces it beside
+   it rather than over it. */
+body.book .book-foot .chapter-nav {
+  position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+  margin: 0; padding: 0; border: 0; display: block;
+}
+body.book .book-foot .chapter-nav a { display: flex; gap: .5rem; align-items: baseline; max-width: none; }
+body.book .book-foot .chapter-nav a span { display: inline; margin: 0; color: var(--ink-soft); }
 .book-foot, .turn { position: relative; z-index: 1; }
 
 /* ---- print ---------------------------------------------------------------

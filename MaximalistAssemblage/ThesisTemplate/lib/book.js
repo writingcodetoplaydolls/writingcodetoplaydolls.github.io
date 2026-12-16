@@ -70,12 +70,18 @@ const sideWanted = el => {
 // a figure sets in the column it is written in.
 const roomless = () => document.body.classList.contains('no-world')
 
-/* A chapter set bare -- the threshold. Its spreads are two pages of writing
- * and nothing else: no opening is dealt on them, and a figure written into it
- * sets in the column. The same hand as roomless above, by her choice rather
- * than the browser's, so the two are asked together. */
-const openingless = () => document.body.classList.contains('bare')
-const plain = () => roomless() || openingless()
+/* A chapter set bare -- the threshold, which a reader meets twice: as the page
+ * they arrive on and as chapter 0 of the document. It is short, a few hundred
+ * words, and the rhythm the rest of the book is built on does not fit in it.
+ * An opening every other turn would be most of what it is.
+ *
+ * So she stands in it once, on the right-hand page of the first spread, with
+ * the writing facing her; after that it is writing to the end. A figure
+ * written into it sets in the column as it does where there is no room to
+ * look into, which is what plain() asks, with roomless() -- her choice here
+ * and the browser's there, and the same answer either way. */
+const doorway = () => document.body.classList.contains('bare')
+const plain = () => roomless() || doorway()
 
 // How long the opening stays on one page: at least three turns, at most five.
 // Short of three, a change of side is the twitch the content rule is there to
@@ -154,7 +160,14 @@ export function createBook({ page, host, onTurn }) {
     // off the spread's number, because the writing can now ask for a side and
     // a counted rule would go on alternating from a number that no longer says
     // where the last window was.
-    const windowAt = plain() || spreads.length === 0 ? null
+    //
+    // The threshold turns that around: the opening is the first thing, on the
+    // right of the spread a reader opens, and it is the only one. See
+    // doorway() above for why. A browser with no room to show has none at all,
+    // there as anywhere else.
+    const windowAt = roomless() ? null
+      : doorway() ? (spreads.length === 0 ? 1 : null)
+      : spreads.length === 0 ? null
       : want != null ? want
       : lastSide === 0 ? 1 : 0
     if (windowAt !== null) {
@@ -344,12 +357,26 @@ export function createBook({ page, host, onTurn }) {
       // her standing window: it is the scrolling column's, and the book has
       // an opening on every spread instead
       if (isFigure(block) && isHers(block)) continue
+      // The threshold is one spread of writing after another with no contents
+      // to open and nothing before it, so the one link out of it cannot wait
+      // at the end of the last page: a reader who stops turning anywhere else
+      // has nowhere to go. It stands in the foot of the book instead, under
+      // the right-hand page, on every spread. leave() puts it back in the
+      // column where it was written, because it is still one of the page's
+      // own blocks and nothing here removes it from them.
+      if (doorway() && block.classList.contains('chapter-nav')) {
+        foot.appendChild(block)
+        continue
+      }
       // the chapter's listed windows: held back, because the list says where
       // they go and the prose does not
       if (isFigure(block) && isListed(block) && !plain()) { listed.push(block); continue }
       // a page break asked for in the writing: start the next page here, and
       // put nothing on this one. An empty page is not left behind, because a
       // break at the top of a page it has not written on yet does nothing.
+      // A page everywhere, the threshold included: the Page column of the
+      // sheet numbers the pages themselves there, the one the room is on
+      // among them, so a page is all this has to mean.
       if (block.classList.contains('newpage')) {
         if (!leafEmpty()) nextLeaf()
         continue
