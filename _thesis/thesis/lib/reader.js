@@ -748,6 +748,12 @@ function mountChapter() {
  * the room's pause. See .win-tools in lib/thesis.css.
  */
 function wireHerTools() {
+  // Not on the threshold. It is the page a reader arrives on, before they
+  // have been told there is a room at all, and three icons over the one
+  // opening in it make an instrument of the first thing they see. The room's
+  // own controls are already off that page for the same reason; these are
+  // the last of them. See doorway() in lib/book.js for what bare marks.
+  if (document.body.classList.contains('bare')) return
   const fig = document.querySelector('figure.window.her')
   const stage = fig?.querySelector('.fig-stage')
   if (!fig || !stage || fig.querySelector('.win-tools')) return

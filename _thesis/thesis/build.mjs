@@ -1083,16 +1083,16 @@ ${foot}`
  * would otherwise have no way back to the spread from a page that has no
  * rail to offer them one.
  *
- * Not `bare` on the body, which is the one thing here that is not about
- * what the page lacks: openingless() in lib/book.js reads it, and a spread
- * that is openingless deals no window on its pages and drops the standing
- * one the column was carrying, because in a book she is the opening. Bare
- * would leave this page two columns of writing and nowhere to look into --
- * the room would be running behind a reader who never sees it. So the
- * spread here is dealt as a chapter's is, and she is on every turn of it.
- * The page is still built from a bare chapter: no "Chapter 0" over the
- * title, and the window after the writing rather than before it, which is
- * where the scroll wants it and what the spread ignores anyway.
+ * `bare` with it, which on the body is not about what the page lacks:
+ * doorway() in lib/book.js reads it, and it is the whole of the threshold's
+ * own rhythm. She stands on the right of the first spread with the writing
+ * facing her, and after that it is writing to the end -- the alternating
+ * opening the chapters are built on would be most of a page this short. The
+ * link on to the document stands in the foot of the book rather than at the
+ * end of the last page, and her window keeps no controls. The page is built
+ * from a bare chapter besides: no "Chapter 0" over the title, and the
+ * window after the writing rather than before it, which is where the scroll
+ * wants it and what the spread ignores anyway.
  *
  * Its words are hers and live in thesis/threshold.md, which this renders and
  * nothing else. Written by every version build and the same each time, which
@@ -1106,7 +1106,7 @@ function thresholdPage(chapter, her = HER_SHAPES[0]) {
     places: [],                  // it is the way in, and in no reading order
     her,
   })}
-<body class="threshold chapter" data-mode="${SITE_MODE ? 'site' : 'dev'}">
+<body class="threshold chapter bare" data-mode="${SITE_MODE ? 'site' : 'dev'}">
 ${topbar(title, '', { rail: false, print: false, bar: false, room: false, tune: false })}
 <main class="sheetbox">
   <div class="sheet"></div>
