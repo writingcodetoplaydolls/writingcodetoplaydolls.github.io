@@ -7,8 +7,6 @@ title: Possibilities for Nomadic Subjectivities: Maximalist Methods?
 
 I developed a method for containing the swarm long enough and compact enough to maintain coherence, as opposed to quantum decoherence. Machine learning agents act help create scaffolds on which deposit like a coral reef. The agents facilitate reaching further to maintain my expansiveness, without which my work loses its resonance or any core of meaning for me.
 
-Pre-arranging interactions seems somewhat patronizing, like I don't trust the reader. (Remember the Czikmihali (the flow guy) assemblage/object experiment)
-
 :::figure processing=sphereharmonics
 :::
 

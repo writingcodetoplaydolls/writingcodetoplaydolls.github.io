@@ -17,7 +17,7 @@ My time in LLSS has given me access to texts, theories, and uses of language tha
 
 :::newpage
 
-In this work, which I variously call an interactive, an experiential, an assemblage, an agencement, a field, or a swarm, the text provides viewpoints, viewports, transpositions from the situated experiences of philosophy, science, art, motherhood, embodiment, autism, through which to look with reality.
+In this work, which I variously call an interactive, an experiential, an assemblage, an agencement, a field, a swarm, the text provides viewpoints, viewports, transpositions from the situated experiences of philosophy, science, art, motherhood, embodiment, autism, through which to look with reality.
 
 The text is only one layer of a multimodal, breathing system, a body without organs. All the layers, all the modes, participate in a triangulation that creates a provisional boundary of coherence around fluctuations in the possibility space.
 
@@ -33,7 +33,7 @@ Maximalist Assemblage is becoming an interactive, experiential, generative disse
 
 ### Sensing and embodying
 
-My engagement with autistic experience, including my own, and my readings of Yergeau have increasingly led me to question the primacy afforded to language, reading, and writing in our understandings of knowing and communicating. I am interested in sensing, attuning, moving, embodying, and becoming with the world, and in what might become possible through an expansion of our understanding of literacy.
+My engagement with autistic experience, including my own, and my readings of rhetorist researcher autist Remi Yergeau have increasingly led me to question the primacy afforded to language, reading, and writing in our understandings of knowing and communicating. I am interested in sensing, attuning, moving, embodying, becoming with the world, and in what might become possible through an expansion of our understanding of literacy.
 
 :::newpage
 
@@ -57,7 +57,7 @@ My contribution to the field, I hope, is an expanded imagination and an expanded
 
 So many questions. I cannot give you one, or even a few, and definitively say that they will be answered through this work. I can tell you which questions keep propagating. As a new materialist and an artist, I cannot predetermine what will emerge through the process of inquiry.
 
-I have to patiently work through the questions with the materials, text, code, audio, video, bodies, and relationships. To create otherwise would be to project an answer in advance, negating the journey and the meaning generated through the process.
+I have to patiently work through the questions with the materials, text, code, audio, video, bodies, relationships. To create otherwise would be to project an answer in advance, negating the journey and the meaning generated through the process.
 
 :::newpage
 
@@ -67,17 +67,15 @@ I did not enter into a PhD program to learn to be linear or to entertain the not
 
 ### On my mind...
 
-How does a reader navigate an autistic experience, specifically my autistic experience?
-
-In what ways are, and have always been, the nomadic subjectivities I read through my autistic experience already posthuman?
-
-How have the various nodes of my nomadic subjectivities manifested, and how do they continue to manifest, in my art practice as research?
+- How does a reader navigate an autistic experience, specifically my autistic experience?
+- How does a reader navigate my autistic experience?
+- In what ways are the nomadic subjectivities I read through always already posthuman?
+- How have the various nodes of my nomadic subjectivities manifested, and how do they continue to manifest, in my art practice as research?
 
 :::newpage
 
-How has theory always been part of my art practice as research, even before I had the words?
-
-How do theory, abstraction, and my nomadic subjectivities participate in the constitution of apparatuses through which a particular phenomenon in time and space might be provisionally bounded, framed, or pinned within a continuous process of becoming?
+- How has theory always been part of my art practice as research, even before I had the words?
+- How do theory, abstraction, and my nomadic subjectivities participate in the constitution of apparatuses through which a particular phenomenon in time and space might be provisionally bounded, framed, or pinned within a continuous process of becoming?
 
 :::newpage
 
