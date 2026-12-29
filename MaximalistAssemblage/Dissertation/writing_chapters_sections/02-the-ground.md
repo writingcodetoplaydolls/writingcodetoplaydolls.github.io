@@ -37,7 +37,7 @@ Making Strange. Transposition. Diffraction.
 
 :::newpage
 
-## Ontological commitments
+## Ontological commitments: Playing with Isomorphisms and Scales
 
 ### Oscillating Fields
 
@@ -113,13 +113,13 @@ Einstein at sixteen imagined how a light wave would look to someone travelling a
 
 That is the structure of an agential cut: the frame is **arbitrarily chosen**, the measured value is relative to that frame rather than a property the object carried beforehand, and the choice is what makes a determinate value possible at all. Barad's version, through Bohr, is that "there are no pre-measurable properties of matter that precede their experimentation" and that determinacy is set by "the specificity of the experimental apparatus" rather than by the experimenter's will (Barad, 2007, pp. 18 to 20). Hayles supplies the same guard against reading this as subjectivism, in her own footnote on the same page: "**the relativity of these quantities is not merely a perceptual ambiguity in the observer. The most sensitive instruments (for example, nuclear decay clocks) will record a time that is not absolute, but relative to the reference frame to which they are attached**" (p. 46 n. 26).
 
-Einstein makes some quantities relative **so that others become absolute**, and he resists the rest of it for the remainder of his life: he "deeply believed in causality, in an objective world that exists independently of human perception, and in the universal truth of scientific law" (Hayles, p. 48). Agential realism does not trade a relativity for a preserved absolute. The structures match; the purposes do not.
+Einstein makes some quantities relative **so that others become absolute**, and he resists the rest of it for the remainder of his life: he "deeply believed in causality, in an objective world that exists independently of human perception, and in the universal truth of scientific law" (Hayles, p. 48).
 
 ### The cut is something somebody does (Hayles, p. 40)
 
-Placed by Hayles at the end of her section on the positivist programme to purify language, so that the cut and the purification are the same operation in two idioms: Pirsig "develops a similar argument by pointing out that **any analytical hierarchy is created by an observer wielding a knife, even though the passive constructions of Aristotelian rhetoric work to conceal both the knife and, behind it, the observer who determines where the cuts will be made**" (Hayles, 1984, p. 40). The fuller passage, with the selection in it, is at her p. 71: "The application of this knife, the division of the world into parts . . . **is something somebody does. From all this awareness we must select, and what we select and call consciousness is never the same as the awareness because the process of selection mutates it. We take a handful of sand from the endless landscape of awareness around us and call that handful of sand the world**," with Pirsig's italicised insistence that "it is necessary to see that part of the landscape, inseparable from it, which must be understood, is **a figure in the middle of it, sorting sand into piles**. To see the landscape without seeing this figure is not to see the landscape at all."
+In the context of Hayles recounting of the positivist programme to purify language, she quotes Pirsig's argument "any analytical hierarchy is created by an observer wielding a knife, even though the passive constructions of Aristotelian rhetoric work to conceal both the knife and, behind it, the observer who determines where the cuts will be made" (Hayles, 1984, p. 40).
 
-This section already holds that "each decision is a cut that together produces a locally determinate diffractive pattern," with accountability for the constitutive exclusions as the point. Pirsig adds two things to that: **the passive voice is the mechanism of concealment**, and **the cutter has to stay visible inside the picture**. Three positions on the cutter are now in play and none of them is the same: concealed by grammar (Pirsig's diagnosis), visible in the landscape (Pirsig's demand), and dissolved into the circuit (Bateson, for whom the Occidental who says "I cut down the tree" has mistaken a circuit for an agent). Barad's apparatus says neither of the last two. Recorded without reconciling them. Carries into 2.5.
+"The application of this knife, the division of the world into parts . . . **is something somebody does. From all this awareness we must select, and what we select and call consciousness is never the same as the awareness because the process of selection mutates it. We take a handful of sand from the endless landscape of awareness around us and call that handful of sand the world**," with Pirsig's italicised insistence that "it is necessary to see that part of the landscape, inseparable from it, which must be understood, is **a figure in the middle of it, sorting sand into piles**. (Hayles, 1984, p. 71)
 
 ## Theory: posthumanism and new materialism
 
@@ -139,25 +139,11 @@ Art practice as research is one of the sites in which posthuman and new material
 
 ### Literacy as the LLSS bridge
 
-My phrase"Literacy is the reading and writing of self."
-
-The lineage: New Literacy Studies → embodied and affective literacy → posthuman and sociomaterial literacy. As a progression: literacy as skill → as social practice → as identity practice → as embodied/affective emergence → as human–more-than-human knowing/becoming/doing. Icaution: build on New Literacy Studies rather than "New Literacies," which pulls readers toward digital media.
-
 This research approaches literacy broadly as situated practices of reading, composing, and making meaning through which relations among self, world, bodies, materials, technologies, memories, and other subjects become perceptible and are continually reconfigured. In this sense, literacy has an existential and phenomenological dimension: practices of reading and writing participate in the reading and writing of self.
 
 Leander and Boldt read literacy through Deleuze and Guattari's assemblage. That meets 2.5, where *Kafka* puts speech in "collective assemblages of enunciation."
 
 Kuby, Spector, and Johnson Thiel include diffractive readings and writings: a lead for 2.0.
-
-My comps already build this bridge from applied linguistics (Siffrinn & Coda, 2025; Pennycook, 2024). The literacy line gives it a second footing in LLSS.
-
-My reading website (2.0) began as thick-text support for freshman readers: a literacy practice of   own making.
-
-### Contribution: documented enactment
-
-I would also add part of the contribution is that I found only a few places where steps or a protocol was outlined, and thus even fewer sites of evidence of actual enactment of APAR or any work situated in posthuman/new mat. I found lots of work about it.
-
-This section answers the second question: how have posthumanist theorists conceptualized practice that honors the ontological commitments of posthumanism and new materialism? The original framing of this question named "diffractive practice" as its target. That framing remains useful but requires widening. A Google Scholar search for texts addressing diffractive practice and transpositions together returns zero results — the two are not yet named as a joint category in the literature. What the literature does show is a family of protocols and orientations developed under different labels — diffractive practice (Barad, Haraway), transpositions (Braidotti), becoming-diffractive (Hill), diffractive watching (Militsi), mosaic listening (Clark and Moss, extended by Dudley) — that share the same ontological ground without sharing a common name. The umbrella that holds them together is not a label but a set of commitments: rejection of representationalism, decentering of the human, distributed agency, accountability to the apparatus rather than to an external canon, and ethics as ongoing negotiation rather than fixed rule. Under this umbrella, what Part One established as the PH/NM distinction maps onto a methodological division of labor: posthumanism provides the critical-ethical vector — what is at stake, who is centered, what counts as justice — while new materialism provides the material-ontological vector — what the world is made of, how phenomena are constituted, where agency is distributed. Protocols labeled as diffractive practice or transpositions are what happens when both vectors are put to work simultaneously. Part Two traces how different theorists have developed that simultaneity, and what it looks like when it is operationalized in research and art practice.
 
 ## Design rationale
 
@@ -170,5 +156,3 @@ Developing the capacity for relational perception requires what Bennett calls fo
 This perceptual discipline connects directly to van der Tuin and Dolphijn's (2010) argument that new materialism requires cartography rather than classification as its methodological posture. Classification is a territorializing gesture: it assigns new phenomena to pre-existing categories, confirms what is already known, and forecloses what the encounter might otherwise disclose. Cartography is generative: it maps forces, movements, and encounters as they unfold, producing a "living map" — Braidotti's phrase — rather than a fixed taxonomy. The shift from classification to cartography is the methodological consequence of the ontological shift from substance to relation. Relational worlds cannot be classified into stability. They can only be mapped in motion.
 
 Fox and Alldred's (2021) work in applied research domains — education, health, sustainability — demonstrates what this looks like in practice. Diffractive method is particularly generative precisely in research situations that are already assemblages of institutions, bodies, technologies, and affects, because it refuses to quarantine any of those elements as mere context. The research situation itself — the classroom, the clinic, the policy environment — is treated as an active participant in what gets known, not as a neutral container for findings that then travel elsewhere. The question of how findings travel into policy and practice contexts is itself a question about assemblage: what configurations make certain knowledge mobile, and which suppress it. Fox & Alldred name typical applied-research domains (education, health, sustainability, etc.) and give concrete topical examples like research on "sexual harassment and sexual violence in the workplace or educational settings," or research to address "vaccine hesitancy."
-
-This is a clean "practice case" because it shows: diffractive method is attractive precisely when the research situation is already an assemblage of institutions, bodies, technologies, and affects---and because it foregrounds the problem of how findings travel into policy/practice contexts.

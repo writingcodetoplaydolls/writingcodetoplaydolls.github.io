@@ -159,4 +159,4 @@ The necessity of explicitly tying specific methods to research insights is ignor
 
 Already here: the works (1.3); the camera, the Mamiya C3, and the refusal of the crop (1.1); the potato bin, kite, and kitchen (1.3); Trinh, Barad, Bennett, Braidotti, and Deleuze (Chapter 2); literacy (1.6).
 
-Not yet here: the seven-step sequence; Alaimo's transcorporeality; autism as method; maximalism as refusal of premature elimination; "put a pin in it" as a temporary coordinate. Used the same phrase with me on October 5 ("put a pin in this") for a definition of new materialist APAR.
+Not yet here: the seven-step sequence; Alaimo's transcorporeality; autism as method; maximalism as refusal of premature elimination; "put a pin in it" as a temporary coordinate. Used October 5 ("put a pin in this") for a definition of new materialist APAR.

@@ -23,8 +23,6 @@ In everyday French, *agencement* means arrangement, la t, fitting, or fixing (Ke
 
 Deleuze and Guattari "first introduce the agencement concept in Kafka: Toward a Minor Literature (\[1975\] 1986) and hold on to it all the way to their late work What is Philosophy? (1991)" (Prokić, 2021, p. 547). *Kafka* is already on   v35 glossary list. In *Kafka*, speech belongs to "collective assemblages of enunciation" rather than to an individual speaking subject. That is a direct line into language and literacy; find the page in the Polan translation.
 
-A widely cited definition is in *Dialogues* (1977). Online copies differ slightly, so check the wording against the print edition:
-
 What is an assemblage? It is a multiplicity which is made up of many heterogeneous terms and which establishes liaisons, relations between them, across ages, sexes and reigns – different natures. Thus, the assemblage's only unity is that of co-functioning: it is a symbiosis, a "sympathy". It is never filiations which are important, but alliances, alloys; these are not successions, lines of descent, but contagions, epidemics, the wind. (Deleuze & Parnet, 2007, p. 69)
 
 **The translation.** Paul Foss and Paul Patton first rendered *agencement* as "assemblage" in their 1981 translation of "Rhizome." Later translators, including Brian Massumi in *A Thousand Plateaus* (1987), kept it (Bogic, 2017, p. 140).
@@ -52,21 +50,11 @@ William C. Seitz's exhibition *The Art of Assemblage* opened at the Museum of Mo
 
 Seitz traced the first assemblage to Picasso in 1912 (Cotz, 2023). The show placed Braque, Picasso, Schwitters, Duchamp, and Dubuffet beside Man Ray, Cornell, Rauschenberg, and the West Coast artists Bruce Conner, George Herms, Jess, and Edward Kienholz.
 
-Also in the lineage, and worth checking against Seitz's list: Elsa von Freytag-Loringhoven; Louise Nevelson's found-wood walls; Noah Purifoy's assemblages from the debris of the 1965 Watts rebellion (*66 Signs of Neon*, 1966); John Outterbridge; Betye Saar's *The Liberation of Aunt Jemima* (1972).
-
-A lead for   erasure genealogy (2.4): MoMA publishes the 1961 master checklist. Counting who was in the room, by gender and race, would let   test the canon rather than assert it.
-
-### Hayles: a form and a language adequate to the field
-
-N. Katherine Hayles states the same task in 1984, from inside literary studies, and supplies the word the goal can be held to: adequate. Chapter 1 of *The Cosmic Web* ends, "Whereas the scientific theories are created through the attempt to express the field view in rigorously exact models, **the literary strategies are forged by the desire to find a form, and a language, adequate to interpret its human meaning**" (Hayles, 1984, p. 59). The "it" is named two sentences earlier: "a vision of a **dynamic, mutually interacting field**" which must be "represented through a medium that is inherently linear, fragmented, and unidirectional" (p. 59).
-
-**\[Note\]** Two decisions attached to this quotation. The printed verb is *interpret*; my own note of 29 Oct has it as *determine*, and I will set it deliberately one way or the other. And Hayles writes *literary* strategies: her five case studies are all novels and there is no visual art in her book, so carrying the sentence across to art practice as research is my move, not hers. She also does not claim the desire succeeds. The same chapter ends on "the problem of articulation is intrinsic to this view of reality" (p. 59), and p. 21 has "the prey always escapes, precisely because the web is articulated."
+Also in the lineage: Elsa von Freytag-Loringhoven; Louise Nevelson's found-wood walls; Noah Purifoy's assemblages from the debris of the 1965 Watts rebellion (*66 Signs of Neon*, 1966); John Outterbridge; Betye Saar's *The Liberation of Aunt Jemima* (1972).
 
 ### Reading the two strands through each other
 
 Reading the two strands through each other
-
-**\[Note\]** Interference points to test, not conclusions. Keep, cut, or rewrite any of them.
 
 **Order of arrival.** The art word came first: Dubuffet in 1953, the MoMA canon in 1961. *Agencement* came in 1975, and "assemblage" as its English rendering in 1981. So in English the philosophical concept arrives in a word that already names art made from found matter. Phillips' "analogical impressions" may include exactly this. Does the art history leak into how English-language theory, Bennett included, pictures an assemblage: as a thing   can stand in front of?
 
@@ -80,26 +68,7 @@ Reading the two strands through each other
 
 **Translation as a cut.** Bogic writes that "translation flows in academia and elsewhere are not coincidental but are rather reflections of geopolitics, socio-historical moments, and power relations" (2017, p. 145). A translation that fixed a process into a thing may be a small instance of the erasure   trace in 2.4: the insistence on the word, the one stable meaning. That one is my association; it is  s to keep or cut.
 
-:::figure processing=blackholestars
-:::
-
-**  own naming.**   called   earlier works assemblages (1.3).   naming sits in the art lineage, and   theory sits in the *agencement* lineage. The proposal can be where the two interfere.
-
-**Trinh.** *Reassemblage* (1982), already in   comps, is a third node: a film titled with the word, made against the ethnographic gaze.
-
 ### Diffraction: assemblage and the found object
-
-**\[Note\]** Both practices take up matter "not intended as art materials" (Seitz's phrase, Strand 2). Read through each other, they place agency differently. What the sources say, then interference points to test.
-
-**The readymade.** Tate: "Term used by the French artist Marcel Duchamp to describe works of art he made from manufactured objects." The first is *Bicycle Wheel* (1913). *Fountain* (1917), a urinal signed with a false name, was submitted to the Society of Independent Artists exhibition in New York (Tate, n.d.).
-
-**Choice as the act.** The anonymous editorial in *The Blind Man* (May 1917): "He CHOSE it. He took an ordinary article of life, and placed it so that its useful significance disappeared under the new title and point of view – created a new thought for that object" (quoted in Tate, n.d.).
-
-**Said at the assemblage show.** Duchamp gave "Apropos of 'Readymades'" at MoMA's *The Art of Assemblage: A Symposium* on October 19, 1961: the choice was "based on a reaction of visual indifference, with at the same time a total absence of good or bad taste" (quoted in Tate, n.d.). The readymade's own account was given inside the exhibition that canonized assemblage.
-
-**Bennett's found assemblage.** *Vibrant Matter* opens thing-power with debris in a storm drain:
-
-On a sunny Tuesday morning on 4 June in the grate over the storm drain to the Chesapeake Bay in front of Sam's Bagels on Cold Spring Lane in Baltimore, there was: one large men's black plastic work glove one dense mat of oak pollen one unblemished dead rat one white plastic bottle cap one smooth stick of wood (Bennett, 2010, p. 4)
 
 **Found material as teaching.** Albers taught at Black Mountain with everyday materials such as leaves, paper, and wire; confirm in Horowitz and Danilowitz (2006). See 2.6.
 
