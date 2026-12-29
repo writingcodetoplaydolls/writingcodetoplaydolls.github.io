@@ -5,6 +5,8 @@ title: The Violence of Traditional Methods and a History of Erasure
 
 ## The gap: a history of erasure
 
+This history is a genealogy of violence: the denial of complexity, the insistence on the word and the one truth, the erasure of the female body.
+
 Reality is an ongoing becoming. Matter is agentive, relational, and generative — not a passive substance awaiting inscription by an external force. The world is not composed of discrete objects standing in external relations but of entangled phenomena, intra-acting assemblages, folds. Knowledge is not produced by a detached observer standing outside what it studies: it is situated, embodied, produced through the body of the knower and through the specific material-discursive apparatus of the inquiry.
 
 The subject is not a bounded individual but a nomadic, non-unitary, multiply-constituted process of becoming — "not one but many" (Ferrando, 2014, p. 169), or as Bennett would say, "walking talking minerals" (Vibrant Matter) — "we have never been human" because "human is a 'human' concept" (Ferrando, 2014, p. 170). The ground of knowledge is relationship. The unit of analysis is phenomenon, not object. Representation is not a mirror of a pre-given world but a cut that produces what it appears merely to describe.
@@ -50,16 +52,6 @@ the transition into luminous consciousness of an age-old concern, the entry into
 Posthumanism hinges on varying intensities of belief that man is an invention/transient/ephemeral -- "there is no there there" (Bennett admonishing Lucretius, 2010, 18; see also Gertrude Stein, *Everybody's Autobiography*, 1937) -- in constant peril of erasure.
 
 It is not only new materialism that is not new in any absolute sense. Systems of thought that refuse the human/nonhuman divide and insist on the agency and vitality of the material world have long informed Indigenous ways of knowing, being, and valuing (Pennycook, 2024; Ros Sole, 2020), as well as Spinoza's monism and the idea of multitude as the agent of potentia (Torosyan, 2021, p. 55). What the 1990s coinage names is not a new condition but a consolidation -- the moment when these traditions found common vocabulary across disciplines simultaneously.
-
-Braidotti names Adrienne Rich's "politics of location" -- the methodological claim that knowledge production must begin from the specific, situated, material body of the knower -- as "the cornerstone" of the neo-materialist feminist project, tracing a direct line from Rich's 1984 essay through Haraway's situated knowledges (1988) into the standpoint debates that shaped new materialism's early formation (Braidotti, *New Materialism*, p. 22; *Posthuman Knowledge*, p. 59). Bennett, tracing the intellectual lineage of *Vibrant Matter*, identifies "feminist studies of the body" as the larger trend within political theory that put "desire and bodily practices back on the ethical radar screen" -- the precondition for her own move toward nonhuman vitality (*Vibrant Matter*, p. xi). She then names the eco- and ecofeminist philosophers -- Plumwood, Mathews, Coles among them -- as the teachers from whom she learned the "cultivated, patient, sensory attentiveness to nonhuman forces" that vital materialism requires (p. xiv). Rich's formulation was characteristically direct: "Begin not with a continent or a country or a house, but with the geography closest in -- the body" (*Blood, Bread, and Poetry*, p. 212). That sentence is not a political slogan. It is an onto-epistemological claim -- that situatedness is not contamination but the only honest starting place -- and Braidotti and Bennett are both, in their different registers, still standing on that ground. Mąkowska (2022) names what this means structurally: Rich's poetics constitutes an anticipatory new materialism in which "the politics of location is manifested in her medical history and how the history of her life is registered in her flesh" (p. 50), a formulation indistinguishable from what Barad will later call the material-discursive intra-action through which bodies come to matter.
-
-Patriarchal thought has limited female biology to its own narrow specifications. The feminist vision has recoiled from female biology for these reasons; it will, I believe, come to view our physicality as a resource, rather than a destiny. In order to live a fully human life we require not only *control* of our bodies (though control is a prerequisite); we must touch the unity and resonance of our physicality, our bond with the natural order, the corporeal ground of our intelligence. -- Adrienne Rich, *Of Woman Born* (1976, p. 40)
-
-The epistemological break this represents was named most sharply by Haraway. In "Situated Knowledges" (1988), she identifies the "god trick" -- the view from nowhere, the claim to a disembodied, universal perspective -- as the dominant fantasy of western science, and refuses it not in the name of relativism but in the name of a stronger objectivity: one that is partial, embodied, and accountable to its own situatedness. "I am arguing for politics and epistemologies of location, positioning, and situating, where partiality and not universality is the condition of being heard to make rational knowledge claims" (Haraway, 1988, p. 589). Kuhn had earlier shown that scientific paradigms are not neutral accumulations of truth but historically conditioned frameworks that determine what counts as a problem, what counts as a solution, and what gets suppressed as anomaly (*The Structure of Scientific Revolutions*, 1962). Haraway radicalizes this: the issue is not only that paradigms shift but that the fantasy of the view from nowhere is itself an exercise of power. **Posthumanism and new materialism inherit both moves -- Kuhn's paradigm critique and Haraway's situated epistemology -- and extend them into ontology: it is not only knowledge that is situated and partial, but the world itself that is constituted through specific, accountable, intra-active arrangements.**
-
-Timeto (2011) traces this as a single continuous argument with three stations that build on each other rather than simply accumulating. Hayles's constrained constructivism establishes that representations are neither mirrors of reality nor arbitrary constructions -- they are consistent or inconsistent with the flux, where consistency means local, interactive, instrumentally efficacious engagement. Haraway's situated knowledges and figuration extend this by insisting that the partiality of the perspective is not a weakness but the condition of accountability -- the partial perspective names where it sees from, and that naming is what makes it answerable. Barad's agential realism takes the final step: it is not only the knowing subject that is situated but the phenomenon itself that is produced through the intra-action of apparatus and matter. Representation is not removed from an originary source -- it is the cut that produces the things it appears merely to describe. The diffraction metaphor itself originates earlier: Haraway first introduces it in "The Promises of Monsters" (1992, pp. 299-300) in direct engagement with Trinh T. Minh-ha's formulation of "critical difference within." By 1997 Haraway develops it further; Barad (2003) then grounds it in quantum physics and makes it an ontological claim. Diffraction did not begin when Barad named it. It is the name Barad gives to what this entire philosophical lineage was already doing -- and that lineage begins with a filmmaker, not a physicist.
-
-**Adrienne Rich named the project in 1973. In "Diving into the Wreck," she describes descending not to recover the myth of the wreck but the wreck itself -- "the thing I came for: / the wreck and not the story of the wreck / the thing itself and not the myth" (*Adrienne Rich's Poetry and Prose*, ed. Gelpi and Gelpi, p. 67). This is the epistemological stance the entire genealogy traced above requires: the refusal to accept the inherited story -- the dualist framework, the representation standing in for the thing, the concept exhausting the object -- and the insistence on returning to the material itself, to what was there before the mythology overlaid it.** Rich was practicing this in poetry two decades before new materialism named it as theory. The origin story does not begin with DeLanda and Braidotti in the 1990s. It begins wherever someone refused the wreck-as-story and dove toward the thing itself.
 
 Understanding what new materialism is positioning itself against requires a brief sketch of what it replaces. The dominant modern account of matter -- Cartesian-Newtonian in its inheritance -- treats matter as passive, inert stuff to be acted upon by an external force, whether that force is the human will, divine providence, or the laws of physics imposed from without. As Coole and Frost describe it, this framework "yields a conceptual and practical domination of nature as well as a specifically modern attitude or ethos of subjectivist potency" (Coole & Frost, 2010, p. 9): the observer classifies matter from a distance, aided by theories that enable the manipulation and reconfiguration of matter on an unprecedented scale. The human subject is the agent; matter is the object of that agency. New materialism defines itself precisely as an alternative to this picture -- not by reversing its terms, but by refusing the distinction that makes it possible.
 
@@ -129,114 +121,3 @@ Draude and Klumbytė warn against treating hybrid or “third space” methods a
 Fox and Alldred (2021) warn that diffractive methodology can become “researcher-centric and context-dependent,” questioning “how or to what extent” particular methods influenced findings. Fox and Alldred work within posthumanist methodology, not against it. The question of transferability remains a tension within the methodology (Fox & Alldred, 2023).
 
 Barad rejects the demand that diffractive methodology prove its objectivity by removing the researcher from the apparatus. Representationalism, she argues, is “a prisoner of the problematic metaphysics it postulates” (Barad, 2003, p. 803). Accountability comes from naming the apparatus, specifying the cuts, and tracing the marks left on bodies (Barad, 2007).
-
-## Black Mountain College: Albers, Rauschenberg, Motherwell, and Whitehead's process
-
-Also add a diffraction between assemblage and found object art, and the Black Mountain College history from Albers to Rauschenberg, then Motherwell and his grounding in Whitehead's process theory. We should also make a note to search for references to Whitehead in other posthuman/new mat texts. A long time ago we also traced Whitehead to early quantum physicists, I think the thread went thru the Harlem Renaissance, early anthropologist in NYC around 1920, or maybe Dewey.
-
-**\[Note\]** comps already name Black Mountain in 2.4 ("The Bauhaus and Black Mountain College bring together artists, scientists, musicians, and designers in configurations that refuse disciplinary separation") and in the v35 lineage ("pedagogical translation at Bauhaus and Black Mountain (process over product, experimentation over mastery)"). This section gives that line dates and names. Check each item against the sources at the end.
-
-### Timeline: Albers to Rauschenberg
-
-Timeline: Albers to Rauschenberg
-
-**1933.** Black Mountain College opens in North Carolina. Its founder, John Andrew Rice, drew on Dewey's writings (Bugaeva, 2020).
-
-**November 1933.** Josef Albers arrives from the Bauhaus, closed that year under Nazi pressure, with Anni Albers. Asked what he would teach, he answered "to open eyes," the phrase in the title of Horowitz and Danilowitz (2006). He taught there until 1949.
-
-**1935.** Albers's essay "Art as Experience" draws heavily on Dewey's aesthetics (Bugaeva, 2020).
-
-**1936.** Dewey joins the college's Advisory Council. In 1940 he called it "a living example of democracy in action" (Bugaeva, 2020; confirm the source of the Dewey quote).
-
-**October 1948.** Robert Rauschenberg enrolls, following Susan Weil, to study with Albers. He finishes his courses in spring 1949 and returns in 1951 and 1952 (Robert Rauschenberg Foundation, n.d.).
-
-**1951–1952.** The White Paintings (1951). In summer 1952, Cage's *Theater Piece No. 1*, with the White Paintings hung as décor; scholars sometimes call it the first Happening (Robert Rauschenberg Foundation, n.d.).
-
-**1954–1964.** The Combines, which incorporate salvaged materials Rauschenberg collected during his Black Mountain years (Robert Rauschenberg Foundation, n.d.). Here the found object and assemblage of 2.5 meet the Black Mountain line.
-
-### Motherwell and Whitehead
-
-Motherwell and Whitehead
-
-**Stanford (BA 1937).** Motherwell majored in philosophy and read Dewey's *Art as Experience* (1934) (Dedalus Foundation, n.d.).
-
-**Harvard (1937–1938).** He studied with Arthur O. Lovejoy and David W. Prall, and attended six lectures by Whitehead at Wellesley College, later published as *Modes of Thought* (1938). The Dedalus Foundation writes that Motherwell "will later credit Whitehead for preparing the way for his seemingly intuitive grasp of abstraction."
-
-**Columbia (1940).** He studied with Meyer Schapiro and turned to painting (Dedalus Foundation, n.d.).
-
-**Black Mountain.** Motherwell taught summer sessions there, and Rauschenberg and Twombly were among his students (Cultural Cartography, n.d.). Confirm the summers (1945 and 1951 are often given) in Harris (1987).
-
-:::figure processing=entanglementattractors
-:::
-
-**Hobbs (2020).** *Robert Motherwell, Abstraction, and Philosophy* argues that Motherwell's art "is indebted to Alfred North Whitehead's highly original process metaphysics," and describes that philosophy as "inspired by quantum theory and focusing on the ongoing ingenuity of dynamic forces of energy rather than traditional views of inert substances" (publisher's description).
-
-**Whitehead (1925).** *Science and the Modern World*, the Lowell Lectures of February 1925, has a chapter titled "The Quantum Theory" and calls for "some new doctrine of organism which may take the place of the materialism with which, since the seventeenth century, science has saddled philosophy" (ch. 2; confirm the page).
-
-### A second Whitehead line at Black Mountain: Olson
-
-A second Whitehead line at Black Mountain: Olson
-
-Charles Olson taught at Black Mountain on weekends in 1948–49, returned in 1951, and became rector in 1953 (Appalachian State University Libraries, n.d.).
-
-Olson's copy of *Process and Reality* is annotated "1st read sprg 55/ again sprg 56/ now spring 57," and he lectured on Whitehead at Black Mountain in 1956 (Blaser, 2006).
-
-Olson published an essay titled "Proprioception" in 1965 (Nelson, 2022; confirm in Olson's *Collected Prose*).  "lives so fully via proprioception." A poet working from Whitehead toward the body is also a language-and-literacy node.
-
-### Interference points to test
-
-Interference points to test
-
-**Two routes into Black Mountain process.** Dewey reaches the college through Rice and Albers (experience, learning by doing). Whitehead reaches it through Motherwell and Olson (process, organism). Dewey's line feeds pedagogy (1.6); Whitehead's feeds the ontology (2.1). Does the genealogy need both?
-
-**Teacher and student.** Albers taught disciplined attention to materials; Rauschenberg carried salvaged materials from Black Mountain into the Combines. Is the move from Albers to Rauschenberg a move from material study to found matter?
-
-**"Inert substances."** Hobbs's phrase names the target of the critique of inert matter in 2.4, from inside art history. Whitehead's "doctrine of organism" in place of materialism (1925) comes 85 years before Bennett's *Vibrant Matter* (2010).
-
-### To search: Whitehead in posthuman and new materialist texts
-
-To search: Whitehead in posthuman and new materialist texts
-
-Final comps, p. 9: "Spinoza’s monism, Whitehead’s process philosophy, and phenomenology all resisted that reduction in different ways."
-
-Final comps, p. 21: "its afterlives run through the pre-Socratics, Whitehead, postclassical physics, and the folded proteins of microbiology (Coole, 2010, p. 110)."
-
-Comps v35, p. 9: "the tradition Deleuze spent his career recovering, tracing through Leibniz, Nietzsche, Bergson, Whitehead, and Lucretius (van der Tuin & Dolphijn, 2012, pp. 95–96)."
-
-Andersen (2017), pp. 21–22, quotes Whitehead: "a traveller, who has lost his way, should not ask, Where am I? What he really wants to know is, Where are the other places?" (1929). *Process and Reality* is in her references.
-
-Deleuze, *The Fold* (1993), already in references: chapter 6, "What Is an Event?", reads Whitehead.
-
-To check:
-
-Sehgal, M. (2014). Diffractive propositions: Reading Alfred North Whitehead with Donna Haraway and Karen Barad. *Parallax, 20*(3), 188–201. It sits in Kaiser and Thiele's special issue on diffraction, so it also serves 2.0.
-
-Stengers, I. (2011). *Thinking with Whitehead*. Harvard University Press.
-
-Shaviro, S. (2009). *Without criteria: Kant, Whitehead, Deleuze, and aesthetics*. MIT Press.
-
-Manning, E. (2009). *Relationscapes: Movement, art, philosophy*. MIT Press.
-
-Massumi, B. (2011). *Semblance and event: Activist philosophy and the occurrent arts*. MIT Press.
-
-Haraway, *The Companion Species Manifesto* (2003) and *Staying with the Trouble* (2016), for "prehension."
-
-Dewey, J. (1941). The philosophy of Whitehead. In P. A. Schilpp (Ed.), *The philosophy of Alfred North Whitehead*. Northwestern University. (Confirm pages.)
-
-Barad (2007), Bennett (2010), Braidotti (2013, 2019), and Coole and Frost (2010): a first pass on Bennett found no mention; check each index.
-
-Search terms: Whitehead, process, prehension, concrescence, actual occasion, organism, lure, creativity, nexus.
-
-### Thread to recover: Whitehead, quantum physics, New York around 1920
-
-Thread to recover: Whitehead, quantum physics, New York around 1920
-
-"Did Mattox know ppl in NY?", which may be the same thread. Nodes confirmed so far:
-
-**Whitehead and quantum theory:** the 1925 chapter "The Quantum Theory"; Hobbs (2020) on process philosophy "inspired by quantum theory."
-
-**Dewey:** taught at Columbia in New York (1904–1930); Motherwell read *Art as Experience*; Rice and Albers drew on him; he wrote on Whitehead for Schilpp's 1941 volume.
-
-**New York anthropology around 1920:** Franz Boas at Columbia; Zora Neale Hurston studied with him at Barnard in the later 1920s.
-
-**Harlem Renaissance:** Alain Locke, a pragmatist philosopher with a Harvard PhD (1918), edited *The New Negro* (1925), the same year as Whitehead's Lowell Lectures. That is a shared date, not a documented link.

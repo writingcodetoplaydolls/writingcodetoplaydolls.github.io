@@ -1,17 +1,15 @@
 ---
 published: false      # the pages are built from this; Jekyll should not render it
-title: Theory, Method, Transposition Through Art Practice As Research
+title: Art Practice as Research
 ---
-
-## Design rationale
-
-The institutional stakes of this position are not abstract. The traditional research evaluation framework demands a specific form of accountability: the research question is posed in advance, the methods are specified, the findings are reported, the conclusions are stated. This sequence assumes that knowledge is extractable from the encounter — that the researcher enters the field, gathers data, and produces conclusions that travel out of the context of their production. For new materialist art practice as research, every one of these assumptions enacts the suppression the framework is built to resist. The question that drives the research often cannot be fully articulated before the making begins. The methods are inseparable from the encounter. The findings are not propositional statements separable from the practice that generated them. The conclusion, in the traditional sense, is precisely what the practice withholds — because the interval that makes meaning possible cannot be closed without destroying what it was producing.
 
 ## Theory: posthumanism and new materialism
 
 ### Theory, Methodology, Method
 
 Theory, methodology, and method are situated first at the meta-level through art theorist, educator, historian Graeme Sullivan. According to Sullivan (Sullivan, 2006, p. 22), “research is a transformative act that has an impact on the researcher and the researched.” Sullivan, drawing on Morrow, situates theory as the conceptual framework through which inquiry orients itself. Theories make broader ontological and epistemological claims that drive how research is conducted. Methodology is the principled approach to inquiry that follows from the theory. The research methodology guides decisions on what methods are necessary to accomplish the research goal. Methods are particular procedures developed by particular practitioners in particular sites, and they enact the methodologies. The chosen methods have consequences for what evidence the researcher can collect.
+
+This distinction maps onto the three questions the document answers. Part One treats posthumanism and new materialism as theories in Sullivan’s sense: conceptual frameworks making ontological and epistemological claims about what the world is and how it can be known. Part Two treats diffractive practice, transpositions, and making strange as methodologies: principled approaches to inquiry that follow from those theoretical commitments. Part Three treats specific methods enacted by named artist-researchers whose practices produce knowledge under the conditions Parts One and Two describe.
 
 ## Art Practice as Research
 
@@ -91,4 +89,6 @@ Turning that lens on my own corpus: the potato bin through We Have No Room (1.1,
 
 The method that follows: revisiting work through theory is diffractive reading after the event (Hill, in 2.2 §3.3 and 3.2), and Camera is the pilot.
 
-The new work continues the practice with the vocabulary in hand, which is where Chapter 3 begins.
+New work continues the practice with the vocabulary in hand.
+
+Critically, this vocabulary is not describing a new condition. It is naming what has always been operating. The Dada artists, Rauschenberg, Cage, Cézanne -- they did not anticipate posthumanism. They were enacting this ontological ground before anyone had vocabulary for it. Rauschenberg's combines were distributed assemblages of thing-power before Bennett named thing-power. Cage's 4'33" was an apparatus making visible the world's always-already sounding before Barad formalized what an apparatus does. The vocabulary reaches backward as well as forward -- it is retrospective and prospective simultaneously. This is why we can look across the history of art, science, and philosophy and recognize practitioners of what we are only now formalizing. The terms do not inaugurate the condition. They make the condition legible across time. The same retrospective illumination is available to students encountering this vocabulary for the first time: they are not learning something new about the world. They are receiving language for what their own making has always already been enacting.

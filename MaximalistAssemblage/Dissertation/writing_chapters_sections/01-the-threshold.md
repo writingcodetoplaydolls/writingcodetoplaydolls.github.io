@@ -67,7 +67,7 @@ I did not enter into a PhD program to learn to be linear or to entertain the not
 
 ### On my mind...
 
-- How does a reader navigate an autistic experience, specifically my autistic experience?
+- How does a reader navigate an autistic experience?
 - How does a reader navigate my autistic experience?
 - In what ways are the nomadic subjectivities I read through always already posthuman?
 - How have the various nodes of my nomadic subjectivities manifested, and how do they continue to manifest, in my art practice as research?

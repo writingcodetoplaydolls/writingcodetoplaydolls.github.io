@@ -3,10 +3,6 @@ published: false      # the pages are built from this; Jekyll should not render 
 title: Possibilities for Nomadic Subjectivities: How do we navigate?
 ---
 
-## Proposed dissertation structure
-
-The sequence could also order Chapter 3's methods, since several steps already have sections there (framing in 3.3–3.4, diffracting in 3.6).
-
 ## Locate the self
 
 ### Start with the feminist location in the body
@@ -167,7 +163,7 @@ Positionality and accountability for one's unique nomadic position is not a meth
 
 The distinction between posthumanism and new materialism established across Part One is a theoretical distinction -- it maps different emphases, genealogies, and methodological centers of gravity. What confirms it from the direction of practice is that the protocols researchers have developed under the posthumanist and new materialist umbrella reproduce exactly the division of labor the theoretical account predicts. Lambert (submitted) uses NM concepts -- intra-action, assemblage, spacetimemattering -- to operationalize the PH ethical stance of refusing the humanist reflective practitioner. Hill (2017) frames the three modes of becoming-diffractive in explicitly PH terms -- the decentered subject, the refusal of the individual teacher as autonomous agent -- but operationalizes them through NM conceptual tools: intra-action, becoming-with, assemblage, affect. Martin, Sayers, and Carroll (2025) develop their six transposition practices on the PH side of the distinction -- critique of Man, nomadic subject, affirmative ethics -- but anchor them in a NM ontology of relational becoming. In each case, PH provides the critical-ethical vector that says why the practice matters and what is at stake, and NM provides the material-ontological vector that says what the world is made of and how phenomena are constituted. Neither framework can do the other's work. The practice texts confirm the theoretical distinction not by citing it but by enacting it.
 
-This is where Part One opens onto Part Two. If posthumanism and new materialism together establish that the world is relational, processual, and virtual before it is actual, then the question becomes how to inhabit and work within that world as a researcher and practitioner. Diffractive practice is the response to that question -- and it is the subject of what follows.
+If posthumanism and new materialism together establish that the world is relational, processual, and virtual before it is actual, then the question becomes how to inhabit and work within that world as a researcher and practitioner. Diffractive practice is the response to that question -- and it is the subject of what follows.
 
 ### Hayles: the point from which to view, and Braidotti
 
