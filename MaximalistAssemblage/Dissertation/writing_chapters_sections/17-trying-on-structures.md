@@ -28,3 +28,15 @@ Attuning → Framing → Transposing → Diffracting → Repeating → Contribut
 Already here: the works (1.3); the camera, the Mamiya C3, and the refusal of the crop (1.1); the potato bin, kite, and kitchen (1.3); Trinh, Barad, Bennett, Braidotti, and Deleuze (Chapter 2); literacy (1.6).
 
 Not yet here: the seven-step sequence; Alaimo's transcorporeality; autism as method; maximalism as refusal of premature elimination; "put a pin in it" as a temporary coordinate. Used October 5 ("put a pin in this") for a definition of new materialist APAR.
+
+## tune
+
+on
+
+## Ontological commitments: Playing with Isomorphisms and Scales
+
+Anderson, following Braidotti, argues that placing different orders of knowledge in dialogue “does not mean creating false equivalences” but instead “aims at amplifying possible resonances between them” (Braidotti, cited in Anderson, 2020, p. 205). Indigenous frameworks and new materialist ontology resonate at important points, yet Anderson (Anderson, 2020) reports that Indigenous scholarship has been omitted from standard origin stories of new materialism.
+
+:::newpage
+
+Trinh’s formulation, written from within artistic practice rather than from the philosophy of matter, is contemporaneous with Haraway’s 1988 “Situated Knowledges” and predates by more than a decade the posthumanist/new materialist vocabulary that would name what she was already articulating. Like Watts’s Place-Thought and Todd’s account of Indigenous engagement with sentient environments, Trinh’s relational ontology is part of the genealogy the standard origin story has tended to omit.

@@ -3,17 +3,9 @@ published: false      # the pages are built from this; Jekyll should not render 
 title: Art Practice as Research
 ---
 
-## Theory: posthumanism and new materialism
-
-### Theory, Methodology, Method
-
 Theory, methodology, and method are situated first at the meta-level through art theorist, educator, historian Graeme Sullivan. According to Sullivan (Sullivan, 2006, p. 22), “research is a transformative act that has an impact on the researcher and the researched.” Sullivan, drawing on Morrow, situates theory as the conceptual framework through which inquiry orients itself. Theories make broader ontological and epistemological claims that drive how research is conducted. Methodology is the principled approach to inquiry that follows from the theory. The research methodology guides decisions on what methods are necessary to accomplish the research goal. Methods are particular procedures developed by particular practitioners in particular sites, and they enact the methodologies. The chosen methods have consequences for what evidence the researcher can collect.
 
-This distinction maps onto the three questions the document answers. Part One treats posthumanism and new materialism as theories in Sullivan’s sense: conceptual frameworks making ontological and epistemological claims about what the world is and how it can be known. Part Two treats diffractive practice, transpositions, and making strange as methodologies: principled approaches to inquiry that follow from those theoretical commitments. Part Three treats specific methods enacted by named artist-researchers whose practices produce knowledge under the conditions Parts One and Two describe.
-
-## Art Practice as Research
-
-### What is research?
+## What is research?
 
 Taken together, the accounts gathered here define research as original inquiry directed toward knowledge and understanding, and as a practice that may take different forms across different fields. Henk Borgdorff defines research as “original investigation undertaken in order to gain knowledge and understanding” (Borgdorff, 2012, p. 87), and cites the Dublin Descriptors: the European higher education qualifications framework developed through the Bologna Process: which understand research “in an inclusive way,” not in a “limited or restricted sense” tied only to a narrow scientific model (Borgdorff, 2012, p. 87). Graeme Sullivan extends the same principle by writing that “an agreed goal of research is the creation of new knowledge” and that this goal “can be achieved by following different, yet complementary pathways” (Sullivan, 2006, pp. 19–20). Christopher Frayling distinguishes research with a small r, “the act of searching closely or carefully,” from research with a big R, “work directed towards the innovation, introduction, and improvement of products and processes” (Frayling, 1993, p. 1); he then collapses the hierarchy the capitalization implies by stating that “research is a practice, writing is a practice, doing science is a practice, doing design is a practice, making art is a practice” (Frayling, 1993, p. 4). Across these accounts, research is defined by its orientation toward new knowledge and understanding rather than by the specific pathway it takes, and making art is situated within the same definitional field as writing, science, and design.
 

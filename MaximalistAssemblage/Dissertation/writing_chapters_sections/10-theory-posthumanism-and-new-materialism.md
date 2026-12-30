@@ -1,9 +1,7 @@
 ---
 published: false      # the pages are built from this; Jekyll should not render it
-title: The Ground
+title: Theory: posthumanism and new materialism
 ---
-
-## Theory: posthumanism and new materialism
 
 ### Field Positions
 

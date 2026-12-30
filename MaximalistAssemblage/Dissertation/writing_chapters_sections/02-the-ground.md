@@ -97,15 +97,7 @@ Haudenosaunee and Anishinaabe scholar Vanessa Watts names the same ground throug
 
 :::newpage
 
-Anderson, following Braidotti, argues that placing different orders of knowledge in dialogue “does not mean creating false equivalences” but instead “aims at amplifying possible resonances between them” (Braidotti, cited in Anderson, 2020, p. 205). Indigenous frameworks and new materialist ontology resonate at important points, yet Anderson (Anderson, 2020) reports that Indigenous scholarship has been omitted from standard origin stories of new materialism.
-
-:::newpage
-
 Trinh T. Minh-ha articulated the same ground in her 1989 text, Woman, Native, Other: Writing Postcoloniality and Feminism. Writing from Taoist, Zen, and Vietnamese frames against the Western mirror ontology, in the book section titled “The infinite play of empty mirrors,” she writes that “reality is not reconstituted, it is put into pieces so as to allow another world to rebuild (keep on unbuilding and rebuilding) itself with its debris” (Minh-ha, 1989, p. 23). The mirror is not the symbol of a pre-given vision but, in the Asian traditions she draws on, “the ‘symbol of the very void of symbols’”; “the perfect man’s mind is like a mirror,” Chuang Tzu observed, “it reflects things but does not retain them” (Minh-ha, 1989, p. 23) (citing Chuang Tzu).
-
-:::newpage
-
-Trinh’s formulation, written from within artistic practice rather than from the philosophy of matter, is contemporaneous with Haraway’s 1988 “Situated Knowledges” and predates by more than a decade the posthumanist/new materialist vocabulary that would name what she was already articulating. Like Watts’s Place-Thought and Todd’s account of Indigenous engagement with sentient environments, Trinh’s relational ontology is part of the genealogy the standard origin story has tended to omit.
 
 ### The arbitrarily chosen frame (Hayles, p. 46)
 
